@@ -705,22 +705,27 @@ document.addEventListener('submit', async (ev) => {
         const rawAcc = String(fd.get('acceptance_rate_pct') || '').trim();
         const num = rawAcc ? Number(rawAcc) : NaN;
         if (Number.isFinite(num) && num >= 1 && num <= 100) {
+          const today = new Date().toISOString().slice(0, 10);
           return {
             pct: num,
             display: `${num}%`,
-            year: 'Custom',
+            year: today.slice(0, 4),
+            as_of: today,
             basis: 'User-entered acceptance rate',
             source_url: cfpUrl || null,
             verified: true,
+            exact: true,
           };
         }
         return {
           pct: null,
           display: null,
           year: null,
+          as_of: null,
           basis: 'Not entered',
           source_url: null,
           verified: false,
+          exact: false,
         };
       })(),
       topics,

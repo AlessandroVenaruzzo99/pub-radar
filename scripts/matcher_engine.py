@@ -53,11 +53,11 @@ STOPWORDS = {
     "work", "study", "method", "approach", "system",
 }
 
-SELECTIVITY_BASE = {
-    "very_high": 18,
-    "high": 30,
-    "medium_high": 42,
-    "medium": 54,
+SELECTIVITY_WORST_CASE_HIGH = {
+    "very_high": 20,    # -> 10–20%
+    "high": 25,         # -> 15–25%
+    "medium_high": 35,  # -> 25–35%
+    "medium": 45,       # -> 35–45%
 }
 
 
@@ -290,41 +290,97 @@ def compute_scope_bm25(venues: list[dict[str, Any]], query_weights: dict[str, fl
     return {vid: round(min(100.0, (s / max_score) * 100.0), 1) for vid, s in raw_scores.items()}
 
 
-def acceptance_band(venue: dict[str, Any], scope_score: float, orient_score: float) -> dict[str, Any]:
+def venue_acceptance_summary(venue: dict[str, Any]) -> dict[str, Any]:
     ar = venue.get("acceptance_rate") or {}
     raw_pct = ar.get("pct")
-    official_pct = float(raw_pct) if isinstance(raw_pct, (int, float)) and not isinstance(raw_pct, bool) else None
-    is_official = bool(ar.get("verified") and official_pct is not None)
-    sel = venue.get("selectivity", "high")
-    base = official_pct if official_pct is not None else SELECTIVITY_BASE.get(sel, 30)
-    fit_delta = ((0.6 * scope_score + 0.4 * orient_score) - 65.0) * 0.25
-    est = max(8.0, min(75.0, base + fit_delta))
-    if est < 25:
-        band = "Low (15–25%)"
-        level = "low"
-    elif est < 40:
-        band = "Medium (25–40%)"
-        level = "medium"
-    elif est < 55:
-        band = "Medium-High (40–55%)"
-        level = "medium_high"
+    pct = float(raw_pct) if isinstance(raw_pct, (int, float)) and not isinstance(raw_pct, bool) else None
+    is_official = bool(ar.get("verified"))
+    is_exact = bool(is_official and ar.get("exact") is not False and pct is not None)
+    as_of = ar.get("as_of") or ar.get("year") or None
+
+    if is_exact:
+        return {
+            "is_exact": True,
+            "is_official": True,
+            "pct": pct,
+            "display": ar.get("display") or f"{pct}%",
+            "date_label": as_of or "",
+            "year": ar.get("year") or None,
+            "as_of": as_of,
+            "range_low": None,
+            "range_high": None,
+            "range_label": None,
+            "basis": ar.get("basis") or "",
+            "source_url": ar.get("source_url") or None,
+        }
+
+    if pct is not None:
+        base_high = max(15, min(50, (int(pct) // 5) * 5))
     else:
-        band = "High (55%+)"
-        level = "high"
-    note = (
-        "Anchored on verified historical acceptance rate and adjusted for scope alignment."
-        if is_official
-        else "Indicative estimate based on venue selectivity and scope alignment."
-    )
+        base_high = SELECTIVITY_WORST_CASE_HIGH.get(venue.get("selectivity", "high"), 25)
+    low = max(5, base_high - 10)
+    high = low + 10
+
     return {
-        "band": band,
-        "level": level,
-        "indicative_pct": round(est),
-        "official_pct": official_pct,
-        "official_display": ar.get("display") or None,
-        "official_year": ar.get("year") or None,
+        "is_exact": False,
         "is_official": is_official,
-        "note": note,
+        "pct": pct,
+        "display": ar.get("display") or None,
+        "date_label": as_of,
+        "year": ar.get("year") or None,
+        "as_of": as_of,
+        "range_low": low,
+        "range_high": high,
+        "range_label": f"{low}–{high}%",
+        "basis": ar.get("basis") or "",
+        "source_url": ar.get("source_url") or None,
+    }
+
+
+def acceptance_band(venue: dict[str, Any], scope_score: float, orient_score: float) -> dict[str, Any]:
+    summary = venue_acceptance_summary(venue)
+    if summary["is_exact"]:
+        pct = summary["pct"]
+        level = "low" if pct < 20 else "medium" if pct < 30 else "medium_high" if pct < 40 else "high"
+        band = f"{summary['display']} ({summary['date_label']})" if summary["date_label"] else summary["display"]
+        return {
+            "is_exact": True,
+            "is_official": True,
+            "official_pct": pct,
+            "official_display": summary["display"],
+            "official_year": summary["year"],
+            "date_label": summary["date_label"],
+            "range_low": None,
+            "range_high": None,
+            "range_label": None,
+            "band": band,
+            "level": level,
+            "indicative_pct": round(pct),
+            "note": "Verified exact official acceptance rate.",
+        }
+
+    fit = 0.6 * scope_score + 0.4 * orient_score
+    penalty = min(10.0, (70.0 - fit) * 0.2) if fit < 70.0 else 0.0
+    raw_high = summary["range_high"] - penalty
+    high = max(15, min(50, (int(math.floor(raw_high)) // 5) * 5))
+    low = high - 10
+    range_label = f"{low}–{high}%"
+    level = "low" if high <= 20 else "medium" if high <= 30 else "medium_high" if high <= 40 else "high"
+
+    return {
+        "is_exact": False,
+        "is_official": summary["is_official"],
+        "official_pct": summary["pct"],
+        "official_display": summary["display"],
+        "official_year": summary["year"],
+        "date_label": summary["date_label"],
+        "range_low": low,
+        "range_high": high,
+        "range_label": range_label,
+        "band": range_label,
+        "level": level,
+        "indicative_pct": low,
+        "note": "Conservative 10% worst-case range estimate (lower-bound bias; no exact official rate published).",
     }
 
 

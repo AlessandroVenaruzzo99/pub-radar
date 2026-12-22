@@ -1,4 +1,5 @@
 import { getDateLocale, t } from '../i18n/index.js';
+import { getVenueAcceptanceSummary } from '../engine/matcher.js';
 import {
   categoryShortLabel,
   computeMilestones,
@@ -85,14 +86,16 @@ export function renderOverviewView(ctx) {
             <tbody>
               ${startNowTriggers.length === 0 ? `
                 <tr><td colspan="4" style="text-align:center; color:var(--ink-muted); padding:24px;">${escapeHtml(t('overview.noTriggers'))}</td></tr>
-              ` : startNowTriggers.map(({ v, ms }) => `
+              ` : startNowTriggers.map(({ v, ms }) => {
+                const acc = getVenueAcceptanceSummary(v);
+                return `
                 <tr>
                   <td>
                     <button class="venue-link-btn" data-action="open-venue" data-venue-id="${escapeHtml(v.id)}">${escapeHtml(v.short_name)}</button>
                     <div class="row-sub">${escapeHtml(categoryShortLabel(v.category))} · ${escapeHtml(v.rankings?.community_label || '')}</div>
-                    <div class="row-sub">${v.acceptance_rate?.verified && v.acceptance_rate?.display
-                      ? `<span class="mono acc-rate-official" style="font-size:11.5px;">${escapeHtml(t('overview.accInline', { val: `${v.acceptance_rate.display} (${v.acceptance_rate.year})` }))}</span>`
-                      : `<span class="acc-rate-na" style="font-size:11.5px;">${escapeHtml(t('overview.accInline', { val: t('acceptance.notPublishedShort') }))}</span>`}</div>
+                    <div class="row-sub">${acc.is_exact
+                      ? `<span class="mono acc-rate-official" style="font-size:11.5px;">${escapeHtml(t('overview.accInline', { val: `${acc.display} (${acc.date_label})` }))}</span>`
+                      : `<span class="mono acc-rate-est" style="font-size:11.5px;" title="${escapeHtml(acc.basis)}">${escapeHtml(t('overview.accInline', { val: `${acc.range_label} (${t('acceptance.worstCaseShort')})` }))}</span>`}</div>
                   </td>
                   <td class="mono" style="white-space:nowrap;">
                     ${escapeHtml(formatDate(ms.paper_deadline))}
@@ -108,7 +111,8 @@ export function renderOverviewView(ctx) {
                     </div>
                   </td>
                 </tr>
-              `).join('')}
+                `;
+              }).join('')}
             </tbody>
           </table>
         </div>

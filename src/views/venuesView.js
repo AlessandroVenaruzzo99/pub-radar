@@ -1,4 +1,5 @@
 import { t } from '../i18n/index.js';
+import { getVenueAcceptanceSummary } from '../engine/matcher.js';
 import {
   categoryShortLabel,
   computeMilestones,
@@ -28,7 +29,6 @@ export function renderVenuesView(ctx) {
     return hay.includes(q);
   });
 
-  const selectivityRank = { medium: 1, medium_high: 2, high: 3, very_high: 4 };
   filtered = filtered.map((v) => ({ v, ms: computeMilestones(v, undefined, leadWeeks) }));
   if (venuesState.sort === 'deadline') {
     filtered.sort((a, b) => {
@@ -40,14 +40,12 @@ export function renderVenuesView(ctx) {
     filtered.sort((a, b) => (a.v.rankings?.tier || 3) - (b.v.rankings?.tier || 3));
   } else if (venuesState.sort === 'acceptance') {
     filtered.sort((a, b) => {
-      const pa = typeof a.v.acceptance_rate?.pct === 'number' && a.v.acceptance_rate?.verified ? a.v.acceptance_rate.pct : null;
-      const pb = typeof b.v.acceptance_rate?.pct === 'number' && b.v.acceptance_rate?.verified ? b.v.acceptance_rate.pct : null;
-      if (pa !== null && pb !== null) return pb - pa || a.v.short_name.localeCompare(b.v.short_name);
-      if (pa !== null) return -1;
-      if (pb !== null) return 1;
-      const sa = selectivityRank[a.v.selectivity] || 3;
-      const sb = selectivityRank[b.v.selectivity] || 3;
-      return sa - sb || a.v.short_name.localeCompare(b.v.short_name);
+      const sa = getVenueAcceptanceSummary(a.v);
+      const sb = getVenueAcceptanceSummary(b.v);
+      if (sa.is_exact && sb.is_exact) return sb.pct - sa.pct || a.v.short_name.localeCompare(b.v.short_name);
+      if (sa.is_exact) return -1;
+      if (sb.is_exact) return 1;
+      return sb.range_high - sa.range_high || a.v.short_name.localeCompare(b.v.short_name);
     });
   } else {
     filtered.sort((a, b) => a.v.short_name.localeCompare(b.v.short_name));
@@ -118,9 +116,7 @@ export function renderVenuesView(ctx) {
             ${filtered.length === 0 ? `
               <tr><td colspan="7" style="text-align:center; color:var(--ink-muted); padding:28px;">${escapeHtml(t('venues.noMatches'))}</td></tr>
             ` : filtered.map(({ v, ms }) => {
-              const ar = v.acceptance_rate || null;
-              const hasOfficialAcc = Boolean(ar?.verified && typeof ar?.pct === 'number');
-              const selKey = v.selectivity || 'high';
+              const acc = getVenueAcceptanceSummary(v);
               return `
               <tr>
                 <td style="min-width:190px; max-width:250px;">
@@ -132,13 +128,17 @@ export function renderVenuesView(ctx) {
                   <div class="mono" style="font-size:12px;">${escapeHtml(v.rankings?.community_label || '—')}</div>
                   <div class="row-sub">${escapeHtml(t('common.tier'))} ${v.rankings?.tier || 3} · ${v.rankings?.indexed_scopus ? 'Scopus' : ''}${v.rankings?.indexed_scopus && v.rankings?.indexed_wos ? ' + ' : ''}${v.rankings?.indexed_wos ? 'WoS' : ''}${!v.rankings?.indexed_scopus && !v.rankings?.indexed_wos ? escapeHtml(t('venues.notIndexed')) : ''}</div>
                 </td>
-                <td style="min-width:108px; white-space:nowrap;">
-                  ${hasOfficialAcc ? `
-                    <div class="mono acc-rate-official" title="${escapeHtml(ar.basis || '')}">${escapeHtml(ar.display)} <span class="acc-rate-year">(${escapeHtml(ar.year || '')})</span></div>
-                    <div class="row-sub">${escapeHtml(t('acceptance.officialTag'))}</div>
+                <td style="min-width:108px;">
+                  ${acc.is_exact ? `
+                    <div class="mono acc-rate-official" style="white-space:nowrap;" title="${escapeHtml(acc.basis)}">${escapeHtml(acc.display)}</div>
+                    <div class="row-sub" style="white-space:nowrap;">${escapeHtml(t('acceptance.officialDateSub', { date: acc.date_label }))}</div>
+                  ` : acc.is_official ? `
+                    <div class="mono acc-rate-est" style="white-space:nowrap;" title="${escapeHtml(acc.basis)}">${escapeHtml(acc.range_label)}</div>
+                    <div class="row-sub">${escapeHtml(t('acceptance.worstCaseSub', { label: `${acc.display} ${acc.date_label}` }))}</div>
                   ` : `
-                    <div class="acc-rate-na" title="${escapeHtml(ar?.basis || '')}">${escapeHtml(t('acceptance.notPublished'))}</div>
-                    <div class="row-sub">${escapeHtml(t('acceptance.selectivityPrefix'))} ${escapeHtml(t(`acceptance.selectivityLevels.${selKey}`))}</div>
+                    <div class="mono acc-rate-est" style="white-space:nowrap;" title="${escapeHtml(acc.basis)}">${escapeHtml(acc.range_label)}</div>
+                    <div class="row-sub">${escapeHtml(t('acceptance.worstCaseShort'))}</div>
+                    <div class="row-sub acc-rate-na" style="font-size:11px;">${escapeHtml(t('acceptance.notPublished'))}</div>
                   `}
                 </td>
                 <td class="mono" style="white-space:nowrap;">

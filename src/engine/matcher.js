@@ -46,11 +46,11 @@ const STOPWORDS = new Set([
   'work', 'study', 'method', 'approach', 'system',
 ]);
 
-const SELECTIVITY_BASE = {
-  very_high: 18,
-  high: 30,
-  medium_high: 42,
-  medium: 54,
+const SELECTIVITY_WORST_CASE_HIGH = {
+  very_high: 20,   // -> 10–20%
+  high: 25,        // -> 15–25%
+  medium_high: 35, // -> 25–35%
+  medium: 45,      // -> 35–45%
 };
 
 export const TOPIC_PRESETS = [
@@ -255,36 +255,94 @@ function extractScopeExcerpts(venue, termWeights) {
   };
 }
 
-function acceptanceBand(venue, scopeScore, orientScore) {
-  const ar = venue.acceptance_rate || null;
-  const officialPct = typeof ar?.pct === 'number' ? ar.pct : null;
-  const isOfficial = Boolean(ar?.verified && officialPct !== null);
-  const base = officialPct !== null ? officialPct : (SELECTIVITY_BASE[venue.selectivity] || 30);
-  const fitDelta = (0.6 * scopeScore + 0.4 * orientScore - 65) * 0.25;
-  const est = Math.max(8, Math.min(75, base + fitDelta));
-  let band;
-  let level;
-  if (est < 25) {
-    band = t('acceptance.low');
-    level = 'low';
-  } else if (est < 40) {
-    band = t('acceptance.medium');
-    level = 'medium';
-  } else if (est < 55) {
-    band = t('acceptance.medium_high');
-    level = 'medium_high';
-  } else {
-    band = t('acceptance.high');
-    level = 'high';
+export function getVenueAcceptanceSummary(venue) {
+  const ar = venue?.acceptance_rate || null;
+  const rawPct = typeof ar?.pct === 'number' && Number.isFinite(ar.pct) ? ar.pct : null;
+  const isOfficial = Boolean(ar?.verified);
+  const isExact = Boolean(isOfficial && ar?.exact !== false && rawPct !== null);
+  const asOf = ar?.as_of || ar?.year || null;
+
+  if (isExact) {
+    return {
+      is_exact: true,
+      is_official: true,
+      pct: rawPct,
+      display: ar?.display || `${rawPct}%`,
+      date_label: asOf || '',
+      year: ar?.year || null,
+      as_of: asOf,
+      range_low: null,
+      range_high: null,
+      range_label: null,
+      basis: ar?.basis || '',
+      source_url: ar?.source_url || null,
+    };
   }
+
+  let baseHigh;
+  if (rawPct !== null) {
+    baseHigh = Math.max(15, Math.min(50, Math.floor(rawPct / 5) * 5));
+  } else {
+    baseHigh = SELECTIVITY_WORST_CASE_HIGH[venue?.selectivity] || 25;
+  }
+  const low = Math.max(5, baseHigh - 10);
+  const high = low + 10;
+
   return {
-    band,
-    level,
-    indicative_pct: Math.round(est),
-    official_pct: officialPct,
-    official_display: ar?.display || null,
-    official_year: ar?.year || null,
+    is_exact: false,
     is_official: isOfficial,
+    pct: rawPct,
+    display: ar?.display || null,
+    date_label: asOf,
+    year: ar?.year || null,
+    as_of: asOf,
+    range_low: low,
+    range_high: high,
+    range_label: `${low}–${high}%`,
+    basis: ar?.basis || '',
+    source_url: ar?.source_url || null,
+  };
+}
+
+function acceptanceBand(venue, scopeScore, orientScore) {
+  const summary = getVenueAcceptanceSummary(venue);
+  if (summary.is_exact) {
+    return {
+      is_exact: true,
+      is_official: true,
+      official_pct: summary.pct,
+      official_display: summary.display,
+      official_year: summary.year,
+      date_label: summary.date_label,
+      range_low: null,
+      range_high: null,
+      range_label: null,
+      band: summary.date_label ? `${summary.display} (${summary.date_label})` : summary.display,
+      level: summary.pct < 20 ? 'low' : summary.pct < 30 ? 'medium' : summary.pct < 40 ? 'medium_high' : 'high',
+      indicative_pct: Math.round(summary.pct),
+    };
+  }
+
+  const fit = 0.6 * scopeScore + 0.4 * orientScore;
+  const penalty = fit < 70 ? Math.min(10, (70 - fit) * 0.2) : 0;
+  const rawHigh = summary.range_high - penalty;
+  const high = Math.max(15, Math.min(50, Math.floor(rawHigh / 5) * 5));
+  const low = high - 10;
+  const rangeLabel = `${low}–${high}%`;
+
+  return {
+    is_exact: false,
+    is_official: summary.is_official,
+    official_pct: summary.pct,
+    official_display: summary.display,
+    official_year: summary.year,
+    date_label: summary.date_label,
+    range_low: low,
+    range_high: high,
+    range_label: rangeLabel,
+    band: rangeLabel,
+    level: high <= 20 ? 'low' : high <= 30 ? 'medium' : high <= 40 ? 'medium_high' : 'high',
+    indicative_pct: low,
   };
 }
 

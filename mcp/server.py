@@ -44,7 +44,7 @@ TOOLS: list[dict[str, Any]] = [
         "description": (
             "Search and rank conferences and APC-free journals against a paper topic, keywords, or abstract "
             "plus Theoretical / Applied / Industrial weights (0-100). Returns matched official Aims & Scope "
-            "excerpts, verified official historical acceptance rates ('Not published' when unavailable), indicative acceptance bands, 'when to start' milestones, and a Prestige-First Cascade Ladder."
+            "excerpts, exact official historical acceptance rates with reference date (or conservative 10% worst-case ranges when uncertain/unpublished), 'when to start' milestones, and a Prestige-First Cascade Ladder."
         ),
         "inputSchema": {
             "type": "object",
