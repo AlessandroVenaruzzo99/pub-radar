@@ -1,0 +1,15 @@
+{
+  "generated_at": "2026-12-22T14:52:00Z",
+  "mode": "baseline_verified",
+  "total_venues": 54,
+  "summary": {
+    "ok": 45,
+    "warning": 4,
+    "urgent": 5,
+    "expired": 4,
+    "changed": 0,
+    "unreachable": 0
+  },
+  "notes": "Baseline inizializzata dalla verifica manuale effettuata direttamente sui portali ufficiali degli editori e IEEE-RAS al 17-22 dicembre 2026. Il workflow GitHub Actions aggiorna questo report automaticamente ogni lunedi alle 06:00 UTC.",
+  "items": []
+}

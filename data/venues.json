@@ -1,0 +1,3419 @@
+{
+  "schema_version": 1,
+  "updated_at": "2026-12-22",
+  "categories": [
+    { "id": "conference", "label": "Conferenze 2027–2028", "description": "Conferenze internazionali verificate su robot learning, manipolazione, controllo, automazione industriale, AI e visione." },
+    { "id": "apc_waiver_indexed", "label": "Journal APC-Free a Scadenza (Indicizzati)", "description": "Journal già indicizzati Scopus o Web of Science con esenzione APC 100% entro scadenza di sottomissione (modello BIROB)." },
+    { "id": "apc_waiver_emerging", "label": "Journal Emergenti con Waiver (Non ancora Scopus/WoS)", "description": "Nuove riviste di editori autorevoli (APS, Wiley/IET, KeAi/Elsevier) con APC waived: ottimo potenziale, ma verificare requisiti del collegio." },
+    { "id": "diamond_oa", "label": "Diamond OA Permanenti (USD 0)", "description": "Journal indicizzati o top di community con pubblicazione gratuita permanente senza scadenza promozionale." },
+    { "id": "crui_subscription", "label": "Top Q1 CRUI-CARE & Subscription (€0)", "description": "Riviste flagship Elsevier/IEEE coperte da contratti trasformativi CRUI-CARE (es. UniVR) o pubblicazione subscription gratuita + preprint arXiv." },
+    { "id": "anti_trap", "label": "Anti-Trappola (Scaduti / Conflitti)", "description": "Titoli segnalati come 'gratis' da aggregatori obsoleti ma con waiver scaduto o tariffe in conflitto: verificare sempre prima di sottomettere." }
+  ],
+  "venues": [
+    {
+      "id": "ijcai-2027",
+      "name": "International Joint Conference on Artificial Intelligence (IJCAI 2027)",
+      "short_name": "IJCAI 2027",
+      "type": "conference",
+      "category": "conference",
+      "publisher": "IJCAI Organization",
+      "issn": null,
+      "location": "Kyoto, Giappone (+ satellite Hengqin 15–17 ago)",
+      "event_dates": "7–13 ago 2027",
+      "deadlines": {
+        "abstract": "2027-01-04",
+        "paper": "2027-01-11",
+        "special_issue": null,
+        "is_tbd": false,
+        "estimated_window": null,
+        "deadline_note": "Main Track, 23:59 AoE. Nel 2027 IJCAI ed ECAI sono conferenze separate."
+      },
+      "apc": {
+        "model": "conference_registration",
+        "normal_usd": 0,
+        "current_cost_label": "Quota iscrizione conferenza (no APC)",
+        "waiver_deadline": null,
+        "institutional_eligible": false
+      },
+      "rankings": {
+        "tier": 1,
+        "icore_2026": "A*",
+        "ccf_2026": "B",
+        "wos_index": null,
+        "jcr_quartile": null,
+        "impact_factor": null,
+        "scopus_quartile": null,
+        "citescore": null,
+        "sjr": null,
+        "indexed_scopus": true,
+        "indexed_wos": false,
+        "indexed_doaj": false,
+        "community_label": "ICORE 2026: A* · CCF 2026: B"
+      },
+      "orientation": { "theoretical": 80, "applied": 65, "industrial": 35 },
+      "selectivity": "very_high",
+      "topics": ["ai", "reinforcement-learning", "planning", "neuro-symbolic", "multi-agent", "embodied-ai", "machine-learning", "reasoning"],
+      "aims_scope": "IJCAI 2027 Main Track invites original research papers spanning all aspects of artificial intelligence: machine learning, reinforcement learning, sequential decision making, planning and scheduling, automated reasoning, neuro-symbolic AI, knowledge representation, multi-agent systems, computer vision, natural language processing, robotics and embodied AI, AI safety, and trustworthy AI applications.",
+      "procedure_checklist": [
+        "Registrare e sottomettere abstract obbligatorio entro 4 gen 2027 (23:59 AoE)",
+        "Rispettare limite di pagine e formato double-blind IJCAI 2027",
+        "Controllare policy su anonymous code repository e reproducibility checklist",
+        "Caricare full paper entro 11 gen 2027 (23:59 AoE)",
+        "Preparare eventuale rebuttal dopo le recensioni"
+      ],
+      "links": {
+        "homepage": "https://2027.ijcai.org/",
+        "cfp_or_scope": "https://2027.ijcai.org/ijcai-2027-call-for-papers-main-track/",
+        "guidelines_or_apc": "https://2027.ijcai.org/ijcai-2027-call-for-papers-main-track/",
+        "indexing": "https://portal.core.edu.au/conf-ranks/"
+      },
+      "verification": {
+        "last_verified": "2026-12-22",
+        "status": "urgent",
+        "warning": "Abstract in scadenza imminente (4 gen 2027). Nel 2027 IJCAI ed ECAI sono separate.",
+        "verify_url": "https://2027.ijcai.org/ijcai-2027-call-for-papers-main-track/",
+        "expected_patterns": ["2027", "January", "abstract"]
+      }
+    },
+    {
+      "id": "icml-2027",
+      "name": "International Conference on Machine Learning (ICML 2027)",
+      "short_name": "ICML 2027",
+      "type": "conference",
+      "category": "conference",
+      "publisher": "PMLR / ICML",
+      "issn": null,
+      "location": "Rio de Janeiro, Brasile (presenza facoltativa)",
+      "event_dates": "31 lug – 6 ago 2027",
+      "deadlines": {
+        "abstract": "2027-01-14",
+        "paper": "2027-01-22",
+        "special_issue": null,
+        "is_tbd": false,
+        "estimated_window": null,
+        "deadline_note": "Account OpenReview entro 31 dic 2026; fee USD 20 entro 28 gen 2027; reciprocal reviewing obbligatorio."
+      },
+      "apc": {
+        "model": "conference_registration",
+        "normal_usd": 20,
+        "current_cost_label": "Fee submission USD 20 + registrazione (no APC)",
+        "waiver_deadline": null,
+        "institutional_eligible": false
+      },
+      "rankings": {
+        "tier": 1,
+        "icore_2026": "A*",
+        "ccf_2026": "A",
+        "wos_index": null,
+        "jcr_quartile": null,
+        "impact_factor": null,
+        "scopus_quartile": null,
+        "citescore": null,
+        "sjr": null,
+        "indexed_scopus": true,
+        "indexed_wos": false,
+        "indexed_doaj": false,
+        "community_label": "ICORE 2026: A* · CCF 2026: A · Top-3 ML"
+      },
+      "orientation": { "theoretical": 92, "applied": 70, "industrial": 25 },
+      "selectivity": "very_high",
+      "topics": ["machine-learning", "reinforcement-learning", "representation-learning", "contrastive-learning", "foundation-models", "vla", "optimization", "theory"],
+      "aims_scope": "ICML 2027 welcomes submissions presenting original research on machine learning theory, algorithms, and applications, including deep learning, reinforcement learning, representation learning, contrastive learning, foundation models, multimodal vision-language-action policies, generative models, optimization, statistical learning theory, robustness, safety, and scientific or robotics ML.",
+      "procedure_checklist": [
+        "Creare/verificare account OpenReview entro il 31 dic 2026",
+        "Sottomettere abstract entro il 14 gen 2027 (23:59 AoE)",
+        "Verificare limiti di pagina (8 pp main + references/appendix), anonimizzazione e Impact Statement",
+        "Caricare full paper entro il 22 gen 2027 (23:59 AoE, strict)",
+        "Pagare submission fee USD 20 entro il 28 gen 2027 e gestire reciprocal reviewing"
+      ],
+      "links": {
+        "homepage": "https://icml.cc/",
+        "cfp_or_scope": "https://icml.cc/Conferences/2027/CallForPapers",
+        "guidelines_or_apc": "https://icml.cc/Conferences/2027/CallForPapers",
+        "indexing": "https://proceedings.mlr.press/"
+      },
+      "verification": {
+        "last_verified": "2026-12-22",
+        "status": "urgent",
+        "warning": "Account OpenReview richiesto entro 31 dic 2026; scadenza paper 22 gen 2027.",
+        "verify_url": "https://icml.cc/Conferences/2027/CallForPapers",
+        "expected_patterns": ["2027", "January", "OpenReview"]
+      }
+    },
+    {
+      "id": "aim-2027",
+      "name": "IEEE/ASME International Conference on Advanced Intelligent Mechatronics (AIM 2027)",
+      "short_name": "AIM 2027",
+      "type": "conference",
+      "category": "conference",
+      "publisher": "IEEE / ASME",
+      "issn": null,
+      "location": "Calgary, Canada",
+      "event_dates": "29 giu – 2 lug 2027",
+      "deadlines": {
+        "abstract": null,
+        "paper": "2027-01-26",
+        "special_issue": "2027-05-09",
+        "is_tbd": false,
+        "estimated_window": null,
+        "deadline_note": "Focused Section TMECH/AIM: 23 dic 2026. Contributed Papers: ⚠️ 26 gen 2027 (sito AIM: Tentative) vs 2 mar 2027 (IEEE-RAS). LBR: 9 mag 2027."
+      },
+      "apc": {
+        "model": "conference_registration",
+        "normal_usd": 0,
+        "current_cost_label": "Quota registrazione IEEE/ASME (no APC)",
+        "waiver_deadline": null,
+        "institutional_eligible": false
+      },
+      "rankings": {
+        "tier": 2,
+        "icore_2026": null,
+        "ccf_2026": null,
+        "wos_index": null,
+        "jcr_quartile": null,
+        "impact_factor": null,
+        "scopus_quartile": null,
+        "citescore": null,
+        "sjr": null,
+        "indexed_scopus": true,
+        "indexed_wos": false,
+        "indexed_doaj": false,
+        "community_label": "Flagship IEEE/ASME TMECH (Meccatronica & Controllo)"
+      },
+      "orientation": { "theoretical": 50, "applied": 90, "industrial": 80 },
+      "selectivity": "medium_high",
+      "topics": ["mechatronics", "control", "impedance", "force-control", "robotics", "actuators", "sensors", "industrial-robotics", "human-robot-interaction"],
+      "aims_scope": "AIM 2027 covers advanced intelligent mechatronics uniting mechanics, electronics, control theory, and computing: robotic manipulators, impedance and admittance force control, adaptive and learning-based control, actuators and precision sensors, human-robot interaction, bio-inspired robotics, industrial automation, assembly, and smart mechatronic systems.",
+      "procedure_checklist": [
+        "Verificare data esatta Contributed Papers su PaperCept (26 gen vs 2 mar 2027)",
+        "Preparare manoscritto in formato IEEE two-column (max 6 pp + eventuali overlength)",
+        "Includere validazione sperimentale hardware (controllo di forza/coppia o meccatronica)",
+        "Verificare eventuale canale Focused Section IEEE/ASME T-MECH",
+        "Caricare PDF su PaperCept con almeno 48h di anticipo"
+      ],
+      "links": {
+        "homepage": "https://aim2027.com/",
+        "cfp_or_scope": "https://www.ieee-ras.org/event/2027-ieee-asme-international-conference-on-advanced-intelligent-mechatronics-aim-69278/",
+        "guidelines_or_apc": "https://aim2027.com/",
+        "indexing": "https://ieeexplore.ieee.org/"
+      },
+      "verification": {
+        "last_verified": "2026-12-22",
+        "status": "warning",
+        "warning": "Discrepanza data Contributed Papers: sito AIM indica 26 gen 2027 (Tentative), calendario IEEE-RAS indica 2 mar 2027.",
+        "verify_url": "https://aim2027.com/",
+        "expected_patterns": ["2027", "Calgary", "Paper"]
+      }
+    },
+    {
+      "id": "iros-2027",
+      "name": "IEEE/RSJ International Conference on Intelligent Robots and Systems (IROS 2027)",
+      "short_name": "IROS 2027",
+      "type": "conference",
+      "category": "conference",
+      "publisher": "IEEE / RSJ",
+      "issn": null,
+      "location": "Firenze, Italia (Fortezza da Basso)",
+      "event_dates": "27 set – 1 ott 2027 (workshop dal 26 set)",
+      "deadlines": {
+        "abstract": null,
+        "paper": "2027-03-01",
+        "special_issue": null,
+        "is_tbd": false,
+        "estimated_window": null,
+        "deadline_note": "Full paper: 1 mar 2027 (fuso orario da confermare nel CFP completo, storicamente 23:59 PST)."
+      },
+      "apc": {
+        "model": "conference_registration",
+        "normal_usd": 0,
+        "current_cost_label": "Quota registrazione IEEE/RSJ (no APC)",
+        "waiver_deadline": null,
+        "institutional_eligible": false
+      },
+      "rankings": {
+        "tier": 1,
+        "icore_2026": "A",
+        "ccf_2026": "C",
+        "wos_index": null,
+        "jcr_quartile": null,
+        "impact_factor": null,
+        "scopus_quartile": null,
+        "citescore": null,
+        "sjr": null,
+        "indexed_scopus": true,
+        "indexed_wos": false,
+        "indexed_doaj": false,
+        "community_label": "ICORE 2026: A · Co-Flagship Mondiale Robotica"
+      },
+      "orientation": { "theoretical": 50, "applied": 95, "industrial": 70 },
+      "selectivity": "high",
+      "topics": ["robotics", "manipulation", "robot-learning", "rl-il", "vla", "control", "perception", "pose-6d", "sim2real", "bio-inspired", "human-robot-interaction", "peg-in-hole"],
+      "aims_scope": "IEEE/RSJ IROS is one of the world's premier flagship conferences on intelligent robots and systems. Topics cover robotic manipulation, contact-rich insertion, grasping, robot learning, deep reinforcement learning, imitation learning, vision-language-action (VLA) models, perception and 6D pose estimation, control theory and impedance control, human-robot collaboration, bio-inspired robotics, sim-to-real transfer, mobile and industrial robotics.",
+      "procedure_checklist": [
+        "Registrare autori e ID PIN su PaperCept",
+        "Freeze esperimenti su robot reale e registrazione video supplementare (T-8w)",
+        "Stendere manoscritto IEEE two-column (6 pp base + fino a 2 pp extra)",
+        "Verificare fuso orario ufficiale nel CFP finale e clearance IP/NDA",
+        "Upload PDF + video MP4 su PaperCept con almeno 48h di anticipo"
+      ],
+      "links": {
+        "homepage": "https://2027.ieee-iros.org/",
+        "cfp_or_scope": "https://www.ieee-ras.org/conferences-workshops/financially-co-sponsored/iros/iros-past-and-future-venues/",
+        "guidelines_or_apc": "https://2027.ieee-iros.org/",
+        "indexing": "https://ieeexplore.ieee.org/"
+      },
+      "verification": {
+        "last_verified": "2026-12-22",
+        "status": "ok",
+        "warning": null,
+        "verify_url": "https://2027.ieee-iros.org/",
+        "expected_patterns": ["2027", "Firenze|Florence|IROS"]
+      }
+    },
+    {
+      "id": "case-2027",
+      "name": "IEEE International Conference on Automation Science and Engineering (CASE 2027)",
+      "short_name": "IEEE CASE 2027",
+      "type": "conference",
+      "category": "conference",
+      "publisher": "IEEE RAS",
+      "issn": null,
+      "location": "Linz, Austria (Design Center Linz)",
+      "event_dates": "23–27 ago 2027",
+      "deadlines": {
+        "abstract": null,
+        "paper": "2027-03-01",
+        "special_issue": "2027-04-01",
+        "is_tbd": false,
+        "estimated_window": null,
+        "deadline_note": "Special Session prop.: 15 gen 2027. Regular & SS Paper: 1 mar 2027. Industry/WIP/Workshops: 1 apr 2027."
+      },
+      "apc": {
+        "model": "conference_registration",
+        "normal_usd": 0,
+        "current_cost_label": "Quota registrazione IEEE RAS (no APC)",
+        "waiver_deadline": null,
+        "institutional_eligible": false
+      },
+      "rankings": {
+        "tier": 2,
+        "icore_2026": null,
+        "ccf_2026": null,
+        "wos_index": null,
+        "jcr_quartile": null,
+        "impact_factor": null,
+        "scopus_quartile": null,
+        "citescore": null,
+        "sjr": null,
+        "indexed_scopus": true,
+        "indexed_wos": false,
+        "indexed_doaj": false,
+        "community_label": "Flagship IEEE RAS (Automazione Industriale)"
+      },
+      "orientation": { "theoretical": 35, "applied": 85, "industrial": 98 },
+      "selectivity": "medium_high",
+      "topics": ["industrial-robotics", "smart-manufacturing", "assembly", "manipulation", "pick-and-place", "peg-in-hole", "automation", "control", "cad-grasping", "digital-twins", "pose-6d", "neuro-symbolic"],
+      "aims_scope": "IEEE CASE is the flagship conference of the IEEE Robotics and Automation Society for automation science and engineering. Core areas include industrial robotics, smart manufacturing, robotic assembly and peg-in-hole insertion, pick-and-place automation, flexible manufacturing cells, discrete event systems, collaborative robots, machine vision and 6D pose estimation, digital twins, scheduling, planning, and human-centered factory automation.",
+      "procedure_checklist": [
+        "Verificare eventuale Special Session rilevante (proposte entro 15 gen 2027)",
+        "Preparare paper IEEE two-column (6 pp + max 2 pp extra) o Industry Paper (1 apr 2027)",
+        "Raccogliere clearance IP/NDA dai partner industriali prima di metà febbraio",
+        "Validare metriche di ciclo/precisione e video dimostrativo",
+        "Upload finale su PaperCept prima del 1 mar 2027 (o 1 apr per Industry/WIP)"
+      ],
+      "links": {
+        "homepage": "https://2027.ieeecase.org/",
+        "cfp_or_scope": "https://www.ieee-ras.org/event/2027-ieee-23rd-international-conference-on-automation-science-and-engineering-case-71151/",
+        "guidelines_or_apc": "https://2027.ieeecase.org/",
+        "indexing": "https://ieeexplore.ieee.org/"
+      },
+      "verification": {
+        "last_verified": "2026-12-22",
+        "status": "ok",
+        "warning": null,
+        "verify_url": "https://2027.ieeecase.org/",
+        "expected_patterns": ["2027", "Linz|CASE"]
+      }
+    },
+    {
+      "id": "ecml-pkdd-2027",
+      "name": "European Conference on Machine Learning and Principles and Practice of Knowledge Discovery (ECML PKDD 2027)",
+      "short_name": "ECML PKDD 2027",
+      "type": "conference",
+      "category": "conference",
+      "publisher": "Springer LNCS",
+      "issn": null,
+      "location": "Eindhoven, Paesi Bassi",
+      "event_dates": "30 ago – 3 set 2027",
+      "deadlines": {
+        "abstract": "2027-03-05",
+        "paper": "2027-03-12",
+        "special_issue": null,
+        "is_tbd": false,
+        "estimated_window": null,
+        "deadline_note": "Research Track su OpenReview (apre 1 feb 2027); 23:59 AoE; reciprocal reviewing richiesto."
+      },
+      "apc": {
+        "model": "conference_registration",
+        "normal_usd": 0,
+        "current_cost_label": "Quota registrazione (no APC, Springer LNCS)",
+        "waiver_deadline": null,
+        "institutional_eligible": false
+      },
+      "rankings": {
+        "tier": 1,
+        "icore_2026": "A",
+        "ccf_2026": null,
+        "wos_index": null,
+        "jcr_quartile": null,
+        "impact_factor": null,
+        "scopus_quartile": null,
+        "citescore": null,
+        "sjr": null,
+        "indexed_scopus": true,
+        "indexed_wos": false,
+        "indexed_doaj": false,
+        "community_label": "ICORE 2026: A · Top EU ML"
+      },
+      "orientation": { "theoretical": 75, "applied": 80, "industrial": 45 },
+      "selectivity": "high",
+      "topics": ["machine-learning", "reinforcement-learning", "contrastive-learning", "representation-learning", "data-mining", "industrial-ai", "safety", "imitation-learning"],
+      "aims_scope": "ECML PKDD 2027 Research Track welcomes high-quality original work in machine learning, deep learning, reinforcement learning, imitation learning, contrastive and self-supervised representation learning, uncertainty estimation, trustworthy and safe AI, anomaly detection, time-series modeling, and applied data science for industrial and physical systems.",
+      "procedure_checklist": [
+        "Registrare autori su OpenReview all'apertura (1 feb 2027)",
+        "Sottomettere abstract entro 5 mar 2027 (23:59 AoE)",
+        "Formattare nel template Springer LNCS (max 16 pp incl. references, double-blind)",
+        "Sottomettere paper completo entro 12 mar 2027 e assicurare reciprocal reviewing",
+        "Valutare in alternativa Applied Data Science (ADS) Track per taglio industriale"
+      ],
+      "links": {
+        "homepage": "https://ecmlpkdd.org/2027/",
+        "cfp_or_scope": "https://ecmlpkdd.org/2027/submissions-research-track",
+        "guidelines_or_apc": "https://ecmlpkdd.org/2027/submissions-research-track",
+        "indexing": "https://link.springer.com/conference/ecml"
+      },
+      "verification": {
+        "last_verified": "2026-12-22",
+        "status": "ok",
+        "warning": null,
+        "verify_url": "https://ecmlpkdd.org/2027/submissions-research-track",
+        "expected_patterns": ["2027", "March", "OpenReview"]
+      }
+    },
+    {
+      "id": "icar-2027",
+      "name": "IEEE International Conference on Advanced Robotics (ICAR 2027)",
+      "short_name": "ICAR 2027",
+      "type": "conference",
+      "category": "conference",
+      "publisher": "IEEE RAS",
+      "issn": null,
+      "location": "Zagabria, Croazia (Univ. of Zagreb, FER)",
+      "event_dates": "12–16 lug 2027",
+      "deadlines": {
+        "abstract": null,
+        "paper": "2027-03-14",
+        "special_issue": null,
+        "is_tbd": false,
+        "estimated_window": null,
+        "deadline_note": "⚠️ Calendario IEEE-RAS indica 21 mar 2027; fonte secondaria citava 14 mar 2027 — usato 14 mar come margine prudenziale."
+      },
+      "apc": {
+        "model": "conference_registration",
+        "normal_usd": 0,
+        "current_cost_label": "Quota registrazione IEEE RAS (no APC)",
+        "waiver_deadline": null,
+        "institutional_eligible": false
+      },
+      "rankings": {
+        "tier": 3,
+        "icore_2026": null,
+        "ccf_2026": null,
+        "wos_index": null,
+        "jcr_quartile": null,
+        "impact_factor": null,
+        "scopus_quartile": null,
+        "citescore": null,
+        "sjr": null,
+        "indexed_scopus": true,
+        "indexed_wos": false,
+        "indexed_doaj": false,
+        "community_label": "Storica Conferenza IEEE RAS (dal 1983)"
+      },
+      "orientation": { "theoretical": 40, "applied": 88, "industrial": 72 },
+      "selectivity": "medium",
+      "topics": ["robotics", "embodied-ai", "bio-inspired", "manipulation", "control", "human-robot-interaction", "perception", "industrial-robotics"],
+      "aims_scope": "IEEE ICAR 2027 focuses on Deep Tech Robotics, Embodied AI, and BioRobotics. Topics include robotic manipulation and grasping, bio-inspired and neuro-robotics, mechatronics, adaptive control, perception and sensor fusion, mobile and service robotics, human-robot interaction, collaborative industrial automation, and learning-based robotic systems.",
+      "procedure_checklist": [
+        "Verificare sul sito ufficiale la data esatta (14 mar vs 21 mar 2027)",
+        "Preparare manoscritto formato IEEE standard",
+        "Includere validazione sperimentale o simulazione riproducibile",
+        "Effettuare upload con anticipo entro il margine prudenziale del 14 mar 2027"
+      ],
+      "links": {
+        "homepage": "https://2027.ieee-icar.org/",
+        "cfp_or_scope": "https://www.ieee-ras.org/event/2027-ieee-23rd-international-conference-on-advanced-robotics-icar-73471/",
+        "guidelines_or_apc": "https://2027.ieee-icar.org/",
+        "indexing": "https://ieeexplore.ieee.org/"
+      },
+      "verification": {
+        "last_verified": "2026-12-22",
+        "status": "warning",
+        "warning": "Margine prudenziale 14 mar 2027 vs 21 mar 2027 riportato su IEEE-RAS.",
+        "verify_url": "https://2027.ieee-icar.org/",
+        "expected_patterns": ["2027", "Zagreb|ICAR"]
+      }
+    },
+    {
+      "id": "ecai-2027",
+      "name": "European Conference on Artificial Intelligence (ECAI 2027 — Main & PAIS)",
+      "short_name": "ECAI 2027",
+      "type": "conference",
+      "category": "conference",
+      "publisher": "IOS Press / EurAI",
+      "issn": null,
+      "location": "Atene, Grecia",
+      "event_dates": "2–7 ott 2027 (Main/PAIS 4–7 ott)",
+      "deadlines": {
+        "abstract": "2027-04-26",
+        "paper": "2027-04-30",
+        "special_issue": "2027-05-20",
+        "is_tbd": false,
+        "estimated_window": null,
+        "deadline_note": "Abstract: 26 apr 2027; Paper: 30 apr 2027 (23:59 AoE). PAIS Demo Track: 20 mag 2027."
+      },
+      "apc": {
+        "model": "conference_registration",
+        "normal_usd": 0,
+        "current_cost_label": "Quota registrazione EurAI (OA proceedings, no APC)",
+        "waiver_deadline": null,
+        "institutional_eligible": false
+      },
+      "rankings": {
+        "tier": 1,
+        "icore_2026": "A",
+        "ccf_2026": "B",
+        "wos_index": null,
+        "jcr_quartile": null,
+        "impact_factor": null,
+        "scopus_quartile": null,
+        "citescore": null,
+        "sjr": null,
+        "indexed_scopus": true,
+        "indexed_wos": false,
+        "indexed_doaj": false,
+        "community_label": "ICORE 2026: A · CCF 2026: B · Flagship EU AI"
+      },
+      "orientation": { "theoretical": 70, "applied": 82, "industrial": 62 },
+      "selectivity": "high",
+      "topics": ["ai", "neuro-symbolic", "planning", "reinforcement-learning", "safety", "robotics", "industrial-ai", "multi-agent", "vla", "reasoning"],
+      "aims_scope": "ECAI 2027 is Europe's premier AI conference covering knowledge representation, automated planning, neuro-symbolic AI, machine learning, reinforcement learning, computer vision, robotics, multi-agent systems, and AI safety. The PAIS (Prestigious Applications of Intelligent Systems) track specifically welcomes high-impact deployed industrial and robotic applications demonstrating measurable real-world value.",
+      "procedure_checklist": [
+        "Decidere tra Main Track (contributo metodologico) e PAIS Track (applicazione industriale/robotica)",
+        "Sottomettere abstract obbligatorio entro 26 apr 2027 (23:59 AoE)",
+        "Formattare in LaTeX ECAI (7 pp main + 1 pp references, double-blind)",
+        "Caricare full paper entro 30 apr 2027 (Demo PAIS entro 20 mag 2027)"
+      ],
+      "links": {
+        "homepage": "https://ecai2027.org/",
+        "cfp_or_scope": "https://ecai2027.org/important-dates.html",
+        "guidelines_or_apc": "https://ecai2027.org/important-dates.html",
+        "indexing": "https://www.iospress.com/"
+      },
+      "verification": {
+        "last_verified": "2026-12-22",
+        "status": "ok",
+        "warning": null,
+        "verify_url": "https://ecai2027.org/important-dates.html",
+        "expected_patterns": ["2027", "April", "Athens"]
+      }
+    },
+    {
+      "id": "rlc-2027",
+      "name": "Reinforcement Learning Conference (RLC 2027 — via RLJ)",
+      "short_name": "RLC 2027",
+      "type": "conference",
+      "category": "conference",
+      "publisher": "RLJ / RLC (congiunta EWRL)",
+      "issn": null,
+      "location": "Nyborg, Danimarca (con EWRL) + Providence, RI, USA",
+      "event_dates": "22–25 ago 2027 (Nyborg)",
+      "deadlines": {
+        "abstract": null,
+        "paper": "2027-02-15",
+        "special_issue": "2027-05-01",
+        "is_tbd": false,
+        "estimated_window": null,
+        "deadline_note": "Rolling su RLJ: nessuna CFP separata — richiesta accettazione RLJ entro 1 mag 2027 (~8 sett. review → inviare entro metà feb 2027)."
+      },
+      "apc": {
+        "model": "diamond_oa",
+        "normal_usd": 0,
+        "current_cost_label": "RLJ Diamond OA USD 0 (+ reg. RLC facoltativa)",
+        "waiver_deadline": null,
+        "institutional_eligible": false
+      },
+      "rankings": {
+        "tier": 1,
+        "icore_2026": null,
+        "ccf_2026": null,
+        "wos_index": null,
+        "jcr_quartile": null,
+        "impact_factor": null,
+        "scopus_quartile": null,
+        "citescore": null,
+        "sjr": null,
+        "indexed_scopus": false,
+        "indexed_wos": false,
+        "indexed_doaj": false,
+        "community_label": "Top Venue dedicata al Reinforcement Learning (4ª ed.)"
+      },
+      "orientation": { "theoretical": 82, "applied": 82, "industrial": 32 },
+      "selectivity": "high",
+      "topics": ["reinforcement-learning", "rl-il", "residual-rl", "hierarchical-rl", "safety", "offline-rl", "robot-learning", "control"],
+      "aims_scope": "The Reinforcement Learning Conference (RLC) and its rolling journal RLJ publish peer-reviewed research across all areas of reinforcement learning: theory, algorithms, hierarchical RL, residual RL, safe RL, offline RL, imitation learning, multi-agent RL, representation learning for control, and real-world robotic reinforcement learning.",
+      "procedure_checklist": [
+        "Verificare eventuale requisito di indicizzazione Scopus/WoS del dottorato per RLJ",
+        "Preparare manoscritto in template RLJ/RLC (rolling submission su OpenReview)",
+        "Sottomettere entro fine gen / metà feb 2027 per ottenere accettazione entro 1 mag 2027",
+        "Rispondere ai revisori durante il ciclo rolling (~8 settimane)"
+      ],
+      "links": {
+        "homepage": "https://rl-conference.cc/",
+        "cfp_or_scope": "https://rl-conference.cc/2027/presenting.html",
+        "guidelines_or_apc": "https://rl-conference.cc/2027/presenting.html",
+        "indexing": "https://rlj.cs.umass.edu/"
+      },
+      "verification": {
+        "last_verified": "2026-12-22",
+        "status": "ok",
+        "warning": "Target sottomissione prudenziale 15 feb 2027 per rispettare cutoff accettazione RLJ 1 mag 2027.",
+        "verify_url": "https://rl-conference.cc/",
+        "expected_patterns": ["2027", "RLC|RLJ"]
+      }
+    },
+    {
+      "id": "icra-2028",
+      "name": "IEEE International Conference on Robotics and Automation (ICRA 2028)",
+      "short_name": "ICRA 2028",
+      "type": "conference",
+      "category": "conference",
+      "publisher": "IEEE RAS",
+      "issn": null,
+      "location": "Rio de Janeiro, Brasile (ICRA 2029: Milano)",
+      "event_dates": "15–19 mag 2028",
+      "deadlines": {
+        "abstract": null,
+        "paper": "2027-09-15",
+        "special_issue": null,
+        "is_tbd": false,
+        "estimated_window": null,
+        "deadline_note": "Full paper: 15 set 2027. (In alternativa, presentazione via canale IEEE RA-L / T-RO.)"
+      },
+      "apc": {
+        "model": "conference_registration",
+        "normal_usd": 0,
+        "current_cost_label": "Quota registrazione IEEE RAS (no APC)",
+        "waiver_deadline": null,
+        "institutional_eligible": false
+      },
+      "rankings": {
+        "tier": 1,
+        "icore_2026": "A*",
+        "ccf_2026": "B",
+        "wos_index": null,
+        "jcr_quartile": null,
+        "impact_factor": null,
+        "scopus_quartile": null,
+        "citescore": null,
+        "sjr": null,
+        "indexed_scopus": true,
+        "indexed_wos": false,
+        "indexed_doaj": false,
+        "community_label": "ICORE 2026: A* · #1 Flagship Mondiale Robotica"
+      },
+      "orientation": { "theoretical": 55, "applied": 98, "industrial": 72 },
+      "selectivity": "very_high",
+      "topics": ["robotics", "manipulation", "robot-learning", "vla", "rl-il", "peg-in-hole", "control", "impedance", "pose-6d", "sim2real", "safety", "industrial-robotics", "bio-inspired"],
+      "aims_scope": "IEEE ICRA is the #1 flagship international conference in robotics and automation worldwide. Welcomes breakthrough theoretical, algorithmic, hardware, and real-world experimental contributions in robotic manipulation, dexterous grasping, contact-rich insertion, robot learning, VLA foundation models, imitation and reinforcement learning, force/impedance control, perception and 6D pose estimation, bio-inspired robotics, safety-critical control, and industrial automation.",
+      "procedure_checklist": [
+        "Valutare se puntare al submission diretto (15 set 2027) o al canale IEEE RA-L (primavera 2027)",
+        "Freeze esperimenti reali, ablation e benchmark completi entro metà luglio 2027",
+        "Realizzare video supplementare professionale (max 3 min, MP4)",
+        "Revisione co-autori e clearance IP/NDA entro 1 set 2027",
+        "Upload anticipato su PaperCept 48h prima del 15 set 2027"
+      ],
+      "links": {
+        "homepage": "https://www.ieee-ras.org/conferences-workshops/fully-sponsored/icra/icra-venues-and-archive/",
+        "cfp_or_scope": "https://www.ieee-ras.org/events/category/important-dates/deadlines/",
+        "guidelines_or_apc": "https://www.ieee-ras.org/publications/ra-l/",
+        "indexing": "https://ieeexplore.ieee.org/"
+      },
+      "verification": {
+        "last_verified": "2026-12-22",
+        "status": "ok",
+        "warning": null,
+        "verify_url": "https://www.ieee-ras.org/conferences-workshops/fully-sponsored/icra/icra-venues-and-archive/",
+        "expected_patterns": ["2028", "Rio", "ICRA"]
+      }
+    },
+    {
+      "id": "iccv-2027",
+      "name": "IEEE/CVF International Conference on Computer Vision (ICCV 2027)",
+      "short_name": "ICCV 2027",
+      "type": "conference",
+      "category": "conference",
+      "publisher": "IEEE / CVF",
+      "issn": null,
+      "location": "Hong Kong (HKCEC)",
+      "event_dates": "3–7 ott 2027",
+      "deadlines": {
+        "abstract": null,
+        "paper": "2027-03-07",
+        "special_issue": "2027-02-17",
+        "is_tbd": true,
+        "estimated_window": "Inizio marzo 2027 (stima storica; ICCV 2025 era 7 mar). Workshop prop. confermata: 17 feb 2027.",
+        "deadline_note": "Full paper deadline NON ancora annunciata; data stimata per la timeline."
+      },
+      "apc": {
+        "model": "conference_registration",
+        "normal_usd": 0,
+        "current_cost_label": "Quota registrazione IEEE/CVF (CVF Open Access, no APC)",
+        "waiver_deadline": null,
+        "institutional_eligible": false
+      },
+      "rankings": {
+        "tier": 1,
+        "icore_2026": "A*",
+        "ccf_2026": "A",
+        "wos_index": null,
+        "jcr_quartile": null,
+        "impact_factor": null,
+        "scopus_quartile": null,
+        "citescore": null,
+        "sjr": null,
+        "indexed_scopus": true,
+        "indexed_wos": false,
+        "indexed_doaj": false,
+        "community_label": "ICORE 2026: A* · CCF 2026: A · Top-2 Computer Vision"
+      },
+      "orientation": { "theoretical": 70, "applied": 92, "industrial": 40 },
+      "selectivity": "very_high",
+      "topics": ["computer-vision", "pose-6d", "3d-vision", "perception", "stereo-vision", "vla", "foundation-models", "object-detection", "cad-grasping"],
+      "aims_scope": "ICCV 2027 covers all areas of computer vision and pattern recognition: 3D vision, stereo reconstruction, 6D object pose estimation, object detection, segmentation, multimodal vision-language and embodied perception, foundation vision models, synthetic data generation, sim-to-real transfer, and visual representation learning.",
+      "procedure_checklist": [
+        "Monitorare settimanalmente pubblicazione CFP ufficiale (ignorare siti clone non-CVF)",
+        "Verificare scadenza registrazione abstract (tipicamente 1 sett. prima del paper)",
+        "Formattare nel template CVF double-blind (8 pp + references)",
+        "Preparare supplementary material e codice anonimo",
+        "Confermare Demo Track (15 lug 2027) e Workshop prop. (17 feb 2027)"
+      ],
+      "links": {
+        "homepage": "https://iccv.thecvf.com/Conferences/2027",
+        "cfp_or_scope": "https://iccv.thecvf.com/Conferences/2027/Dates",
+        "guidelines_or_apc": "https://iccv.thecvf.com/Conferences/2027/Dates",
+        "indexing": "https://openaccess.thecvf.com/"
+      },
+      "verification": {
+        "last_verified": "2026-12-22",
+        "status": "ok",
+        "warning": "Paper deadline TBD (stima storica inizio marzo 2027). Ignorare siti clone WASET.",
+        "verify_url": "https://iccv.thecvf.com/Conferences/2027/Dates",
+        "expected_patterns": ["2027", "Hong Kong|Workshop"]
+      }
+    },
+    {
+      "id": "corl-2027",
+      "name": "Conference on Robot Learning (CoRL 2027)",
+      "short_name": "CoRL 2027",
+      "type": "conference",
+      "category": "conference",
+      "publisher": "PMLR / Robot Learning Foundation",
+      "issn": null,
+      "location": "TBD (annuncio tipicamente gen–feb 2027)",
+      "event_dates": "Stimato novembre 2027 (TBD)",
+      "deadlines": {
+        "abstract": null,
+        "paper": "2027-05-28",
+        "special_issue": null,
+        "is_tbd": true,
+        "estimated_window": "Fine maggio 2027 (stima storica; CoRL 2026 era 28 mag 2026).",
+        "deadline_note": "Né deadline né sede ancora annunciate ufficialmente; data usata come stima di pianificazione."
+      },
+      "apc": {
+        "model": "conference_registration",
+        "normal_usd": 0,
+        "current_cost_label": "Quota registrazione (PMLR Open Access, no APC)",
+        "waiver_deadline": null,
+        "institutional_eligible": false
+      },
+      "rankings": {
+        "tier": 1,
+        "icore_2026": null,
+        "ccf_2026": null,
+        "wos_index": null,
+        "jcr_quartile": null,
+        "impact_factor": null,
+        "scopus_quartile": null,
+        "citescore": null,
+        "sjr": null,
+        "indexed_scopus": true,
+        "indexed_wos": false,
+        "indexed_doaj": false,
+        "community_label": "#1 Flagship Mondiale Robot Learning (PMLR)"
+      },
+      "orientation": { "theoretical": 62, "applied": 98, "industrial": 45 },
+      "selectivity": "very_high",
+      "topics": ["robot-learning", "vla", "embodied-ai", "manipulation", "rl-il", "imitation-learning", "reinforcement-learning", "sim2real", "contrastive-learning", "peg-in-hole", "foundation-models"],
+      "aims_scope": "The Conference on Robot Learning (CoRL) is the premier single-track conference at the intersection of robotics and machine learning. Emphasis is placed on novel algorithms and real-world robot validation across Vision-Language-Action (VLA) models, imitation learning, reinforcement learning, residual RL, sim-to-real transfer, contact-rich manipulation, dexterous control, world models, tactile/visual sensing, and embodied foundation models.",
+      "procedure_checklist": [
+        "Monitorare uscita CFP ufficiale tra gennaio e febbraio 2027",
+        "Garantire validazione su manipolatore reale (essenziale per competitività CoRL)",
+        "Includere ablation esaustive, limiti e sezione Limitations obbligatoria",
+        "Preparare video supplementare anonimo e file zip di codice/reproducibility",
+        "Verificare double-blind su template CoRL (8 pp + references) e OpenReview"
+      ],
+      "links": {
+        "homepage": "https://www.corl.org/",
+        "cfp_or_scope": "https://www.corl.org/",
+        "guidelines_or_apc": "https://www.corl.org/",
+        "indexing": "https://proceedings.mlr.press/"
+      },
+      "verification": {
+        "last_verified": "2026-12-22",
+        "status": "ok",
+        "warning": "CFP 2027 ancora da annunciare (stima storica: fine maggio 2027).",
+        "verify_url": "https://www.corl.org/",
+        "expected_patterns": ["CoRL", "Robot Learning"]
+      }
+    },
+    {
+      "id": "neurips-2027",
+      "name": "Advances in Neural Information Processing Systems (NeurIPS 2027)",
+      "short_name": "NeurIPS 2027",
+      "type": "conference",
+      "category": "conference",
+      "publisher": "NeurIPS Foundation",
+      "issn": null,
+      "location": "Europa (città e giorni TBD)",
+      "event_dates": "Dicembre 2027 (TBD)",
+      "deadlines": {
+        "abstract": null,
+        "paper": "2027-05-15",
+        "special_issue": null,
+        "is_tbd": true,
+        "estimated_window": "Metà maggio 2027 (stima storica; nel 2026 abstract 4 mag).",
+        "deadline_note": "Deadline ufficiale non ancora pubblicata; sede confermata in Europa."
+      },
+      "apc": {
+        "model": "conference_registration",
+        "normal_usd": 0,
+        "current_cost_label": "Quota registrazione (OA proceedings, no APC)",
+        "waiver_deadline": null,
+        "institutional_eligible": false
+      },
+      "rankings": {
+        "tier": 1,
+        "icore_2026": "A*",
+        "ccf_2026": "A",
+        "wos_index": null,
+        "jcr_quartile": null,
+        "impact_factor": null,
+        "scopus_quartile": null,
+        "citescore": null,
+        "sjr": null,
+        "indexed_scopus": true,
+        "indexed_wos": false,
+        "indexed_doaj": false,
+        "community_label": "ICORE 2026: A* · CCF 2026: A · Top-1/3 AI & ML"
+      },
+      "orientation": { "theoretical": 90, "applied": 78, "industrial": 25 },
+      "selectivity": "very_high",
+      "topics": ["machine-learning", "reinforcement-learning", "representation-learning", "contrastive-learning", "foundation-models", "vla", "embodied-ai", "optimization", "theory", "safety"],
+      "aims_scope": "NeurIPS welcomes foundational and empirical breakthroughs in machine learning, deep learning, reinforcement learning, representation learning, contrastive and self-supervised learning, generative and foundation models, embodied AI and control, optimization, theory, probabilistic modeling, datasets/benchmarks, and trustworthy/safe AI.",
+      "procedure_checklist": [
+        "Monitorare uscita CFP e Paper Checklist obbligatoria nella primavera 2027",
+        "Assicurarsi che il contributo abbia forte generalità ML/RL (oltre al solo task robotico)",
+        "Compilare NeurIPS Paper Checklist, Broader Impacts e Compute details",
+        "Verificare account OpenReview e limite di 9 pp main + references/appendix"
+      ],
+      "links": {
+        "homepage": "https://neurips.cc/",
+        "cfp_or_scope": "https://neurips.cc/Conferences/FutureMeetings",
+        "guidelines_or_apc": "https://neurips.cc/",
+        "indexing": "https://proceedings.neurips.cc/"
+      },
+      "verification": {
+        "last_verified": "2026-12-22",
+        "status": "ok",
+        "warning": "Deadline TBD (stima storica metà maggio 2027). Sede confermata in Europa.",
+        "verify_url": "https://neurips.cc/Conferences/FutureMeetings",
+        "expected_patterns": ["2027", "Europe|NeurIPS"]
+      }
+    },
+    {
+      "id": "etfa-2027",
+      "name": "IEEE International Conference on Emerging Technologies and Factory Automation (ETFA 2027)",
+      "short_name": "IEEE ETFA 2027",
+      "type": "conference",
+      "category": "conference",
+      "publisher": "IEEE IES",
+      "issn": null,
+      "location": "Pisa, Italia",
+      "event_dates": "7–10 set 2027",
+      "deadlines": {
+        "abstract": null,
+        "paper": "2027-04-01",
+        "special_issue": null,
+        "is_tbd": true,
+        "estimated_window": "Marzo–aprile 2027 (stima storica).",
+        "deadline_note": "Deadline non ancora annunciata; sede confermata a Pisa."
+      },
+      "apc": {
+        "model": "conference_registration",
+        "normal_usd": 0,
+        "current_cost_label": "Quota registrazione IEEE IES (no APC)",
+        "waiver_deadline": null,
+        "institutional_eligible": false
+      },
+      "rankings": {
+        "tier": 3,
+        "icore_2026": null,
+        "ccf_2026": null,
+        "wos_index": null,
+        "jcr_quartile": null,
+        "impact_factor": null,
+        "scopus_quartile": null,
+        "citescore": null,
+        "sjr": null,
+        "indexed_scopus": true,
+        "indexed_wos": false,
+        "indexed_doaj": false,
+        "community_label": "Conferenza Chiave IEEE IES (Factory Automation)"
+      },
+      "orientation": { "theoretical": 25, "applied": 78, "industrial": 96 },
+      "selectivity": "medium",
+      "topics": ["smart-manufacturing", "industrial-robotics", "automation", "digital-twins", "neuro-symbolic", "assembly", "collaborative-robots", "cyber-physical-systems", "llm-robotics"],
+      "aims_scope": "IEEE ETFA addresses emerging technologies for factory and industrial automation, cyber-physical production systems, industrial robotics, collaborative robots, AI and LLM-assisted manufacturing, neuro-symbolic engineering pipelines, digital twins, industrial IoT, real-time control, machine vision, and flexible assembly lines.",
+      "procedure_checklist": [
+        "Monitorare uscita CFP ufficiale per Track Regular e Work-in-Progress",
+        "Preparare manoscritto IEEE two-column (max 8 pp regular / 4 pp WIP)",
+        "Gestire clearance industriale per eventuali dati o layout di produzione"
+      ],
+      "links": {
+        "homepage": "https://etfa2027.ieee-ies.org/",
+        "cfp_or_scope": "https://etfa2027.ieee-ies.org/",
+        "guidelines_or_apc": "https://etfa2027.ieee-ies.org/",
+        "indexing": "https://ieeexplore.ieee.org/"
+      },
+      "verification": {
+        "last_verified": "2026-12-22",
+        "status": "ok",
+        "warning": "Deadline TBD (stima storica marzo–aprile 2027).",
+        "verify_url": "https://etfa2027.ieee-ies.org/",
+        "expected_patterns": ["2027", "Pisa|ETFA"]
+      }
+    },
+    {
+      "id": "aaai-2028",
+      "name": "AAAI Conference on Artificial Intelligence (AAAI-28)",
+      "short_name": "AAAI-28",
+      "type": "conference",
+      "category": "conference",
+      "publisher": "AAAI",
+      "issn": null,
+      "location": "TBD",
+      "event_dates": "Stimato febbraio 2028 (TBD)",
+      "deadlines": {
+        "abstract": null,
+        "paper": "2027-08-01",
+        "special_issue": null,
+        "is_tbd": true,
+        "estimated_window": "Fine luglio / inizio agosto 2027 (stima storica).",
+        "deadline_note": "CFP 2028 non ancora pubblicata."
+      },
+      "apc": {
+        "model": "conference_registration",
+        "normal_usd": 0,
+        "current_cost_label": "Quota registrazione AAAI (OA, no APC)",
+        "waiver_deadline": null,
+        "institutional_eligible": false
+      },
+      "rankings": {
+        "tier": 1,
+        "icore_2026": "A*",
+        "ccf_2026": "A",
+        "wos_index": null,
+        "jcr_quartile": null,
+        "impact_factor": null,
+        "scopus_quartile": null,
+        "citescore": null,
+        "sjr": null,
+        "indexed_scopus": true,
+        "indexed_wos": false,
+        "indexed_doaj": false,
+        "community_label": "ICORE 2026: A* · CCF 2026: A"
+      },
+      "orientation": { "theoretical": 78, "applied": 78, "industrial": 40 },
+      "selectivity": "very_high",
+      "topics": ["ai", "reinforcement-learning", "hierarchical-rl", "planning", "neuro-symbolic", "vla", "embodied-ai", "safety", "robotics", "multi-agent"],
+      "aims_scope": "AAAI publishes foundational and applied research across artificial intelligence, including machine learning, reinforcement learning, hierarchical RL, planning and reasoning, neuro-symbolic integration, multi-agent systems, computer vision, vision-language-action agents, robotics, AI safety, and AI for industrial impact.",
+      "procedure_checklist": [
+        "Monitorare CFP AAAI-28 tra maggio e giugno 2027",
+        "Preparare abstract obbligatorio + 7 pp main (+ 2 pp references) in template AAAI",
+        "Controllare policy su sottomissioni multiple e reproducibility checklist"
+      ],
+      "links": {
+        "homepage": "https://aaai.org/",
+        "cfp_or_scope": "https://aaai.org/",
+        "guidelines_or_apc": "https://aaai.org/",
+        "indexing": "https://ojs.aaai.org/"
+      },
+      "verification": {
+        "last_verified": "2026-12-22",
+        "status": "ok",
+        "warning": "Deadline TBD (stima storica fine luglio / inizio agosto 2027).",
+        "verify_url": "https://aaai.org/",
+        "expected_patterns": ["AAAI"]
+      }
+    },
+    {
+      "id": "iclr-2028",
+      "name": "International Conference on Learning Representations (ICLR 2028)",
+      "short_name": "ICLR 2028",
+      "type": "conference",
+      "category": "conference",
+      "publisher": "ICLR / OpenReview",
+      "issn": null,
+      "location": "TBD",
+      "event_dates": "Stimato aprile/maggio 2028 (TBD)",
+      "deadlines": {
+        "abstract": null,
+        "paper": "2027-09-28",
+        "special_issue": null,
+        "is_tbd": true,
+        "estimated_window": "Abstract metà settembre / Paper fine settembre 2027 (stima storica).",
+        "deadline_note": "CFP 2028 non ancora annunciata; promossa a CCF A nel 2026."
+      },
+      "apc": {
+        "model": "conference_registration",
+        "normal_usd": 0,
+        "current_cost_label": "Quota registrazione (OpenReview OA, no APC)",
+        "waiver_deadline": null,
+        "institutional_eligible": false
+      },
+      "rankings": {
+        "tier": 1,
+        "icore_2026": "A*",
+        "ccf_2026": "A",
+        "wos_index": null,
+        "jcr_quartile": null,
+        "impact_factor": null,
+        "scopus_quartile": null,
+        "citescore": null,
+        "sjr": null,
+        "indexed_scopus": true,
+        "indexed_wos": false,
+        "indexed_doaj": false,
+        "community_label": "ICORE 2026: A* · CCF 2026: A (promossa 2026)"
+      },
+      "orientation": { "theoretical": 85, "applied": 85, "industrial": 28 },
+      "selectivity": "very_high",
+      "topics": ["representation-learning", "contrastive-learning", "foundation-models", "vla", "reinforcement-learning", "imitation-learning", "robot-learning", "embodied-ai", "machine-learning"],
+      "aims_scope": "ICLR is globally dedicated to advancing representation learning across deep learning, contrastive and self-supervised learning, foundation models, multimodal vision-language-action (VLA) architectures, reinforcement learning, imitation learning, robotics learning, world models, generative modeling, robustness, and interpretability.",
+      "procedure_checklist": [
+        "Monitorare uscita CFP ufficiale nell'estate 2027",
+        "Aggiornare profilo OpenReview e prepararsi alla public open peer review",
+        "Valutare coordinamento con ICRA 2028 (15 set 2027) per evitare sovrapposizione/dual submission",
+        "Includere Reproducibility Statement ed Ethics Statement"
+      ],
+      "links": {
+        "homepage": "https://iclr.cc/",
+        "cfp_or_scope": "https://iclr.cc/Conferences/FutureMeetings",
+        "guidelines_or_apc": "https://iclr.cc/",
+        "indexing": "https://openreview.net/"
+      },
+      "verification": {
+        "last_verified": "2026-12-22",
+        "status": "ok",
+        "warning": "Deadline TBD (stima storica fine settembre 2027).",
+        "verify_url": "https://iclr.cc/Conferences/FutureMeetings",
+        "expected_patterns": ["ICLR", "2028|Future"]
+      }
+    },
+    {
+      "id": "birob",
+      "name": "Biomimetic Intelligence and Robotics (BIROB)",
+      "short_name": "BIROB",
+      "type": "journal",
+      "category": "apc_waiver_indexed",
+      "publisher": "KeAi / Elsevier (Shandong University)",
+      "issn": "2667-3797",
+      "location": null,
+      "event_dates": null,
+      "deadlines": {
+        "abstract": null,
+        "paper": "2026-12-31",
+        "special_issue": "2027-05-31",
+        "is_tbd": false,
+        "estimated_window": null,
+        "deadline_note": "Tutti gli APC 100% waived per articoli sottomessi entro il 31 dic 2026. SI Medical Robotics aperta fino al 31 mag 2027."
+      },
+      "apc": {
+        "model": "waiver_deadline",
+        "normal_usd": 1800,
+        "current_cost_label": "USD 0 (Waived fino al 31 dic 2026; poi USD 1,800 Full / USD 900 Short)",
+        "waiver_deadline": "2026-12-31",
+        "institutional_eligible": false
+      },
+      "rankings": {
+        "tier": 2,
+        "icore_2026": null,
+        "ccf_2026": null,
+        "wos_index": "ESCI",
+        "jcr_quartile": "Q1",
+        "impact_factor": 8.6,
+        "scopus_quartile": "Q1",
+        "citescore": 11.5,
+        "sjr": null,
+        "indexed_scopus": true,
+        "indexed_wos": true,
+        "indexed_doaj": true,
+        "community_label": "WoS ESCI Q1 Robotics (IF 8.6) · Scopus Q1 (CiteScore 11.5)"
+      },
+      "orientation": { "theoretical": 45, "applied": 92, "industrial": 55 },
+      "selectivity": "medium_high",
+      "topics": ["bio-inspired", "cerebellar", "robotics", "manipulation", "peg-in-hole", "tactile", "vla", "control", "human-robot-interaction", "reinforcement-learning", "sensors", "industrial-robotics"],
+      "aims_scope": "Biomimetic Intelligence and Robotics (BIROB) publishes original, high-quality, peer-reviewed theoretical and applied research and reviews in robotics, biomimetics, and artificial intelligence. Topics include autonomous systems, biomimetic and bio-inspired design and control, cerebellar/neuro-inspired learning, industrial robotics, manipulation and insertion tasks (including VTLA vision-tactile-language-action), kinematics and dynamics, motion planning and control, machine learning, human-robot interaction, humanoids, exoskeletons, and bionic sensing.",
+      "procedure_checklist": [
+        "Verificare che il manoscritto sia inviato prima del 31 dic 2026 per bloccare USD 0 APC",
+        "Preparare Graphical Abstract (min 1328 px) e Highlights",
+        "Inserire dichiarazione GenAI Elsevier se usati strumenti di assistenza",
+        "Completare CRediT author contributions e competing interests",
+        "Caricare su Editorial Manager con 48h di anticipo"
+      ],
+      "links": {
+        "homepage": "https://www.keaipublishing.com/en/journals/biomimetic-intelligence-and-robotics/",
+        "cfp_or_scope": "https://www.keaipublishing.com/en/journals/biomimetic-intelligence-and-robotics/",
+        "guidelines_or_apc": "https://www.keaipublishing.com/en/journals/biomimetic-intelligence-and-robotics/open-access/",
+        "indexing": "https://www.keaipublishing.com/en/journals/biomimetic-intelligence-and-robotics/abstracting-and-indexing/"
+      },
+      "verification": {
+        "last_verified": "2026-12-22",
+        "status": "urgent",
+        "warning": "Waiver APC 100% in scadenza tra pochi giorni (31 dic 2026). Indicizzato in WoS ESCI (non ancora SCIE).",
+        "verify_url": "https://www.keaipublishing.com/en/journals/biomimetic-intelligence-and-robotics/open-access/",
+        "expected_patterns": ["31-12-2026|31 December 2026", "waived"]
+      }
+    },
+    {
+      "id": "jai",
+      "name": "Journal of Automation and Intelligence (JAI)",
+      "short_name": "JAI",
+      "type": "journal",
+      "category": "apc_waiver_indexed",
+      "publisher": "KeAi / Elsevier (Chongqing University)",
+      "issn": "2949-8554",
+      "location": null,
+      "event_dates": null,
+      "deadlines": {
+        "abstract": null,
+        "paper": "2026-12-31",
+        "special_issue": null,
+        "is_tbd": false,
+        "estimated_window": null,
+        "deadline_note": "APC 100% waived per articoli sottomessi prima del 31 dic 2026. Appena entrato in WoS ESCI il 25 nov 2026."
+      },
+      "apc": {
+        "model": "waiver_deadline",
+        "normal_usd": 1000,
+        "current_cost_label": "USD 0 (Waived fino al 31 dic 2026; poi USD 1,000 + tasse)",
+        "waiver_deadline": "2026-12-31",
+        "institutional_eligible": false
+      },
+      "rankings": {
+        "tier": 2,
+        "icore_2026": null,
+        "ccf_2026": null,
+        "wos_index": "ESCI",
+        "jcr_quartile": "Atteso JCR 2027",
+        "impact_factor": null,
+        "scopus_quartile": "Q1",
+        "citescore": 8.6,
+        "sjr": 1.558,
+        "indexed_scopus": true,
+        "indexed_wos": true,
+        "indexed_doaj": true,
+        "community_label": "Scopus Q1 (CiteScore 8.6, SJR 1.558) · WoS ESCI (nov 2026)"
+      },
+      "orientation": { "theoretical": 70, "applied": 88, "industrial": 65 },
+      "selectivity": "medium_high",
+      "topics": ["control", "automation", "reinforcement-learning", "adaptive-control", "safety", "llm-robotics", "multi-agent", "machine-learning", "perception", "robotics"],
+      "aims_scope": "Journal of Automation and Intelligence (JAI) bridges control theory and machine learning to handle nonlinearity, uncertainty, and scalability in complex modern systems. Areas of interest include: theory and applications of control, decision-making, adaptive and learning-based control, safety control, reinforcement learning; cognition, reasoning, large language models (LLMs) for robotics and multi-agent systems; AI-driven autonomous systems, computation, and vision.",
+      "procedure_checklist": [
+        "Sottomettere entro il 31 dic 2026 per bloccare waiver USD 1,000",
+        "Preparare manoscritto in LaTeX KeAi/Elsevier con struttura teorico-sperimentale chiara",
+        "Includere Graphical Abstract, Highlights e dichiarazione GenAI",
+        "Caricare su Editorial Manager entro il 29 dic 2026"
+      ],
+      "links": {
+        "homepage": "https://www.keaipublishing.com/en/journals/journal-of-automation-and-intelligence/",
+        "cfp_or_scope": "https://www.keaipublishing.com/en/journals/journal-of-automation-and-intelligence/",
+        "guidelines_or_apc": "https://www.keaipublishing.com/en/journals/journal-of-automation-and-intelligence/open-access-journal/",
+        "indexing": "https://www.cqu.edu.cn/info/1611/70171.htm"
+      },
+      "verification": {
+        "last_verified": "2026-12-22",
+        "status": "urgent",
+        "warning": "Waiver APC 100% in scadenza il 31 dic 2026. Appena ammesso in WoS ESCI (25 nov 2026).",
+        "verify_url": "https://www.keaipublishing.com/en/journals/journal-of-automation-and-intelligence/open-access-journal/",
+        "expected_patterns": ["31 December 2026|31-12-2026", "waived"]
+      }
+    },
+    {
+      "id": "eips",
+      "name": "Embodied Intelligence in Physical Systems (EIPS)",
+      "short_name": "EIPS",
+      "type": "journal",
+      "category": "apc_waiver_indexed",
+      "publisher": "KeAi / Elsevier (ScienceDirect)",
+      "issn": "3118-023X",
+      "location": null,
+      "event_dates": null,
+      "deadlines": {
+        "abstract": null,
+        "paper": "2027-06-30",
+        "special_issue": null,
+        "is_tbd": false,
+        "estimated_window": null,
+        "deadline_note": "Rinominato da IoT and Cyber-Physical Systems. Pagine /en/: 30 giu 2027; vecchia pagina /cn/: 31 dic 2026 — confermare via email."
+      },
+      "apc": {
+        "model": "waiver_deadline",
+        "normal_usd": 700,
+        "current_cost_label": "USD 0 (Waived fino al 30 giu 2027; poi USD 700 + tasse)",
+        "waiver_deadline": "2027-06-30",
+        "institutional_eligible": false
+      },
+      "rankings": {
+        "tier": 2,
+        "icore_2026": null,
+        "ccf_2026": null,
+        "wos_index": null,
+        "jcr_quartile": null,
+        "impact_factor": null,
+        "scopus_quartile": "Q1 (ereditato da IoT-CPS)",
+        "citescore": 69.4,
+        "sjr": null,
+        "indexed_scopus": true,
+        "indexed_wos": false,
+        "indexed_doaj": true,
+        "community_label": "Scopus Q1 (CiteScore 69.4 ereditato) · Ei Compendex"
+      },
+      "orientation": { "theoretical": 45, "applied": 94, "industrial": 75 },
+      "selectivity": "medium_high",
+      "topics": ["embodied-ai", "vla", "robot-learning", "rl-il", "sim2real", "manipulation", "tactile", "digital-twins", "smart-manufacturing", "safety", "human-robot-interaction"],
+      "aims_scope": "Embodied Intelligence in Physical Systems (EIPS) focuses on the deep integration of perception, cognition, and action in physical systems. Key areas explicitly include: Vision-Language-Action (VLA) models, VLMs and LLMs as cognitive engines, world models, symbolic reasoning, embodied foundation models; deep reinforcement learning, imitation learning, self-supervised adaptation; Sim2Real and digital twins; visual, tactile, and auditory sensor fusion; human-robot-physical world collaboration; edge real-time control; behavioral safety; and real-world deployment in smart manufacturing and intelligent logistics.",
+      "procedure_checklist": [
+        "Inviare email all'editorial office nel Q1 2027 per conferma scritta scadenza 30 giu 2027",
+        "Verificare su Scopus Sources continuità di copertura per ISSN 3118-023X post-rebranding",
+        "Preparare manoscritto in LaTeX KeAi/Elsevier + Graphical Abstract",
+        "Compilare dichiarazione GenAI Elsevier e CRediT statement",
+        "Effettuare upload su Editorial Manager entro 28 giu 2027"
+      ],
+      "links": {
+        "homepage": "https://www.keaipublishing.com/en/journals/embodied-intelligence-in-physical-systems/",
+        "cfp_or_scope": "https://www.keaipublishing.com/en/journals/embodied-intelligence-in-physical-systems/",
+        "guidelines_or_apc": "https://www.keaipublishing.com/en/journals/embodied-intelligence-in-physical-systems/guide-for-authors/",
+        "indexing": "https://www.keaipublishing.com/en/journals/embodied-intelligence-in-physical-systems/abstracting-and-indexing/"
+      },
+      "verification": {
+        "last_verified": "2026-12-22",
+        "status": "warning",
+        "warning": "Discrepanza /cn/ (31 dic 2026) vs /en/ (30 giu 2027) e verifica continuità Scopus post-cambio titolo da IoT-CPS.",
+        "verify_url": "https://www.keaipublishing.com/en/journals/embodied-intelligence-in-physical-systems/guide-for-authors/",
+        "expected_patterns": ["30 June 2027", "waived"]
+      }
+    },
+    {
+      "id": "fundamental-research",
+      "name": "Fundamental Research",
+      "short_name": "Fundamental Research",
+      "type": "journal",
+      "category": "apc_waiver_indexed",
+      "publisher": "KeAi / Elsevier (NSFC)",
+      "issn": "2667-3258",
+      "location": null,
+      "event_dates": null,
+      "deadlines": {
+        "abstract": null,
+        "paper": "2027-12-31",
+        "special_issue": null,
+        "is_tbd": false,
+        "estimated_window": null,
+        "deadline_note": "APC USD 980 waived per tutti i paper sottomessi prima del 31 dic 2027."
+      },
+      "apc": {
+        "model": "waiver_deadline",
+        "normal_usd": 980,
+        "current_cost_label": "USD 0 (Waived fino al 31 dic 2027; poi USD 980 + tasse)",
+        "waiver_deadline": "2027-12-31",
+        "institutional_eligible": false
+      },
+      "rankings": {
+        "tier": 1,
+        "icore_2026": null,
+        "ccf_2026": null,
+        "wos_index": "SCIE",
+        "jcr_quartile": "Q1",
+        "impact_factor": 7.0,
+        "scopus_quartile": "Q1",
+        "citescore": 11.5,
+        "sjr": null,
+        "indexed_scopus": true,
+        "indexed_wos": true,
+        "indexed_doaj": true,
+        "community_label": "WoS SCIE Q1 (IF 7.0) · Scopus Q1 (93° pct)"
+      },
+      "orientation": { "theoretical": 75, "applied": 72, "industrial": 42 },
+      "selectivity": "very_high",
+      "topics": ["ai", "robotics", "engineering", "information-sciences", "embodied-ai", "sensors", "control", "interdisciplinary", "survey"],
+      "aims_scope": "Fundamental Research is a multidisciplinary open-access journal supervised by NSFC covering high-calibre original research articles, authoritative reviews, and perspectives across natural sciences, engineering, materials science, information sciences, management sciences, and interdisciplinary high-tech fields including robotics sensing, intelligent systems, and automation.",
+      "procedure_checklist": [
+        "Verificare che il contributo abbia respiro interdisciplinare o valore di review ad alto impatto",
+        "Preparare cover letter con chiara motivazione di significatività ampia",
+        "Curare figure publication-grade e Graphical Abstract",
+        "Sottomettere entro il 31 dic 2027 (peer review media ~9 settimane)"
+      ],
+      "links": {
+        "homepage": "https://www.keaipublishing.com/en/journals/fundamental-research/",
+        "cfp_or_scope": "https://www.keaipublishing.com/en/journals/fundamental-research/",
+        "guidelines_or_apc": "https://www.keaipublishing.com/en/journals/fundamental-research/open-access-journal/",
+        "indexing": "https://www.keaipublishing.com/en/journals/fundamental-research/"
+      },
+      "verification": {
+        "last_verified": "2026-12-22",
+        "status": "ok",
+        "warning": null,
+        "verify_url": "https://www.keaipublishing.com/en/journals/fundamental-research/open-access-journal/",
+        "expected_patterns": ["31st of December 2027|31 December 2027", "waived"]
+      }
+    },
+    {
+      "id": "jicv",
+      "name": "Journal of Intelligent and Connected Vehicles (JICV)",
+      "short_name": "JICV",
+      "type": "journal",
+      "category": "apc_waiver_indexed",
+      "publisher": "Tsinghua University Press / SciOpen",
+      "issn": "2399-9802",
+      "location": null,
+      "event_dates": null,
+      "deadlines": {
+        "abstract": null,
+        "paper": "2027-07-15",
+        "special_issue": null,
+        "is_tbd": false,
+        "estimated_window": null,
+        "deadline_note": "⚠️ Waiver discrezionale TUP su articoli PUBBLICATI 2025–2027. Target prudenziale invio: 15 lug 2027 (media ~25 gg acc. / ~60 gg pub.)."
+      },
+      "apc": {
+        "model": "waiver_deadline",
+        "normal_usd": 0,
+        "current_cost_label": "USD 0 (TUP copre paper pubblicati 2025–2027, discrezionale)",
+        "waiver_deadline": "2027-12-31",
+        "institutional_eligible": false
+      },
+      "rankings": {
+        "tier": 2,
+        "icore_2026": null,
+        "ccf_2026": null,
+        "wos_index": "ESCI",
+        "jcr_quartile": "Q1",
+        "impact_factor": 6.3,
+        "scopus_quartile": "Q1",
+        "citescore": 13.3,
+        "sjr": null,
+        "indexed_scopus": true,
+        "indexed_wos": true,
+        "indexed_doaj": true,
+        "community_label": "WoS ESCI Q1 (IF 6.3) · Scopus Q1 (CiteScore 13.3)"
+      },
+      "orientation": { "theoretical": 45, "applied": 90, "industrial": 75 },
+      "selectivity": "medium_high",
+      "topics": ["autonomous-vehicles", "perception", "planning", "control", "safety", "multimodal", "sensor-fusion", "simulation"],
+      "aims_scope": "Journal of Intelligent and Connected Vehicles (JICV) publishes peer-reviewed open-access papers on intelligent and connected vehicle technology, autonomous driving decision-making and control, environmental perception, multisensor information fusion, advanced planning algorithms, human-machine interfaces, multimodal LLMs for autonomy, safety and reliability, and simulation testing.",
+      "procedure_checklist": [
+        "Confermare via email copertura TUP prima dell'invio (policy 'at its discretion')",
+        "Sottomettere entro metà luglio 2027 per permettere pubblicazione entro il 31 dic 2027",
+        "Usare il sistema ScholarOne jicv-thu (non IEEE, transizione completata nel 2026)"
+      ],
+      "links": {
+        "homepage": "https://www.sciopen.com/journal/2399-9802",
+        "cfp_or_scope": "https://www.sciopen.com/journal/2399-9802",
+        "guidelines_or_apc": "https://www.sciopen.com/journal/2399-9802",
+        "indexing": "https://www.sciopen.com/journal/2399-9802"
+      },
+      "verification": {
+        "last_verified": "2026-12-22",
+        "status": "warning",
+        "warning": "Il waiver vale per articoli PUBBLICATI (non solo sottomessi) entro il 2027 ed è discrezionale.",
+        "verify_url": "https://www.sciopen.com/journal/2399-9802",
+        "expected_patterns": ["2025 to 2027", "open access fee"]
+      }
+    },
+    {
+      "id": "risk-sciences",
+      "name": "Risk Sciences",
+      "short_name": "Risk Sciences",
+      "type": "journal",
+      "category": "apc_waiver_indexed",
+      "publisher": "KeAi / Elsevier (Tsinghua SEM)",
+      "issn": "2950-6298",
+      "location": null,
+      "event_dates": null,
+      "deadlines": {
+        "abstract": null,
+        "paper": "2027-12-31",
+        "special_issue": "2027-06-01",
+        "is_tbd": false,
+        "estimated_window": null,
+        "deadline_note": "Waiver APC fino al 31 dic 2027. Special Issue 'Next-Gen AI & Intelligent Technologies in Engineering': 1 giu 2027."
+      },
+      "apc": {
+        "model": "waiver_deadline",
+        "normal_usd": 500,
+        "current_cost_label": "USD 0 (Waived fino al 31 dic 2027; poi USD 500 + tasse)",
+        "waiver_deadline": "2027-12-31",
+        "institutional_eligible": false
+      },
+      "rankings": {
+        "tier": 3,
+        "icore_2026": null,
+        "ccf_2026": null,
+        "wos_index": null,
+        "jcr_quartile": null,
+        "impact_factor": null,
+        "scopus_quartile": "Indicizzato (senza CiteScore)",
+        "citescore": null,
+        "sjr": null,
+        "indexed_scopus": true,
+        "indexed_wos": false,
+        "indexed_doaj": true,
+        "community_label": "Scopus + DOAJ (giovane)"
+      },
+      "orientation": { "theoretical": 50, "applied": 68, "industrial": 70 },
+      "selectivity": "medium",
+      "topics": ["safety", "reliability", "ai-governance", "robotics", "uncertainty", "industrial-ai", "risk-analysis"],
+      "aims_scope": "Risk Sciences publishes academic research and industry practices on identification, quantification, analysis, and governance of risks and uncertainties across engineering, management, and disruptive technologies, explicitly including safety and responsible use of AI/ML, robotization, reliability and quality, and industrial uncertainty management.",
+      "procedure_checklist": [
+        "Inquadrare chiaramente l'angolo safety, reliability o gestione del rischio AI/robotica",
+        "Valutare la Special Issue 'Next-Gen AI & Intelligent Tech in Engineering' (1 giu 2027)",
+        "Sottomettere entro il 31 dic 2027 per bloccare USD 0 APC"
+      ],
+      "links": {
+        "homepage": "https://www.keaipublishing.com/en/journals/risk-sciences/",
+        "cfp_or_scope": "https://www.keaipublishing.com/en/journals/risk-sciences/",
+        "guidelines_or_apc": "https://www.keaipublishing.com/en/journals/risk-sciences/",
+        "indexing": "https://www.keaipublishing.com/en/journals/risk-sciences/"
+      },
+      "verification": {
+        "last_verified": "2026-12-22",
+        "status": "ok",
+        "warning": null,
+        "verify_url": "https://www.keaipublishing.com/en/journals/risk-sciences/",
+        "expected_patterns": ["31 December 2027", "waived"]
+      }
+    },
+    {
+      "id": "dsm",
+      "name": "Data Science and Management (DSM)",
+      "short_name": "DSM",
+      "type": "journal",
+      "category": "apc_waiver_indexed",
+      "publisher": "KeAi / Elsevier (Xi'an Jiaotong University)",
+      "issn": "2666-7649",
+      "location": null,
+      "event_dates": null,
+      "deadlines": {
+        "abstract": null,
+        "paper": "2028-12-31",
+        "special_issue": null,
+        "is_tbd": false,
+        "estimated_window": null,
+        "deadline_note": "Waiver fino al 31 dic 2028 ('could be adjusted according to the development of the journal')."
+      },
+      "apc": {
+        "model": "waiver_deadline",
+        "normal_usd": 1000,
+        "current_cost_label": "USD 0 (Waived fino al 31 dic 2028; poi USD 1,000 + tasse)",
+        "waiver_deadline": "2028-12-31",
+        "institutional_eligible": false
+      },
+      "rankings": {
+        "tier": 2,
+        "icore_2026": null,
+        "ccf_2026": null,
+        "wos_index": null,
+        "jcr_quartile": null,
+        "impact_factor": null,
+        "scopus_quartile": "Q1",
+        "citescore": 14.4,
+        "sjr": 1.134,
+        "indexed_scopus": true,
+        "indexed_wos": false,
+        "indexed_doaj": true,
+        "community_label": "Scopus Q1 (CiteScore 14.4, SJR 1.134) · Ei Compendex"
+      },
+      "orientation": { "theoretical": 40, "applied": 70, "industrial": 82 },
+      "selectivity": "medium_high",
+      "topics": ["data-science", "machine-learning", "industrial-ai", "digital-engineering", "operations", "decision-making", "smart-manufacturing"],
+      "aims_scope": "Data Science and Management (DSM) publishes original research, reviews, and technical reports on machine learning and intelligent management, data mining, data-driven decision making, intelligent computing and algorithms, digital engineering management, operations optimization, and data-driven intelligent system management across industry and engineering.",
+      "procedure_checklist": [
+        "Verificare che il taglio del paper riguardi analytics, management o digital engineering",
+        "Controllare che il waiver sia ancora attivo prima dell'invio (clausola di revisione)",
+        "Verificare compatibilità licenza CC BY-NC-ND con il proprio ente finanziatore"
+      ],
+      "links": {
+        "homepage": "https://www.keaipublishing.com/en/journals/data-science-and-management/",
+        "cfp_or_scope": "https://www.keaipublishing.com/en/journals/data-science-and-management/",
+        "guidelines_or_apc": "https://www.keaipublishing.com/en/journals/data-science-and-management/open-access/",
+        "indexing": "https://www.keaipublishing.com/en/journals/data-science-and-management/"
+      },
+      "verification": {
+        "last_verified": "2026-12-22",
+        "status": "ok",
+        "warning": "Clausola di possibile modifica anticipata del periodo di waiver.",
+        "verify_url": "https://www.keaipublishing.com/en/journals/data-science-and-management/open-access/",
+        "expected_patterns": ["31st of December 2028|31 December 2028", "waived"]
+      }
+    },
+    {
+      "id": "prx-intelligence",
+      "name": "PRX Intelligence",
+      "short_name": "PRX Intelligence",
+      "type": "journal",
+      "category": "apc_waiver_emerging",
+      "publisher": "American Physical Society (APS)",
+      "issn": "3070-0329",
+      "location": null,
+      "event_dates": null,
+      "deadlines": {
+        "abstract": null,
+        "paper": "2026-12-31",
+        "special_issue": null,
+        "is_tbd": false,
+        "estimated_window": null,
+        "deadline_note": "Full waiver per sottomissioni e transfer ricevuti prima del 1 gen 2027 (on or before 31 Dec 2026)."
+      },
+      "apc": {
+        "model": "waiver_deadline",
+        "normal_usd": 0,
+        "current_cost_label": "USD 0 (Waived fino al 31 dic 2026; poi tariffe APS)",
+        "waiver_deadline": "2026-12-31",
+        "institutional_eligible": false
+      },
+      "rankings": {
+        "tier": 1,
+        "icore_2026": null,
+        "ccf_2026": null,
+        "wos_index": null,
+        "jcr_quartile": null,
+        "impact_factor": null,
+        "scopus_quartile": null,
+        "citescore": null,
+        "sjr": null,
+        "indexed_scopus": false,
+        "indexed_wos": false,
+        "indexed_doaj": false,
+        "community_label": "Nuovo APS (famiglia PRX) — iter WoS/Scopus/DOAJ"
+      },
+      "orientation": { "theoretical": 88, "applied": 78, "industrial": 28 },
+      "selectivity": "very_high",
+      "topics": ["ai", "machine-learning", "physics-informed", "control", "dynamics", "scientific-ml", "representation-learning", "theory"],
+      "aims_scope": "PRX Intelligence is a highly selective, fully open-access APS journal for impactful AI/ML research that advances physical sciences and related engineering domains, spanning theory, computation, and experiment whenever AI/ML unlocks physics-based scientific understanding, dynamics modeling, interpretability, reliability, or efficiency.",
+      "procedure_checklist": [
+        "Valutare se il lavoro dimostra avanzamento AI/ML radicato in fisica/dinamica/controllo",
+        "Verificare che il regolamento del dottorato accetti un nuovo journal APS in attesa di WoS/Scopus",
+        "Sottomettere entro il 31 dic 2026 (CC-BY 4.0)"
+      ],
+      "links": {
+        "homepage": "https://journals.aps.org/prxintelligence/",
+        "cfp_or_scope": "https://journals.aps.org/prxintelligence/about",
+        "guidelines_or_apc": "https://journals.aps.org/prxintelligence/about",
+        "indexing": "https://journals.aps.org/prxintelligence/about"
+      },
+      "verification": {
+        "last_verified": "2026-12-22",
+        "status": "urgent",
+        "warning": "Waiver in scadenza il 31 dic 2026. Non ancora indicizzato Scopus/WoS (lanciato 2026).",
+        "verify_url": "https://journals.aps.org/prxintelligence/about",
+        "expected_patterns": ["31 December 2026|01 Jan 2027", "waived|waiver"]
+      }
+    },
+    {
+      "id": "smartbot",
+      "name": "SmartBot",
+      "short_name": "SmartBot",
+      "type": "journal",
+      "category": "apc_waiver_emerging",
+      "publisher": "Wiley + Harbin Inst. of Technology (EiC Bradley Nelson)",
+      "issn": "2998-1891",
+      "location": null,
+      "event_dates": null,
+      "deadlines": {
+        "abstract": null,
+        "paper": "2026-12-31",
+        "special_issue": null,
+        "is_tbd": false,
+        "estimated_window": null,
+        "deadline_note": "⚠️ Annuncio 2024: free 2024–2026; foglio Wiley Ott 2026 riporta 'APCs currently waived'. Verificare proroga 2027 via email."
+      },
+      "apc": {
+        "model": "waiver_deadline",
+        "normal_usd": 3200,
+        "current_cost_label": "USD 0 attualmente (listino normale USD 3,200 — verificare proroga 2027)",
+        "waiver_deadline": "2026-12-31",
+        "institutional_eligible": true
+      },
+      "rankings": {
+        "tier": 2,
+        "icore_2026": null,
+        "ccf_2026": null,
+        "wos_index": null,
+        "jcr_quartile": null,
+        "impact_factor": null,
+        "scopus_quartile": null,
+        "citescore": null,
+        "sjr": null,
+        "indexed_scopus": false,
+        "indexed_wos": false,
+        "indexed_doaj": false,
+        "community_label": "Wiley + ETH Zürich/HIT (lanciato 2025, in PMC, non ancora Scopus/WoS)"
+      },
+      "orientation": { "theoretical": 45, "applied": 92, "industrial": 82 },
+      "selectivity": "medium_high",
+      "topics": ["robotics", "embodied-ai", "smart-manufacturing", "industrial-robotics", "human-robot-interaction", "sensors", "control", "soft-robotics", "manipulation", "humanoids"],
+      "aims_scope": "SmartBot (Wiley & HIT, Editor-in-Chief Prof. Bradley Nelson, ETH Zürich) publishes cutting-edge research in robotic manufacturing, embodied AI, humanoid robots, soft robots, medical and micro/nano robots, drive and motion control, artificial intelligence, human-robot interaction, mechanisms, and sensing/detection.",
+      "procedure_checklist": [
+        "Scrivere all'editorial office di SmartBot per confermare proroga del waiver APC al 2027",
+        "Verificare se eleggibile nel contratto Wiley CRUI-CARE 2027 in caso di fine waiver",
+        "Preparare manoscritto secondo le Wiley Author Guidelines"
+      ],
+      "links": {
+        "homepage": "https://onlinelibrary.wiley.com/journal/29981891",
+        "cfp_or_scope": "https://onlinelibrary.wiley.com/journal/29981891",
+        "guidelines_or_apc": "https://authors.wiley.com/asset/Wiley-Journal-APCs-Open-Access.xlsx",
+        "indexing": "https://smee.hit.edu.cn/2025/0610/c20592a371992/page.htm"
+      },
+      "verification": {
+        "last_verified": "2026-12-22",
+        "status": "warning",
+        "warning": "Verificare proroga waiver oltre fine 2026. Non ancora indicizzato Scopus/WoS.",
+        "verify_url": "https://onlinelibrary.wiley.com/journal/29981891",
+        "expected_patterns": ["SmartBot", "Wiley|Open"]
+      }
+    },
+    {
+      "id": "aiia",
+      "name": "Artificial Intelligence & Industrial Automation (AIIA)",
+      "short_name": "AIIA",
+      "type": "journal",
+      "category": "apc_waiver_emerging",
+      "publisher": "KeAi / Elsevier (Central South University)",
+      "issn": "3118-278X",
+      "location": null,
+      "event_dates": null,
+      "deadlines": {
+        "abstract": null,
+        "paper": "2027-12-31",
+        "special_issue": null,
+        "is_tbd": false,
+        "estimated_window": null,
+        "deadline_note": "APC USD 1,000 + tasse completamente waived per sottomissioni prima del 31 dic 2027."
+      },
+      "apc": {
+        "model": "waiver_deadline",
+        "normal_usd": 1000,
+        "current_cost_label": "USD 0 (Waived fino al 31 dic 2027; poi USD 1,000 + tasse)",
+        "waiver_deadline": "2027-12-31",
+        "institutional_eligible": false
+      },
+      "rankings": {
+        "tier": 3,
+        "icore_2026": null,
+        "ccf_2026": null,
+        "wos_index": null,
+        "jcr_quartile": null,
+        "impact_factor": null,
+        "scopus_quartile": null,
+        "citescore": null,
+        "sjr": null,
+        "indexed_scopus": false,
+        "indexed_wos": false,
+        "indexed_doaj": false,
+        "community_label": "Nuovo KeAi/Elsevier (non ancora Scopus/WoS)"
+      },
+      "orientation": { "theoretical": 35, "applied": 88, "industrial": 99 },
+      "selectivity": "medium",
+      "topics": ["industrial-robotics", "smart-manufacturing", "automation", "collaborative-robots", "learning-based-control", "adaptive-control", "machine-vision", "digital-twins", "embodied-ai", "human-robot-interaction", "reinforcement-learning", "assembly"],
+      "aims_scope": "Artificial Intelligence & Industrial Automation (AIIA) focuses on AI, machine learning, intelligent/adaptive/learning-based control, reinforcement learning, physics-informed modeling, digital twins, machine vision, industrial robots, collaborative robots, flexible manufacturing systems, human-machine collaboration, industrial large/foundation models, embodied intelligence, and smart manufacturing automation.",
+      "procedure_checklist": [
+        "Verificare se l'eventuale assenza di Scopus è accettabile per il proprio obiettivo",
+        "Valorizzare metriche industriali reali (tempi ciclo, tolleranze, robustezza)",
+        "Preparare template KeAi/Elsevier + dichiarazione GenAI",
+        "Sottomettere entro 31 dic 2027"
+      ],
+      "links": {
+        "homepage": "https://www.keaipublishing.com/en/journals/artificial-intelligence-industrial-automation/",
+        "cfp_or_scope": "https://www.keaipublishing.com/en/journals/artificial-intelligence-industrial-automation/",
+        "guidelines_or_apc": "https://www.keaipublishing.com/en/journals/artificial-intelligence-industrial-automation/open-access/",
+        "indexing": "https://www.keaipublishing.com/en/journals/artificial-intelligence-industrial-automation/"
+      },
+      "verification": {
+        "last_verified": "2026-12-22",
+        "status": "ok",
+        "warning": "Nuovo journal: non ancora indicizzato Scopus/WoS.",
+        "verify_url": "https://www.keaipublishing.com/en/journals/artificial-intelligence-industrial-automation/open-access/",
+        "expected_patterns": ["31-12-2027|31 December 2027", "waived"]
+      }
+    },
+    {
+      "id": "jii",
+      "name": "Journal of Information and Intelligence (JII)",
+      "short_name": "JII",
+      "type": "journal",
+      "category": "apc_waiver_emerging",
+      "publisher": "KeAi / Elsevier (Xidian University)",
+      "issn": "2949-7159",
+      "location": null,
+      "event_dates": null,
+      "deadlines": {
+        "abstract": null,
+        "paper": "2027-12-31",
+        "special_issue": null,
+        "is_tbd": false,
+        "estimated_window": null,
+        "deadline_note": "APC USD 1,000 + tasse waived per articoli sottomessi prima del 31 dic 2027."
+      },
+      "apc": {
+        "model": "waiver_deadline",
+        "normal_usd": 1000,
+        "current_cost_label": "USD 0 (Waived fino al 31 dic 2027; poi USD 1,000 + tasse)",
+        "waiver_deadline": "2027-12-31",
+        "institutional_eligible": false
+      },
+      "rankings": {
+        "tier": 3,
+        "icore_2026": null,
+        "ccf_2026": null,
+        "wos_index": null,
+        "jcr_quartile": null,
+        "impact_factor": null,
+        "scopus_quartile": null,
+        "citescore": null,
+        "sjr": null,
+        "indexed_scopus": false,
+        "indexed_wos": false,
+        "indexed_doaj": true,
+        "community_label": "DOAJ (KeAi/Elsevier) — non ancora Scopus/WoS"
+      },
+      "orientation": { "theoretical": 58, "applied": 82, "industrial": 68 },
+      "selectivity": "medium",
+      "topics": ["ai", "machine-learning", "computer-vision", "object-detection", "digital-twins", "cyber-physical-systems", "foundation-models", "multi-agent", "human-computer-interaction", "smart-manufacturing"],
+      "aims_scope": "Journal of Information and Intelligence publishes original research and reviews on AI, machine learning theories and applications, collaborative intelligent systems and agent models, computer vision, image processing, object detection and pattern recognition, digital twin and cyber-physical systems, neural networks and large AI models, human-computer interaction, and Industry 4.0 applications.",
+      "procedure_checklist": [
+        "Verificare avanzamento pratica Scopus nel Q4 2027",
+        "Preparare manoscritto KeAi/Elsevier con Graphical Abstract",
+        "Sottomettere entro il 31 dic 2027"
+      ],
+      "links": {
+        "homepage": "https://www.keaipublishing.com/en/journals/journal-of-information-and-intelligence/",
+        "cfp_or_scope": "https://www.keaipublishing.com/en/journals/journal-of-information-and-intelligence/",
+        "guidelines_or_apc": "https://www.keaipublishing.com/en/journals/journal-of-information-and-intelligence/guide-for-authors/",
+        "indexing": "https://www.keaipublishing.com/en/journals/journal-of-information-and-intelligence/abstracting-and-indexing/"
+      },
+      "verification": {
+        "last_verified": "2026-12-22",
+        "status": "ok",
+        "warning": "Indicizzato DOAJ, non ancora Scopus/WoS.",
+        "verify_url": "https://www.keaipublishing.com/en/journals/journal-of-information-and-intelligence/guide-for-authors/",
+        "expected_patterns": ["31-12-2027|31 December 2027", "waived"]
+      }
+    },
+    {
+      "id": "chii",
+      "name": "Computer-Human Interaction and Intelligence (CHII)",
+      "short_name": "CHII",
+      "type": "journal",
+      "category": "apc_waiver_emerging",
+      "publisher": "KeAi / Elsevier (ISCAS – Chinese Academy of Sciences)",
+      "issn": "3118-0795",
+      "location": null,
+      "event_dates": null,
+      "deadlines": {
+        "abstract": null,
+        "paper": "2027-12-31",
+        "special_issue": null,
+        "is_tbd": false,
+        "estimated_window": null,
+        "deadline_note": "APC USD 1,200 + tasse waived per articoli sottomessi prima del 31 dic 2027."
+      },
+      "apc": {
+        "model": "waiver_deadline",
+        "normal_usd": 1200,
+        "current_cost_label": "USD 0 (Waived fino al 31 dic 2027; poi USD 1,200 + tasse)",
+        "waiver_deadline": "2027-12-31",
+        "institutional_eligible": false
+      },
+      "rankings": {
+        "tier": 3,
+        "icore_2026": null,
+        "ccf_2026": null,
+        "wos_index": null,
+        "jcr_quartile": null,
+        "impact_factor": null,
+        "scopus_quartile": null,
+        "citescore": null,
+        "sjr": null,
+        "indexed_scopus": false,
+        "indexed_wos": false,
+        "indexed_doaj": false,
+        "community_label": "Nuovo KeAi / ISCAS (non ancora Scopus/WoS)"
+      },
+      "orientation": { "theoretical": 40, "applied": 88, "industrial": 58 },
+      "selectivity": "medium",
+      "topics": ["human-robot-interaction", "human-computer-interaction", "human-ai-interaction", "interactive-hardware", "xr", "robotics", "collaborative-robots"],
+      "aims_scope": "Computer-Human Interaction and Intelligence advances theory, methods, technologies, and evaluation of interactive computing systems in the age of AI, intelligent agents, and robotics. Core topics include human-AI interaction, human-robot interaction, intelligent user interfaces, interactive hardware, computational interaction, spatial computing and XR, and user-centered evaluation.",
+      "procedure_checklist": [
+        "Assicurarsi di includere valutazione incentrata sull'interazione uomo-robot/AI",
+        "Verificare avanzamento indicizzazione Scopus nel Q4 2027",
+        "Sottomettere entro il 31 dic 2027"
+      ],
+      "links": {
+        "homepage": "https://www.keaipublishing.com/en/journals/computer-human-interaction-and-intelligence/",
+        "cfp_or_scope": "https://www.keaipublishing.com/en/journals/computer-human-interaction-and-intelligence/",
+        "guidelines_or_apc": "https://www.keaipublishing.com/en/journals/computer-human-interaction-and-intelligence/open-access/",
+        "indexing": "https://www.keaipublishing.com/en/journals/computer-human-interaction-and-intelligence/"
+      },
+      "verification": {
+        "last_verified": "2026-12-22",
+        "status": "ok",
+        "warning": "Nuovo journal (ISCAS): non ancora Scopus/WoS.",
+        "verify_url": "https://www.keaipublishing.com/en/journals/computer-human-interaction-and-intelligence/open-access/",
+        "expected_patterns": ["31-Decem[vb]er-2027|31 December 2027", "waived"]
+      }
+    },
+    {
+      "id": "daai",
+      "name": "Design and Artificial Intelligence (DAAI)",
+      "short_name": "DAAI",
+      "type": "journal",
+      "category": "apc_waiver_emerging",
+      "publisher": "KeAi / Elsevier (Zhejiang University)",
+      "issn": "3050-7413",
+      "location": null,
+      "event_dates": null,
+      "deadlines": {
+        "abstract": null,
+        "paper": "2026-12-31",
+        "special_issue": null,
+        "is_tbd": false,
+        "estimated_window": null,
+        "deadline_note": "APC USD 1,000 + tasse waived per articoli sottomessi prima del 31 dic 2026."
+      },
+      "apc": {
+        "model": "waiver_deadline",
+        "normal_usd": 1000,
+        "current_cost_label": "USD 0 (Waived fino al 31 dic 2026; poi USD 1,000 + tasse)",
+        "waiver_deadline": "2026-12-31",
+        "institutional_eligible": false
+      },
+      "rankings": {
+        "tier": 3,
+        "icore_2026": null,
+        "ccf_2026": null,
+        "wos_index": null,
+        "jcr_quartile": null,
+        "impact_factor": null,
+        "scopus_quartile": null,
+        "citescore": null,
+        "sjr": null,
+        "indexed_scopus": false,
+        "indexed_wos": false,
+        "indexed_doaj": false,
+        "community_label": "Nuovo KeAi / Zhejiang Univ. (non ancora Scopus/WoS)"
+      },
+      "orientation": { "theoretical": 40, "applied": 78, "industrial": 70 },
+      "selectivity": "medium",
+      "topics": ["ai", "cad-grasping", "design", "human-ai-interaction", "neuro-symbolic", "llm-robotics", "prototyping"],
+      "aims_scope": "Design and Artificial Intelligence (DAAI) bridges design theory/practice and AI methodologies: AI algorithms and models for design (including CAD-driven workflows and engineering prototyping), human-AI interaction paradigms, computational interaction, and trustworthy agentic AI co-creation.",
+      "procedure_checklist": [
+        "Verificare se il lavoro riguarda AI-for-Design / CAD / interazione uomo-AI",
+        "Sottomettere entro il 31 dic 2026 per bloccare USD 0 APC"
+      ],
+      "links": {
+        "homepage": "https://www.keaipublishing.com/en/journals/design-and-artificial-intelligence/",
+        "cfp_or_scope": "https://www.keaipublishing.com/en/journals/design-and-artificial-intelligence/",
+        "guidelines_or_apc": "https://www.keaipublishing.com/en/journals/design-and-artificial-intelligence/open-access/",
+        "indexing": "https://www.keaipublishing.com/en/journals/design-and-artificial-intelligence/"
+      },
+      "verification": {
+        "last_verified": "2026-12-22",
+        "status": "urgent",
+        "warning": "Waiver APC in scadenza il 31 dic 2026. Non ancora indicizzato Scopus/WoS.",
+        "verify_url": "https://www.keaipublishing.com/en/journals/design-and-artificial-intelligence/open-access/",
+        "expected_patterns": ["31-12-2026|31 December 2026", "waived"]
+      }
+    },
+    {
+      "id": "eias",
+      "name": "Embodied Intelligence and Autonomous Systems (EIAS)",
+      "short_name": "EIAS",
+      "type": "journal",
+      "category": "apc_waiver_emerging",
+      "publisher": "KeAi / Elsevier (Beijing Univ. of Technology)",
+      "issn": "3118-2143",
+      "location": null,
+      "event_dates": null,
+      "deadlines": {
+        "abstract": null,
+        "paper": "2029-12-31",
+        "special_issue": null,
+        "is_tbd": false,
+        "estimated_window": null,
+        "deadline_note": "Journal in pre-lancio; APC USD 1,000 + tasse waived fino al 31 dic 2029."
+      },
+      "apc": {
+        "model": "waiver_deadline",
+        "normal_usd": 1000,
+        "current_cost_label": "USD 0 (Waived fino al 31 dic 2029; poi USD 1,000 + tasse)",
+        "waiver_deadline": "2029-12-31",
+        "institutional_eligible": false
+      },
+      "rankings": {
+        "tier": 3,
+        "icore_2026": null,
+        "ccf_2026": null,
+        "wos_index": null,
+        "jcr_quartile": null,
+        "impact_factor": null,
+        "scopus_quartile": null,
+        "citescore": null,
+        "sjr": null,
+        "indexed_scopus": false,
+        "indexed_wos": false,
+        "indexed_doaj": false,
+        "community_label": "Pre-lancio KeAi (da monitorare 2027–2029)"
+      },
+      "orientation": { "theoretical": 55, "applied": 90, "industrial": 72 },
+      "selectivity": "medium",
+      "topics": ["embodied-ai", "autonomous-systems", "control", "adaptive-control", "learning-based-control", "bio-inspired", "human-robot-interaction", "industrial-robotics", "smart-manufacturing", "perception"],
+      "aims_scope": "Embodied Intelligence and Autonomous Systems (EIAS) focuses on the deep closed-loop coupling between body, control architecture, perception, cognition, decision-making, and environment. Topics include embodied intelligence, learning-based and hybrid autonomous control, sensorimotor integration, autonomous robots, human-robot interaction, bio-inspired and neuro-inspired control, and industrial automation/smart manufacturing.",
+      "procedure_checklist": [
+        "Monitorare apertura effettiva del portale di sottomissione (attualmente pre-lancio)",
+        "Ricontrollare avanzamento Scopus/WoS nel 2028–2029 prima di sottomettere"
+      ],
+      "links": {
+        "homepage": "https://www.keaipublishing.com/en/journals/embodied-intelligence-and-autonomous-systems/",
+        "cfp_or_scope": "https://www.keaipublishing.com/en/journals/embodied-intelligence-and-autonomous-systems/",
+        "guidelines_or_apc": "https://www.keaipublishing.com/en/journals/embodied-intelligence-and-autonomous-systems/open-access/",
+        "indexing": "https://www.keaipublishing.com/en/journals/embodied-intelligence-and-autonomous-systems/"
+      },
+      "verification": {
+        "last_verified": "2026-12-22",
+        "status": "ok",
+        "warning": "In pre-lancio: pagina email editoriale non ancora pubblicata.",
+        "verify_url": "https://www.keaipublishing.com/en/journals/embodied-intelligence-and-autonomous-systems/open-access/",
+        "expected_patterns": ["31-December-2029|31 December 2029", "waived"]
+      }
+    },
+    {
+      "id": "mss",
+      "name": "Manufacturing Science for Sustainability (MSS)",
+      "short_name": "MSS",
+      "type": "journal",
+      "category": "apc_waiver_emerging",
+      "publisher": "KeAi / Elsevier (Chongqing University)",
+      "issn": "3117-9711",
+      "location": null,
+      "event_dates": null,
+      "deadlines": {
+        "abstract": null,
+        "paper": "2029-12-31",
+        "special_issue": null,
+        "is_tbd": false,
+        "estimated_window": null,
+        "deadline_note": "APC USD 1,000 + tasse waived fino al 31 dic 2029."
+      },
+      "apc": {
+        "model": "waiver_deadline",
+        "normal_usd": 1000,
+        "current_cost_label": "USD 0 (Waived fino al 31 dic 2029; poi USD 1,000 + tasse)",
+        "waiver_deadline": "2029-12-31",
+        "institutional_eligible": false
+      },
+      "rankings": {
+        "tier": 3,
+        "icore_2026": null,
+        "ccf_2026": null,
+        "wos_index": null,
+        "jcr_quartile": null,
+        "impact_factor": null,
+        "scopus_quartile": null,
+        "citescore": null,
+        "sjr": null,
+        "indexed_scopus": false,
+        "indexed_wos": false,
+        "indexed_doaj": false,
+        "community_label": "Nuovo KeAi (non ancora Scopus/WoS)"
+      },
+      "orientation": { "theoretical": 30, "applied": 70, "industrial": 92 },
+      "selectivity": "medium",
+      "topics": ["smart-manufacturing", "sustainability", "human-centric-manufacturing", "industrial-ai", "remanufacturing", "automation"],
+      "aims_scope": "Manufacturing Science for Sustainability (MSS) connects manufacturing science with AI, energy, materials, and systems science, welcoming work on AI for sustainable manufacturing, human-centric manufacturing, eco-design, circular economy, remanufacturing, and sustainable process technologies.",
+      "procedure_checklist": [
+        "Enfatizzare impatto su sostenibilità, efficienza energetica o manifattura human-centric",
+        "Monitorare indicizzazione Scopus/WoS entro il 2029"
+      ],
+      "links": {
+        "homepage": "https://www.keaipublishing.com/en/journals/manufacturing-science-for-sustainability/",
+        "cfp_or_scope": "https://www.keaipublishing.com/en/journals/manufacturing-science-for-sustainability/",
+        "guidelines_or_apc": "https://www.keaipublishing.com/en/journals/manufacturing-science-for-sustainability/open-access/",
+        "indexing": "https://www.keaipublishing.com/en/journals/manufacturing-science-for-sustainability/"
+      },
+      "verification": {
+        "last_verified": "2026-12-22",
+        "status": "ok",
+        "warning": "Nuovo journal: non ancora indicizzato Scopus/WoS.",
+        "verify_url": "https://www.keaipublishing.com/en/journals/manufacturing-science-for-sustainability/open-access/",
+        "expected_patterns": ["31-December-2029|31 December 2029", "waived"]
+      }
+    },
+    {
+      "id": "aie-iet",
+      "name": "Artificial Intelligence for Engineering (AIE)",
+      "short_name": "AI for Engineering",
+      "type": "journal",
+      "category": "apc_waiver_emerging",
+      "publisher": "IET / Wiley + Shanghai Jiao Tong Univ. (SJTU)",
+      "issn": null,
+      "location": null,
+      "event_dates": null,
+      "deadlines": {
+        "abstract": null,
+        "paper": null,
+        "special_issue": null,
+        "is_tbd": false,
+        "estimated_window": "Rolling — senza scadenza dichiarata (sponsorizzato SJTU).",
+        "deadline_note": "Listino Wiley Ott 2026: 'APCs currently waived**' (sponsorizzato da Shanghai Jiao Tong University)."
+      },
+      "apc": {
+        "model": "waiver_deadline",
+        "normal_usd": 0,
+        "current_cost_label": "USD 0 (sponsorizzato SJTU, nessuna scadenza dichiarata)",
+        "waiver_deadline": null,
+        "institutional_eligible": true
+      },
+      "rankings": {
+        "tier": 3,
+        "icore_2026": null,
+        "ccf_2026": null,
+        "wos_index": null,
+        "jcr_quartile": null,
+        "impact_factor": null,
+        "scopus_quartile": null,
+        "citescore": null,
+        "sjr": null,
+        "indexed_scopus": false,
+        "indexed_wos": false,
+        "indexed_doaj": false,
+        "community_label": "IET/Wiley + SJTU (lanciato 2025, non ancora Scopus/WoS)"
+      },
+      "orientation": { "theoretical": 40, "applied": 88, "industrial": 88 },
+      "selectivity": "medium",
+      "topics": ["ai", "engineering", "industrial-ai", "smart-manufacturing", "automation", "machine-learning", "control", "robotics"],
+      "aims_scope": "Artificial Intelligence for Engineering (IET / Wiley & SJTU) promotes practical AI engineering applications and industrial implementations with real-world value across intelligent manufacturing, mechanical and electrical engineering, robotics, automation, optimization, and applied machine learning.",
+      "procedure_checklist": [
+        "Verificare sul portale Wiley AtyponRex che la sponsorizzazione SJTU sia ancora attiva",
+        "Mettere in evidenza l'impatto applicativo/industriale dell'implementazione AI"
+      ],
+      "links": {
+        "homepage": "https://wiley.atyponrex.com/journal/AIE2",
+        "cfp_or_scope": "https://wiley.atyponrex.com/journal/AIE2",
+        "guidelines_or_apc": "https://authors.wiley.com/asset/Wiley-Journal-APCs-Open-Access.xlsx",
+        "indexing": "https://www.theiet.org/publishing/publishing-with-the-iet/publishing-with-iet-journals/faqs"
+      },
+      "verification": {
+        "last_verified": "2026-12-22",
+        "status": "ok",
+        "warning": "Nuovo journal (2025): non ancora Scopus/WoS.",
+        "verify_url": "https://www.theiet.org/publishing/publishing-with-the-iet/publishing-with-iet-journals/faqs",
+        "expected_patterns": ["IET", "open access|APC"]
+      }
+    },
+    {
+      "id": "jmlr",
+      "name": "Journal of Machine Learning Research (JMLR)",
+      "short_name": "JMLR",
+      "type": "journal",
+      "category": "diamond_oa",
+      "publisher": "JMLR (Community Diamond OA)",
+      "issn": "1533-7928",
+      "location": null,
+      "event_dates": null,
+      "deadlines": {
+        "abstract": null,
+        "paper": null,
+        "special_issue": null,
+        "is_tbd": false,
+        "estimated_window": "Rolling (sempre aperto, nessuna scadenza).",
+        "deadline_note": "Journal Diamond OA storico e top assoluto per paper completi e open-source software."
+      },
+      "apc": {
+        "model": "diamond_oa",
+        "normal_usd": 0,
+        "current_cost_label": "USD 0 (Diamond OA permanente)",
+        "waiver_deadline": null,
+        "institutional_eligible": false
+      },
+      "rankings": {
+        "tier": 1,
+        "icore_2026": null,
+        "ccf_2026": "A",
+        "wos_index": "SCIE",
+        "jcr_quartile": "Q1",
+        "impact_factor": null,
+        "scopus_quartile": "Q1",
+        "citescore": null,
+        "sjr": null,
+        "indexed_scopus": true,
+        "indexed_wos": true,
+        "indexed_doaj": true,
+        "community_label": "SCIE Q1 · Scopus Q1 · #1 Journal ML Diamond OA"
+      },
+      "orientation": { "theoretical": 96, "applied": 70, "industrial": 18 },
+      "selectivity": "very_high",
+      "topics": ["machine-learning", "reinforcement-learning", "theory", "optimization", "representation-learning", "imitation-learning", "robot-learning", "open-source"],
+      "aims_scope": "The Journal of Machine Learning Research (JMLR) provides an international forum for the electronic and paper publication of scholarly articles in all areas of machine learning, emphasizing long, complete, mathematically rigorous papers covering theory, algorithms, reinforcement learning, statistical learning, optimization, and an open-source software track.",
+      "procedure_checklist": [
+        "Verificare che il contributo sia completo, auto-contenuto e teoricamente solido",
+        "Preparare codice riproducibile (disponibile anche track MLOSS open-source)",
+        "Formattare nel template LaTeX ufficiale JMLR"
+      ],
+      "links": {
+        "homepage": "https://www.jmlr.org/",
+        "cfp_or_scope": "https://www.jmlr.org/author-info.html",
+        "guidelines_or_apc": "https://www.jmlr.org/author-info.html",
+        "indexing": "https://www.jmlr.org/"
+      },
+      "verification": {
+        "last_verified": "2026-12-22",
+        "status": "ok",
+        "warning": null,
+        "verify_url": "https://www.jmlr.org/author-info.html",
+        "expected_patterns": ["JMLR|Machine Learning Research", "author|submission"]
+      }
+    },
+    {
+      "id": "tmlr",
+      "name": "Transactions on Machine Learning Research (TMLR)",
+      "short_name": "TMLR",
+      "type": "journal",
+      "category": "diamond_oa",
+      "publisher": "JMLR / OpenReview (Community Diamond OA)",
+      "issn": "2835-8856",
+      "location": null,
+      "event_dates": null,
+      "deadlines": {
+        "abstract": null,
+        "paper": null,
+        "special_issue": null,
+        "is_tbd": false,
+        "estimated_window": "Rolling su OpenReview (sempre aperto).",
+        "deadline_note": "Decisione basata su correttezza/evidenze e interesse della community (non solo hype)."
+      },
+      "apc": {
+        "model": "diamond_oa",
+        "normal_usd": 0,
+        "current_cost_label": "USD 0 (Diamond OA permanente)",
+        "waiver_deadline": null,
+        "institutional_eligible": false
+      },
+      "rankings": {
+        "tier": 1,
+        "icore_2026": null,
+        "ccf_2026": null,
+        "wos_index": null,
+        "jcr_quartile": null,
+        "impact_factor": null,
+        "scopus_quartile": "Scopus attivo (SJR 0.744)",
+        "citescore": null,
+        "sjr": 0.744,
+        "indexed_scopus": true,
+        "indexed_wos": false,
+        "indexed_doaj": true,
+        "community_label": "Scopus (attivo 2025) · DOAJ · Sorella di JMLR"
+      },
+      "orientation": { "theoretical": 78, "applied": 90, "industrial": 32 },
+      "selectivity": "high",
+      "topics": ["machine-learning", "reinforcement-learning", "imitation-learning", "vla", "contrastive-learning", "representation-learning", "robot-learning", "embodied-ai", "foundation-models", "sim2real"],
+      "aims_scope": "Transactions on Machine Learning Research (TMLR) is the open-review sister journal of JMLR publishing technical contributions in machine learning, deep learning, reinforcement learning, robot learning, multimodal vision-language-action (VLA) models, contrastive learning, foundation models, and reproducible empirical studies. Acceptance emphasizes claims strongly supported by convincing evidence and clear audience value.",
+      "procedure_checklist": [
+        "Verificare che ogni claim nel testo sia supportato da ablation/evidenze statistiche solide",
+        "Formattare nel template LaTeX TMLR (double-blind su OpenReview)",
+        "Caricare PDF + repository codice anonimo; partecipare attivamente all'open review"
+      ],
+      "links": {
+        "homepage": "https://jmlr.org/tmlr/",
+        "cfp_or_scope": "https://jmlr.org/tmlr/acceptance-criteria.html",
+        "guidelines_or_apc": "https://jmlr.org/tmlr/author-guide.html",
+        "indexing": "https://jmlr.org/tmlr/"
+      },
+      "verification": {
+        "last_verified": "2026-12-22",
+        "status": "ok",
+        "warning": null,
+        "verify_url": "https://jmlr.org/tmlr/",
+        "expected_patterns": ["TMLR|Transactions on Machine Learning"]
+      }
+    },
+    {
+      "id": "jair",
+      "name": "Journal of Artificial Intelligence Research (JAIR)",
+      "short_name": "JAIR",
+      "type": "journal",
+      "category": "diamond_oa",
+      "publisher": "AI Access Foundation (Diamond OA)",
+      "issn": "1076-9757",
+      "location": null,
+      "event_dates": null,
+      "deadlines": {
+        "abstract": null,
+        "paper": null,
+        "special_issue": null,
+        "is_tbd": false,
+        "estimated_window": "Rolling (sempre aperto).",
+        "deadline_note": "Storico journal AI non-profit ad accesso aperto gratuito."
+      },
+      "apc": {
+        "model": "diamond_oa",
+        "normal_usd": 0,
+        "current_cost_label": "USD 0 (Diamond OA permanente)",
+        "waiver_deadline": null,
+        "institutional_eligible": false
+      },
+      "rankings": {
+        "tier": 1,
+        "icore_2026": null,
+        "ccf_2026": "B",
+        "wos_index": "SCIE",
+        "jcr_quartile": "Q1",
+        "impact_factor": null,
+        "scopus_quartile": "Q1",
+        "citescore": null,
+        "sjr": null,
+        "indexed_scopus": true,
+        "indexed_wos": true,
+        "indexed_doaj": true,
+        "community_label": "SCIE Q1 · Scopus Q1 · Non-profit Diamond OA"
+      },
+      "orientation": { "theoretical": 86, "applied": 72, "industrial": 30 },
+      "selectivity": "high",
+      "topics": ["ai", "planning", "neuro-symbolic", "reasoning", "reinforcement-learning", "multi-agent", "safety", "knowledge-representation"],
+      "aims_scope": "Journal of Artificial Intelligence Research (JAIR) covers all areas of AI: automated planning and scheduling, knowledge representation, reasoning, neuro-symbolic AI, reinforcement learning, multi-agent coordination, machine learning, and intelligent autonomous decision-making.",
+      "procedure_checklist": [
+        "Preparare manoscritto completo e approfondito nel template JAIR",
+        "Sottomettere online con eventuali appendici di riproducibilità"
+      ],
+      "links": {
+        "homepage": "https://www.jair.org/",
+        "cfp_or_scope": "https://www.jair.org/index.php/jair/about",
+        "guidelines_or_apc": "https://www.jair.org/index.php/jair/about/submissions",
+        "indexing": "https://www.jair.org/"
+      },
+      "verification": {
+        "last_verified": "2026-12-22",
+        "status": "ok",
+        "warning": null,
+        "verify_url": "https://www.jair.org/",
+        "expected_patterns": ["JAIR|Artificial Intelligence Research"]
+      }
+    },
+    {
+      "id": "rlj",
+      "name": "Reinforcement Learning Journal (RLJ)",
+      "short_name": "RLJ",
+      "type": "journal",
+      "category": "diamond_oa",
+      "publisher": "RLJ / UMass (Community Diamond OA)",
+      "issn": null,
+      "location": null,
+      "event_dates": null,
+      "deadlines": {
+        "abstract": null,
+        "paper": null,
+        "special_issue": "2027-05-01",
+        "is_tbd": false,
+        "estimated_window": "Rolling (cutoff 1 mag 2027 per presentazione a RLC 2027 Nyborg).",
+        "deadline_note": "⚠️ Verificare stato Scopus/WoS se richiesto dal collegio di dottorato."
+      },
+      "apc": {
+        "model": "diamond_oa",
+        "normal_usd": 0,
+        "current_cost_label": "USD 0 (Diamond OA permanente)",
+        "waiver_deadline": null,
+        "institutional_eligible": false
+      },
+      "rankings": {
+        "tier": 2,
+        "icore_2026": null,
+        "ccf_2026": null,
+        "wos_index": null,
+        "jcr_quartile": null,
+        "impact_factor": null,
+        "scopus_quartile": null,
+        "citescore": null,
+        "sjr": null,
+        "indexed_scopus": false,
+        "indexed_wos": false,
+        "indexed_doaj": false,
+        "community_label": "Top Community RL Journal (legato a RLC)"
+      },
+      "orientation": { "theoretical": 82, "applied": 82, "industrial": 28 },
+      "selectivity": "high",
+      "topics": ["reinforcement-learning", "rl-il", "residual-rl", "hierarchical-rl", "safety", "robot-learning", "offline-rl", "control"],
+      "aims_scope": "Reinforcement Learning Journal (RLJ) is the official peer-reviewed open-access journal companion to RLC, publishing theoretical, algorithmic, and empirical research in reinforcement learning, hierarchical RL, residual RL, safe RL, imitation learning, exploration, distributional RL, and robotic control.",
+      "procedure_checklist": [
+        "Controllare requisito Scopus/WoS del dottorato",
+        "Inviare entro fine gen / inizio feb 2027 se si punta a RLC 2027 (Danimarca)"
+      ],
+      "links": {
+        "homepage": "https://rlj.cs.umass.edu/",
+        "cfp_or_scope": "https://rl-conference.cc/2027/presenting.html",
+        "guidelines_or_apc": "https://rl-conference.cc/2027/presenting.html",
+        "indexing": "https://rlj.cs.umass.edu/"
+      },
+      "verification": {
+        "last_verified": "2026-12-22",
+        "status": "ok",
+        "warning": "Verificare stato indicizzazione formale Scopus/WoS prima di contare come pubblicazione indicizzata.",
+        "verify_url": "https://rlj.cs.umass.edu/",
+        "expected_patterns": ["Reinforcement Learning"]
+      }
+    },
+    {
+      "id": "intelligent-computing",
+      "name": "Intelligent Computing",
+      "short_name": "Intelligent Computing",
+      "type": "journal",
+      "category": "diamond_oa",
+      "publisher": "AAAS SPJ + Zhejiang Lab",
+      "issn": "2771-5892",
+      "location": null,
+      "event_dates": null,
+      "deadlines": {
+        "abstract": null,
+        "paper": null,
+        "special_issue": null,
+        "is_tbd": false,
+        "estimated_window": "Rolling — coperto da Zhejiang Lab.",
+        "deadline_note": "Tempo medio submission→pubblicazione ~11 settimane."
+      },
+      "apc": {
+        "model": "diamond_oa",
+        "normal_usd": 0,
+        "current_cost_label": "USD 0 (coperto da Zhejiang Lab)",
+        "waiver_deadline": null,
+        "institutional_eligible": false
+      },
+      "rankings": {
+        "tier": 1,
+        "icore_2026": null,
+        "ccf_2026": null,
+        "wos_index": "ESCI",
+        "jcr_quartile": "Q1",
+        "impact_factor": 6.4,
+        "scopus_quartile": "Q1",
+        "citescore": 9.0,
+        "sjr": null,
+        "indexed_scopus": true,
+        "indexed_wos": true,
+        "indexed_doaj": true,
+        "community_label": "WoS ESCI Q1 (IF 6.4) · Scopus Q1 (86° pct CV/AI)"
+      },
+      "orientation": { "theoretical": 68, "applied": 85, "industrial": 48 },
+      "selectivity": "high",
+      "topics": ["ai", "machine-learning", "foundation-models", "planning", "computer-vision", "robotics", "embodied-ai", "llm-robotics"],
+      "aims_scope": "Intelligent Computing (AAAS Science Partner Journal) publishes computing methodologies for machine intelligence, AI-driven computational technologies, foundation models and task planning with LLMs, computer vision and pattern recognition, intelligent robotic systems, and scientific discoveries enabled by machine intelligence.",
+      "procedure_checklist": [
+        "Verificare che la pagina APC di spj.science.org confermi ancora copertura Zhejiang Lab",
+        "Preparare template AAAS SPJ e data availability statement"
+      ],
+      "links": {
+        "homepage": "https://spj.science.org/journal/icomputing",
+        "cfp_or_scope": "https://spj.science.org/journal/icomputing",
+        "guidelines_or_apc": "https://spj.science.org/journal/icomputing",
+        "indexing": "https://spj.science.org/journal/icomputing"
+      },
+      "verification": {
+        "last_verified": "2026-12-22",
+        "status": "ok",
+        "warning": null,
+        "verify_url": "https://spj.science.org/journal/icomputing",
+        "expected_patterns": ["Intelligent Computing"]
+      }
+    },
+    {
+      "id": "visual-intelligence",
+      "name": "Visual Intelligence",
+      "short_name": "Visual Intelligence",
+      "type": "journal",
+      "category": "diamond_oa",
+      "publisher": "Springer + CSIG",
+      "issn": "2097-3330",
+      "location": null,
+      "event_dates": null,
+      "deadlines": {
+        "abstract": null,
+        "paper": null,
+        "special_issue": "2026-12-31",
+        "is_tbd": false,
+        "estimated_window": "Rolling — coperto da CSIG. SI 'Visual World Model' fino al 31 dic 2026.",
+        "deadline_note": "Prima decisione molto rapida (~11 giorni riportati su SciOpen)."
+      },
+      "apc": {
+        "model": "diamond_oa",
+        "normal_usd": 0,
+        "current_cost_label": "USD 0 (coperto da CSIG)",
+        "waiver_deadline": null,
+        "institutional_eligible": true
+      },
+      "rankings": {
+        "tier": 1,
+        "icore_2026": null,
+        "ccf_2026": null,
+        "wos_index": null,
+        "jcr_quartile": null,
+        "impact_factor": null,
+        "scopus_quartile": "Q1",
+        "citescore": 10.9,
+        "sjr": 3.434,
+        "indexed_scopus": true,
+        "indexed_wos": false,
+        "indexed_doaj": true,
+        "community_label": "Scopus Q1 (CiteScore 10.9, SJR 3.434)"
+      },
+      "orientation": { "theoretical": 62, "applied": 92, "industrial": 50 },
+      "selectivity": "high",
+      "topics": ["computer-vision", "3d-vision", "pose-6d", "perception", "vla", "foundation-models", "object-detection", "multimodal"],
+      "aims_scope": "Visual Intelligence integrates visual information processing with artificial intelligence across image, graphics, and 3D vision research: visual perception, recognition, interpretation, 3D point cloud and stereo understanding, object pose estimation, visual foundation models, SAM/world models, and large multimodal agents.",
+      "procedure_checklist": [
+        "Verificare esenzione CSIG nella schermata SpringerOpen/SciOpen al momento dell'invio",
+        "Valutare SI 'Visual World Model' entro 31 dic 2026 per temi VLA/world-model"
+      ],
+      "links": {
+        "homepage": "https://www.sciopen.com/journal/2097-3330",
+        "cfp_or_scope": "https://www.sciopen.com/journal/2097-3330",
+        "guidelines_or_apc": "https://www.sciopen.com/journal/2097-3330",
+        "indexing": "https://www.sciopen.com/journal/2097-3330"
+      },
+      "verification": {
+        "last_verified": "2026-12-22",
+        "status": "ok",
+        "warning": null,
+        "verify_url": "https://www.sciopen.com/journal/2097-3330",
+        "expected_patterns": ["CSIG", "exempt|Article Processing Charge"]
+      }
+    },
+    {
+      "id": "vciba",
+      "name": "Visual Computing for Industry, Biomedicine, and Art (VCIBA)",
+      "short_name": "VCIBA",
+      "type": "journal",
+      "category": "diamond_oa",
+      "publisher": "SpringerOpen + China Graphics Society (CGS)",
+      "issn": "2524-4442",
+      "location": null,
+      "event_dates": null,
+      "deadlines": {
+        "abstract": null,
+        "paper": null,
+        "special_issue": null,
+        "is_tbd": false,
+        "estimated_window": "Rolling — APC esentato da CGS (confermato giu 2026).",
+        "deadline_note": "Top 10% Scopus in Computer Vision, CAD/Graphics e applicazioni industriali."
+      },
+      "apc": {
+        "model": "diamond_oa",
+        "normal_usd": 0,
+        "current_cost_label": "USD 0 (coperto da CGS)",
+        "waiver_deadline": null,
+        "institutional_eligible": true
+      },
+      "rankings": {
+        "tier": 2,
+        "icore_2026": null,
+        "ccf_2026": null,
+        "wos_index": "ESCI",
+        "jcr_quartile": "Q1",
+        "impact_factor": 6.0,
+        "scopus_quartile": "Q1",
+        "citescore": 11.1,
+        "sjr": 1.188,
+        "indexed_scopus": true,
+        "indexed_wos": true,
+        "indexed_doaj": true,
+        "community_label": "WoS ESCI Q1 (IF 6.0) · Scopus Q1 (CiteScore 11.1, Top 10% CV/CAD)"
+      },
+      "orientation": { "theoretical": 38, "applied": 88, "industrial": 85 },
+      "selectivity": "medium_high",
+      "topics": ["computer-vision", "cad-grasping", "pose-6d", "3d-vision", "industrial-ai", "smart-manufacturing", "object-detection", "digital-twins"],
+      "aims_scope": "Visual Computing for Industry, Biomedicine, and Art (VCIBA) publishes multidisciplinary research applying computer imaging, graphics, computer vision, pattern recognition, CAD/geometry processing, and visualization techniques to real-world industrial engineering, inspection, robotics vision, and biomedical applications.",
+      "procedure_checklist": [
+        "Confermare assenza APC su SpringerOpen al momento della sottomissione",
+        "Evidenziare pipeline visiva/CAD e validazione industriale quantitativa"
+      ],
+      "links": {
+        "homepage": "https://vciba.springeropen.com/",
+        "cfp_or_scope": "https://vciba.springeropen.com/about",
+        "guidelines_or_apc": "https://www.cgn.net.cn/cms/news/100000/0000000163/d3a8d08ff31e422ea630efd998b78db5.shtml",
+        "indexing": "https://vciba.springeropen.com/about"
+      },
+      "verification": {
+        "last_verified": "2026-12-22",
+        "status": "ok",
+        "warning": null,
+        "verify_url": "https://vciba.springeropen.com/",
+        "expected_patterns": ["Visual Computing", "Industry"]
+      }
+    },
+    {
+      "id": "autonomous-intelligent-systems",
+      "name": "Autonomous Intelligent Systems",
+      "short_name": "Auton. Intell. Syst.",
+      "type": "journal",
+      "category": "diamond_oa",
+      "publisher": "Springer Nature + Tongji University",
+      "issn": "2730-616X",
+      "location": null,
+      "event_dates": null,
+      "deadlines": {
+        "abstract": null,
+        "paper": null,
+        "special_issue": null,
+        "is_tbd": false,
+        "estimated_window": "Rolling — Diamond OA verificato su DOAJ.",
+        "deadline_note": "Nessuna APC (CC BY 4.0)."
+      },
+      "apc": {
+        "model": "diamond_oa",
+        "normal_usd": 0,
+        "current_cost_label": "USD 0 (verificato DOAJ)",
+        "waiver_deadline": null,
+        "institutional_eligible": true
+      },
+      "rankings": {
+        "tier": 2,
+        "icore_2026": null,
+        "ccf_2026": null,
+        "wos_index": null,
+        "jcr_quartile": null,
+        "impact_factor": null,
+        "scopus_quartile": "Scopus (SJR ~1.0)",
+        "citescore": null,
+        "sjr": 0.997,
+        "indexed_scopus": true,
+        "indexed_wos": false,
+        "indexed_doaj": true,
+        "community_label": "Springer + Tongji · Scopus · DOAJ"
+      },
+      "orientation": { "theoretical": 52, "applied": 90, "industrial": 70 },
+      "selectivity": "medium",
+      "topics": ["robotics", "manipulation", "control", "reinforcement-learning", "machine-learning", "sensor-fusion", "human-robot-interaction", "multi-agent", "industrial-robotics", "autonomous-systems"],
+      "aims_scope": "Autonomous Intelligent Systems (Springer / Tongji) covers intelligent robotics and developmental cognition, robot manipulation and industrial robot fault diagnosis, multi-sensor information fusion, machine learning and data-based decision making, reinforcement learning, control of multi-agent networks, human-machine-environment interaction, and autonomous planning.",
+      "procedure_checklist": [
+        "Confermare assenza APC sul portale Springer Nature / DOAJ prima dell'invio",
+        "Usare template Springer Nature SN Basic / Math"
+      ],
+      "links": {
+        "homepage": "https://link.springer.com/journal/43684",
+        "cfp_or_scope": "https://link.springer.com/journal/43684/aims-and-scope",
+        "guidelines_or_apc": "https://doaj.org/toc/2730-616X",
+        "indexing": "https://doaj.org/toc/2730-616X"
+      },
+      "verification": {
+        "last_verified": "2026-12-22",
+        "status": "ok",
+        "warning": null,
+        "verify_url": "https://doaj.org/toc/2730-616X",
+        "expected_patterns": ["no publication fees|no APC|2730-616X"]
+      }
+    },
+    {
+      "id": "ijem",
+      "name": "International Journal of Extreme Manufacturing (IJEM)",
+      "short_name": "IJEM",
+      "type": "journal",
+      "category": "diamond_oa",
+      "publisher": "IOP Publishing (Diamond OA)",
+      "issn": "2631-7990",
+      "location": null,
+      "event_dates": null,
+      "deadlines": {
+        "abstract": null,
+        "paper": null,
+        "special_issue": null,
+        "is_tbd": false,
+        "estimated_window": "Rolling — Diamond OA.",
+        "deadline_note": "Selettivissimo: #1 in Engineering, Manufacturing (IF 25.1)."
+      },
+      "apc": {
+        "model": "diamond_oa",
+        "normal_usd": 0,
+        "current_cost_label": "USD 0 (Diamond OA)",
+        "waiver_deadline": null,
+        "institutional_eligible": false
+      },
+      "rankings": {
+        "tier": 1,
+        "icore_2026": null,
+        "ccf_2026": null,
+        "wos_index": "SCIE",
+        "jcr_quartile": "Q1",
+        "impact_factor": 25.1,
+        "scopus_quartile": "Q1",
+        "citescore": null,
+        "sjr": 4.098,
+        "indexed_scopus": true,
+        "indexed_wos": true,
+        "indexed_doaj": true,
+        "community_label": "SCIE Q1 (IF 25.1, #1 Manufacturing) · Diamond OA"
+      },
+      "orientation": { "theoretical": 50, "applied": 82, "industrial": 94 },
+      "selectivity": "very_high",
+      "topics": ["smart-manufacturing", "precision-engineering", "optics-manufacturing", "assembly", "automation", "micro-manufacturing"],
+      "aims_scope": "International Journal of Extreme Manufacturing (IJEM) is a double-anonymous peer-reviewed diamond open-access journal covering extreme-scale, atomic/sub-micrometer precision manufacturing, ultra-precision optics and processing, micro/nano fabrication, smart extreme manufacturing systems, and high-precision metrology and control.",
+      "procedure_checklist": [
+        "Verificare che il contributo tratti manifattura/precisione estrema (oltre la sola AI/robotica)",
+        "Anonimizzare completamente il manoscritto (double-anonymous peer review)"
+      ],
+      "links": {
+        "homepage": "https://www.ijemnet.com/",
+        "cfp_or_scope": "https://www.ijemnet.com/",
+        "guidelines_or_apc": "https://www.ijemnet.com/",
+        "indexing": "https://www.ijemnet.com/"
+      },
+      "verification": {
+        "last_verified": "2026-12-22",
+        "status": "ok",
+        "warning": null,
+        "verify_url": "https://www.ijemnet.com/",
+        "expected_patterns": ["Extreme Manufacturing", "25\\.1|Impact"]
+      }
+    },
+    {
+      "id": "light-advanced-manufacturing",
+      "name": "Light: Advanced Manufacturing (LAM)",
+      "short_name": "Light: Adv. Manuf.",
+      "type": "journal",
+      "category": "diamond_oa",
+      "publisher": "CIOMP (Diamond OA)",
+      "issn": "2689-9620",
+      "location": null,
+      "event_dates": null,
+      "deadlines": {
+        "abstract": null,
+        "paper": null,
+        "special_issue": null,
+        "is_tbd": false,
+        "estimated_window": "Rolling — Diamond OA.",
+        "deadline_note": "Rivista sorella di Light: Science & Applications."
+      },
+      "apc": {
+        "model": "diamond_oa",
+        "normal_usd": 0,
+        "current_cost_label": "USD 0 (Diamond OA)",
+        "waiver_deadline": null,
+        "institutional_eligible": false
+      },
+      "rankings": {
+        "tier": 1,
+        "icore_2026": null,
+        "ccf_2026": null,
+        "wos_index": "ESCI",
+        "jcr_quartile": "Q1",
+        "impact_factor": 10.2,
+        "scopus_quartile": "Q1",
+        "citescore": null,
+        "sjr": 2.13,
+        "indexed_scopus": true,
+        "indexed_wos": true,
+        "indexed_doaj": true,
+        "community_label": "WoS ESCI Q1 (IF 10.2) · Scopus Q1 · Diamond OA"
+      },
+      "orientation": { "theoretical": 52, "applied": 80, "industrial": 90 },
+      "selectivity": "very_high",
+      "topics": ["smart-manufacturing", "precision-engineering", "optics-manufacturing", "metrology", "inspection", "automation"],
+      "aims_scope": "Light: Advanced Manufacturing publishes high-impact research on advanced and ultra-precision manufacturing, optical fabrication and inspection, computational mechanics, metrology, intelligent manufacturing processes, and hardware-centric industrial innovation.",
+      "procedure_checklist": [
+        "Valutare solo per lavori con forte componente di manifattura avanzata / ispezione ottica"
+      ],
+      "links": {
+        "homepage": "https://www.light-am.com/",
+        "cfp_or_scope": "https://www.light-am.com/news/about_the_journal.htm",
+        "guidelines_or_apc": "https://www.light-am.com/news/about_the_journal.htm",
+        "indexing": "https://www.light-am.com/"
+      },
+      "verification": {
+        "last_verified": "2026-12-22",
+        "status": "ok",
+        "warning": null,
+        "verify_url": "https://www.light-am.com/news/about_the_journal.htm",
+        "expected_patterns": ["Diamond Open Access|free of charge"]
+      }
+    },
+    {
+      "id": "big-data-mining-analytics",
+      "name": "Big Data Mining and Analytics (BDMA)",
+      "short_name": "BDMA",
+      "type": "journal",
+      "category": "diamond_oa",
+      "publisher": "Tsinghua University Press / SciOpen",
+      "issn": "2096-0654",
+      "location": null,
+      "event_dates": null,
+      "deadlines": {
+        "abstract": null,
+        "paper": null,
+        "special_issue": null,
+        "is_tbd": false,
+        "estimated_window": "Rolling — sussidiato da TUP (trasferito su SciOpen dal 2027).",
+        "deadline_note": "Sottomettere tramite ScholarOne bdma."
+      },
+      "apc": {
+        "model": "diamond_oa",
+        "normal_usd": 0,
+        "current_cost_label": "USD 0 (coperto da Tsinghua University Press)",
+        "waiver_deadline": null,
+        "institutional_eligible": false
+      },
+      "rankings": {
+        "tier": 1,
+        "icore_2026": null,
+        "ccf_2026": null,
+        "wos_index": "SCIE",
+        "jcr_quartile": "Q1",
+        "impact_factor": null,
+        "scopus_quartile": "Q1",
+        "citescore": null,
+        "sjr": 1.458,
+        "indexed_scopus": true,
+        "indexed_wos": true,
+        "indexed_doaj": true,
+        "community_label": "SCIE Q1 · Scopus Q1 (SJR 1.458) · TUP Subsidized OA"
+      },
+      "orientation": { "theoretical": 65, "applied": 82, "industrial": 58 },
+      "selectivity": "high",
+      "topics": ["machine-learning", "data-mining", "data-science", "foundation-models", "industrial-ai", "representation-learning"],
+      "aims_scope": "Big Data Mining and Analytics discovers hidden patterns, correlations, insights, and knowledge through data-intensive machine learning, deep learning, representation learning, industrial analytics, scalable AI algorithms, and intelligent data processing.",
+      "procedure_checklist": [
+        "Verificare che il contributo enfatizzi scalabilità dati/ML o mining su dataset ampi"
+      ],
+      "links": {
+        "homepage": "https://www.sciopen.com/journal/2096-0654",
+        "cfp_or_scope": "https://www.sciopen.com/journal/2096-0654",
+        "guidelines_or_apc": "https://www.sciopen.com/journal/join_journal/submission_guidelines?id=1404097305465446402&issn=2096-0654",
+        "indexing": "https://www.sciopen.com/journal/2096-0654"
+      },
+      "verification": {
+        "last_verified": "2026-12-22",
+        "status": "ok",
+        "warning": null,
+        "verify_url": "https://www.sciopen.com/journal/join_journal/submission_guidelines?id=1404097305465446402&issn=2096-0654",
+        "expected_patterns": ["subsidized open access|TUP pays"]
+      }
+    },
+    {
+      "id": "caai-air",
+      "name": "CAAI Artificial Intelligence Research (CAAI AIR)",
+      "short_name": "CAAI AIR",
+      "type": "journal",
+      "category": "diamond_oa",
+      "publisher": "Tsinghua University Press / SciOpen",
+      "issn": "2097-194X",
+      "location": null,
+      "event_dates": null,
+      "deadlines": {
+        "abstract": null,
+        "paper": null,
+        "special_issue": null,
+        "is_tbd": false,
+        "estimated_window": "Rolling — APC = USD 0 permanente.",
+        "deadline_note": "⚠️ Verificare stato Scopus/ESCI attuale sul sito ufficiale."
+      },
+      "apc": {
+        "model": "diamond_oa",
+        "normal_usd": 0,
+        "current_cost_label": "USD 0 (coperto da TUP/CAAI)",
+        "waiver_deadline": null,
+        "institutional_eligible": false
+      },
+      "rankings": {
+        "tier": 2,
+        "icore_2026": null,
+        "ccf_2026": null,
+        "wos_index": null,
+        "jcr_quartile": null,
+        "impact_factor": null,
+        "scopus_quartile": null,
+        "citescore": null,
+        "sjr": null,
+        "indexed_scopus": false,
+        "indexed_wos": false,
+        "indexed_doaj": true,
+        "community_label": "DOAJ · TUP/CAAI (Exec. EiC Fuchun Sun) — verificare Scopus/ESCI"
+      },
+      "orientation": { "theoretical": 65, "applied": 88, "industrial": 50 },
+      "selectivity": "medium_high",
+      "topics": ["embodied-ai", "ai", "perception", "machine-learning", "computer-vision", "bio-inspired", "multi-agent", "reinforcement-learning"],
+      "aims_scope": "CAAI Artificial Intelligence Research (CAAI AIR) publishes state-of-the-art research and comprehensive surveys on embodied intelligence, perceptual intelligence, machine learning, behavioral intelligence, knowledge intelligence, brain and cognition, multi-agent networks, and computer vision.",
+      "procedure_checklist": [
+        "Verificare eventuale aggiornamento Scopus/ESCI su Scopus Sources prima dell'invio"
+      ],
+      "links": {
+        "homepage": "https://www.sciopen.com/journal/2097-194X",
+        "cfp_or_scope": "https://www.sciopen.com/journal/2097-194X",
+        "guidelines_or_apc": "https://www.sciopen.com/journal/2097-194X",
+        "indexing": "https://www.sciopen.com/journal/2097-194X"
+      },
+      "verification": {
+        "last_verified": "2026-12-22",
+        "status": "ok",
+        "warning": "Verificare copertura Scopus/ESCI aggiornata prima di contarla come indicizzata.",
+        "verify_url": "https://www.sciopen.com/journal/2097-194X",
+        "expected_patterns": ["no article processing fees"]
+      }
+    },
+    {
+      "id": "ieee-tro",
+      "name": "IEEE Transactions on Robotics (T-RO)",
+      "short_name": "IEEE T-RO",
+      "type": "journal",
+      "category": "crui_subscription",
+      "publisher": "IEEE RAS",
+      "issn": "1552-3098",
+      "location": null,
+      "event_dates": null,
+      "deadlines": {
+        "abstract": null,
+        "paper": null,
+        "special_issue": null,
+        "is_tbd": false,
+        "estimated_window": "Rolling (trasferimento presentazione verso ICRA/IROS disponibile).",
+        "deadline_note": "Pubblicazione standard subscription = €0 (compatibile con preprint arXiv)."
+      },
+      "apc": {
+        "model": "subscription_free",
+        "normal_usd": 0,
+        "current_cost_label": "€0 Subscription (+ arXiv preprint)",
+        "waiver_deadline": null,
+        "institutional_eligible": true
+      },
+      "rankings": {
+        "tier": 1,
+        "icore_2026": null,
+        "ccf_2026": "B",
+        "wos_index": "SCIE",
+        "jcr_quartile": "Q1",
+        "impact_factor": null,
+        "scopus_quartile": "Q1",
+        "citescore": null,
+        "sjr": null,
+        "indexed_scopus": true,
+        "indexed_wos": true,
+        "indexed_doaj": false,
+        "community_label": "SCIE Q1 · #1 Journal Mondiale Robotica"
+      },
+      "orientation": { "theoretical": 78, "applied": 95, "industrial": 55 },
+      "selectivity": "very_high",
+      "topics": ["robotics", "manipulation", "control", "robot-learning", "perception", "peg-in-hole", "impedance", "safety", "vla", "sim2real", "bio-inspired"],
+      "aims_scope": "IEEE Transactions on Robotics (T-RO) is the top flagship archival journal in robotics worldwide, publishing fundamental and complete works on robot manipulation, grasping, contact-rich control, impedance and force control, motion planning, robot learning, perception, localization, kinematics, dynamics, and real-world robotic systems.",
+      "procedure_checklist": [
+        "Verificare maturità completa (teoria + esperimenti hardware estesi + video)",
+        "Selezionare opzione 'Traditional / Subscription' (€0) e caricare preprint su arXiv",
+        "Verificare finestra di trasferimento per presentazione orale a ICRA 2028"
+      ],
+      "links": {
+        "homepage": "https://www.ieee-ras.org/publications/t-ro/",
+        "cfp_or_scope": "https://www.ieee-ras.org/publications/t-ro/",
+        "guidelines_or_apc": "https://www.ieee-ras.org/publications/t-ro/",
+        "indexing": "https://ieeexplore.ieee.org/"
+      },
+      "verification": {
+        "last_verified": "2026-12-22",
+        "status": "ok",
+        "warning": null,
+        "verify_url": "https://www.ieee-ras.org/publications/t-ro/",
+        "expected_patterns": ["Transactions on Robotics"]
+      }
+    },
+    {
+      "id": "ieee-ral",
+      "name": "IEEE Robotics and Automation Letters (RA-L)",
+      "short_name": "IEEE RA-L",
+      "type": "journal",
+      "category": "crui_subscription",
+      "publisher": "IEEE RAS",
+      "issn": "2377-3766",
+      "location": null,
+      "event_dates": null,
+      "deadlines": {
+        "abstract": null,
+        "paper": null,
+        "special_issue": null,
+        "is_tbd": false,
+        "estimated_window": "Rolling (decisione ≤6 mesi, media ~4 mesi). Canale presentazione ICRA 2028.",
+        "deadline_note": "IROS/CASE 2027 richiedono accettazione entro 30 apr 2027; ICRA 2028 è l'obiettivo naturale per invii primavera 2027."
+      },
+      "apc": {
+        "model": "subscription_free",
+        "normal_usd": 0,
+        "current_cost_label": "€0 Subscription (+ arXiv; 6 pp incluse)",
+        "waiver_deadline": null,
+        "institutional_eligible": true
+      },
+      "rankings": {
+        "tier": 1,
+        "icore_2026": null,
+        "ccf_2026": null,
+        "wos_index": "SCIE",
+        "jcr_quartile": "Q1",
+        "impact_factor": 5.3,
+        "scopus_quartile": "Q1",
+        "citescore": null,
+        "sjr": null,
+        "indexed_scopus": true,
+        "indexed_wos": true,
+        "indexed_doaj": false,
+        "community_label": "SCIE Q1 (IF 5.3) · Rapid Journal + Canale ICRA/IROS"
+      },
+      "orientation": { "theoretical": 52, "applied": 96, "industrial": 70 },
+      "selectivity": "high",
+      "topics": ["robotics", "manipulation", "robot-learning", "rl-il", "vla", "peg-in-hole", "control", "impedance", "pose-6d", "sim2real", "safety", "industrial-robotics", "pick-and-place"],
+      "aims_scope": "IEEE Robotics and Automation Letters (RA-L) publishes timely, innovative, peer-reviewed archival letters (up to 6+2 pages) across all areas of robotics and automation: manipulation, contact-rich insertion, grasping, robot learning, RL and imitation learning, VLA models, force/impedance control, 6D pose perception, human-robot interaction, industrial assembly, and safety.",
+      "procedure_checklist": [
+        "Preparare manoscritto conciso IEEE two-column (6 pp base, max 8 pp con overlength)",
+        "Includere video supplementare MP4 ad alta qualità",
+        "Selezionare opzione 'Subscription' (€0) e pubblicare preprint su arXiv",
+        "Inviare nella primavera/estate 2027 per abilitare presentazione a ICRA 2028"
+      ],
+      "links": {
+        "homepage": "https://www.ieee-ras.org/publications/ra-l/",
+        "cfp_or_scope": "https://www.ieee-ras.org/publications/ra-l/",
+        "guidelines_or_apc": "https://www.ieee-ras.org/publications/ra-l/",
+        "indexing": "https://ieeexplore.ieee.org/"
+      },
+      "verification": {
+        "last_verified": "2026-12-22",
+        "status": "ok",
+        "warning": null,
+        "verify_url": "https://www.ieee-ras.org/publications/ra-l/",
+        "expected_patterns": ["Robotics and Automation Letters"]
+      }
+    },
+    {
+      "id": "elsevier-rcim",
+      "name": "Robotics and Computer-Integrated Manufacturing (RCIM)",
+      "short_name": "RCIM (Elsevier)",
+      "type": "journal",
+      "category": "crui_subscription",
+      "publisher": "Elsevier (CRUI-CARE UniVR 2023–2027)",
+      "issn": "0736-5845",
+      "location": null,
+      "event_dates": null,
+      "deadlines": {
+        "abstract": null,
+        "paper": null,
+        "special_issue": null,
+        "is_tbd": false,
+        "estimated_window": "Rolling — Voucher ILLIMITATI €0 OA via CRUI-CARE (UniVR).",
+        "deadline_note": "Corresponding author con email @univr.it o contratto nazionale Elsevier CRUI-CARE."
+      },
+      "apc": {
+        "model": "crui_care",
+        "normal_usd": 0,
+        "current_cost_label": "€0 OA via CRUI-CARE UniVR (2023–2027, illimitato)",
+        "waiver_deadline": "2027-12-31",
+        "institutional_eligible": true
+      },
+      "rankings": {
+        "tier": 1,
+        "icore_2026": null,
+        "ccf_2026": null,
+        "wos_index": "SCIE",
+        "jcr_quartile": "Q1",
+        "impact_factor": null,
+        "scopus_quartile": "Q1",
+        "citescore": null,
+        "sjr": null,
+        "indexed_scopus": true,
+        "indexed_wos": true,
+        "indexed_doaj": false,
+        "community_label": "SCIE Q1 · Top Manufacturing/Robotics · €0 CRUI-CARE"
+      },
+      "orientation": { "theoretical": 30, "applied": 88, "industrial": 99 },
+      "selectivity": "high",
+      "topics": ["industrial-robotics", "smart-manufacturing", "assembly", "peg-in-hole", "pick-and-place", "collaborative-robots", "digital-twins", "cad-grasping", "pose-6d", "neuro-symbolic", "human-robot-interaction", "automation"],
+      "aims_scope": "Robotics and Computer-Integrated Manufacturing (RCIM) is a premier top-Q1 journal covering robotics and AI applied to modern manufacturing: industrial and collaborative robots, automated assembly and peg-in-hole insertion, pick-and-place cells, CAD-to-robot pipelines, computer vision and 6D pose estimation, digital twins, reinforcement learning in factories, human-robot collaboration, and intelligent production systems.",
+      "procedure_checklist": [
+        "Impostare corresponding author con affiliazione ed email istituzionale idonea CRUI-CARE",
+        "Verificare che la rivista risulti nell'elenco eleggibile Elsevier CRUI-CARE vigente",
+        "Scegliere pubblicazione Open Access con copertura consortile al momento dell'accettazione"
+      ],
+      "links": {
+        "homepage": "https://www.sciencedirect.com/journal/robotics-and-computer-integrated-manufacturing",
+        "cfp_or_scope": "https://www.sciencedirect.com/journal/robotics-and-computer-integrated-manufacturing",
+        "guidelines_or_apc": "https://www.univr.it/it/agevolazioni-per-pubblicare-in-open-access",
+        "indexing": "https://www.sciencedirect.com/journal/robotics-and-computer-integrated-manufacturing"
+      },
+      "verification": {
+        "last_verified": "2026-12-22",
+        "status": "ok",
+        "warning": null,
+        "verify_url": "https://www.univr.it/it/agevolazioni-per-pubblicare-in-open-access",
+        "expected_patterns": ["Elsevier", "2027|Open Access"]
+      }
+    },
+    {
+      "id": "elsevier-ras",
+      "name": "Robotics and Autonomous Systems (RAS)",
+      "short_name": "RAS (Elsevier)",
+      "type": "journal",
+      "category": "crui_subscription",
+      "publisher": "Elsevier (CRUI-CARE UniVR 2023–2027)",
+      "issn": "0921-8890",
+      "location": null,
+      "event_dates": null,
+      "deadlines": {
+        "abstract": null,
+        "paper": null,
+        "special_issue": null,
+        "is_tbd": false,
+        "estimated_window": "Rolling — Voucher ILLIMITATI €0 OA via CRUI-CARE (UniVR).",
+        "deadline_note": "Contratto CRUI-CARE Elsevier attivo fino al 31 dic 2027."
+      },
+      "apc": {
+        "model": "crui_care",
+        "normal_usd": 0,
+        "current_cost_label": "€0 OA via CRUI-CARE UniVR (2023–2027, illimitato)",
+        "waiver_deadline": "2027-12-31",
+        "institutional_eligible": true
+      },
+      "rankings": {
+        "tier": 1,
+        "icore_2026": null,
+        "ccf_2026": null,
+        "wos_index": "SCIE",
+        "jcr_quartile": "Q1",
+        "impact_factor": null,
+        "scopus_quartile": "Q1",
+        "citescore": null,
+        "sjr": null,
+        "indexed_scopus": true,
+        "indexed_wos": true,
+        "indexed_doaj": false,
+        "community_label": "SCIE Q1 · Top Robotics · €0 CRUI-CARE"
+      },
+      "orientation": { "theoretical": 58, "applied": 92, "industrial": 68 },
+      "selectivity": "high",
+      "topics": ["robotics", "autonomous-systems", "manipulation", "robot-learning", "rl-il", "control", "perception", "human-robot-interaction", "bio-inspired", "safety", "sim2real"],
+      "aims_scope": "Robotics and Autonomous Systems publishes fundamental and applied developments in robotics and autonomous systems: robotic manipulation, control theory, impedance and adaptive control, reinforcement and imitation learning, embodied AI, perception and sensor fusion, human-robot interaction, bio-inspired robotics, and mobile/industrial autonomy.",
+      "procedure_checklist": [
+        "Indicare corresponding author con affiliazione @univr.it per attivare voucher CRUI-CARE",
+        "Preparare manoscritto LaTeX Elsevier con video/codice supplementare"
+      ],
+      "links": {
+        "homepage": "https://www.sciencedirect.com/journal/robotics-and-autonomous-systems",
+        "cfp_or_scope": "https://www.sciencedirect.com/journal/robotics-and-autonomous-systems",
+        "guidelines_or_apc": "https://www.univr.it/it/agevolazioni-per-pubblicare-in-open-access",
+        "indexing": "https://www.sciencedirect.com/journal/robotics-and-autonomous-systems"
+      },
+      "verification": {
+        "last_verified": "2026-12-22",
+        "status": "ok",
+        "warning": null,
+        "verify_url": "https://www.univr.it/it/agevolazioni-per-pubblicare-in-open-access",
+        "expected_patterns": ["Elsevier", "2027|Open Access"]
+      }
+    },
+    {
+      "id": "digital-engineering",
+      "name": "Digital Engineering (⚠️ DOAJ obsoleto)",
+      "short_name": "Digital Engineering",
+      "type": "journal",
+      "category": "anti_trap",
+      "publisher": "Elsevier",
+      "issn": "2950-550X",
+      "location": null,
+      "event_dates": null,
+      "deadlines": {
+        "abstract": null,
+        "paper": null,
+        "special_issue": null,
+        "is_tbd": false,
+        "estimated_window": "Waiver 2024–2025 SCADUTO.",
+        "deadline_note": "⚠️ DOAJ riporta ancora 'No APC', ma il listino Elsevier indica USD 1,830 / EUR 1,670."
+      },
+      "apc": {
+        "model": "conflict",
+        "normal_usd": 1830,
+        "current_cost_label": "⚠️ USD 1,830 / EUR 1,670 (controllare CRUI-CARE Elsevier!)",
+        "waiver_deadline": null,
+        "institutional_eligible": true
+      },
+      "rankings": {
+        "tier": 2,
+        "icore_2026": null,
+        "ccf_2026": null,
+        "wos_index": null,
+        "jcr_quartile": null,
+        "impact_factor": null,
+        "scopus_quartile": "Q1",
+        "citescore": 5.7,
+        "sjr": null,
+        "indexed_scopus": true,
+        "indexed_wos": false,
+        "indexed_doaj": true,
+        "community_label": "Scopus Q1 (CiteScore 5.7) · ⚠️ APC a pagamento post-2025"
+      },
+      "orientation": { "theoretical": 35, "applied": 78, "industrial": 92 },
+      "selectivity": "medium_high",
+      "topics": ["digital-twins", "smart-manufacturing", "digital-engineering", "robotics", "automation"],
+      "aims_scope": "Digital Engineering is a transdisciplinary Elsevier journal covering digital twins, digital manufacturing, smart robotics, industrial engineering, logistics, and digital transformation across complex physical engineering systems.",
+      "procedure_checklist": [
+        "NON fare affidamento sul tag 'No APC' di DOAJ",
+        "Verificare eventuale copertura CRUI-CARE Elsevier prima della sottomissione"
+      ],
+      "links": {
+        "homepage": "https://www.sciencedirect.com/journal/digital-engineering",
+        "cfp_or_scope": "https://www.sciencedirect.com/journal/digital-engineering",
+        "guidelines_or_apc": "https://legacyfileshare.elsevier.com/els_com_pricing/article-publishing-charge.xlsx",
+        "indexing": "https://doaj.org/toc/2950-550X"
+      },
+      "verification": {
+        "last_verified": "2026-12-22",
+        "status": "expired",
+        "warning": "ANTI-TRAPPOLA: waiver 2024–2025 scaduto; listino ufficiale Elsevier = USD 1,830 / EUR 1,670.",
+        "verify_url": "https://doaj.org/toc/2950-550X",
+        "expected_patterns": ["2950-550X"]
+      }
+    },
+    {
+      "id": "cyborg-bionic-systems",
+      "name": "Cyborg and Bionic Systems (⚠️ Conflitto APC)",
+      "short_name": "Cyborg & Bionic Syst.",
+      "type": "journal",
+      "category": "anti_trap",
+      "publisher": "AAAS SPJ + Beijing Institute of Technology",
+      "issn": "2692-7632",
+      "location": null,
+      "event_dates": null,
+      "deadlines": {
+        "abstract": null,
+        "paper": null,
+        "special_issue": null,
+        "is_tbd": false,
+        "estimated_window": "⚠️ Conflitto tra fonti (USD 0 vs USD 2,400).",
+        "deadline_note": "Chiedere conferma scritta all'editorial office prima di sottomettere."
+      },
+      "apc": {
+        "model": "conflict",
+        "normal_usd": 2400,
+        "current_cost_label": "⚠️ CONFLITTO: USD 0 (LetPub) vs USD 2,400 (scheda dic 2026)",
+        "waiver_deadline": null,
+        "institutional_eligible": false
+      },
+      "rankings": {
+        "tier": 1,
+        "icore_2026": null,
+        "ccf_2026": null,
+        "wos_index": "SCIE",
+        "jcr_quartile": "Q1",
+        "impact_factor": 20.9,
+        "scopus_quartile": "Q1",
+        "citescore": 21.8,
+        "sjr": 2.535,
+        "indexed_scopus": true,
+        "indexed_wos": true,
+        "indexed_doaj": true,
+        "community_label": "SCIE Q1 Robotics (IF 20.9) · ⚠️ Verificare APC"
+      },
+      "orientation": { "theoretical": 58, "applied": 92, "industrial": 45 },
+      "selectivity": "very_high",
+      "topics": ["bio-inspired", "cerebellar", "robotics", "manipulation", "bionic", "soft-robotics", "diffusion-policy", "control", "neuromorphic"],
+      "aims_scope": "Cyborg and Bionic Systems (AAAS SPJ) publishes breakthrough research on bio-inspired and bionic robotics, neuromorphic motor regulation, anthropomorphic and diffusion-policy manipulation, soft robotics, biomedical/continuum robots, and human-machine bionic interfaces.",
+      "procedure_checklist": [
+        "Richiedere conferma SCRITTA dell'APC vigente all'editorial office prima della sottomissione",
+        "Solo dopo conferma scritta procedere al caricamento"
+      ],
+      "links": {
+        "homepage": "https://www.sciopen.com/journal/2097-1087",
+        "cfp_or_scope": "https://www.sciopen.com/journal/2097-1087",
+        "guidelines_or_apc": "https://spj.science.org/journal/cbsystems",
+        "indexing": "https://www.sciopen.com/journal/2097-1087"
+      },
+      "verification": {
+        "last_verified": "2026-12-22",
+        "status": "warning",
+        "warning": "ANTI-TRAPPOLA: fonti discordanti sull'APC (USD 0 vs USD 2,400).",
+        "verify_url": "https://www.sciopen.com/journal/2097-1087",
+        "expected_patterns": ["20\\.9|Cyborg"]
+      }
+    },
+    {
+      "id": "cognitive-robotics",
+      "name": "Cognitive Robotics (⚠️ Waiver Scaduto)",
+      "short_name": "Cognitive Robotics",
+      "type": "journal",
+      "category": "anti_trap",
+      "publisher": "KeAi / Elsevier",
+      "issn": "2667-2413",
+      "location": null,
+      "event_dates": null,
+      "deadlines": {
+        "abstract": null,
+        "paper": null,
+        "special_issue": null,
+        "is_tbd": false,
+        "estimated_window": "Waiver scaduto il 31 dic 2024.",
+        "deadline_note": "Ora a pagamento: USD 800 + tasse."
+      },
+      "apc": {
+        "model": "paid",
+        "normal_usd": 800,
+        "current_cost_label": "USD 800 + tasse (waiver scaduto 31 dic 2024)",
+        "waiver_deadline": "2024-12-31",
+        "institutional_eligible": false
+      },
+      "rankings": {
+        "tier": 2,
+        "icore_2026": null,
+        "ccf_2026": null,
+        "wos_index": null,
+        "jcr_quartile": null,
+        "impact_factor": null,
+        "scopus_quartile": "Q1/Q2",
+        "citescore": null,
+        "sjr": null,
+        "indexed_scopus": true,
+        "indexed_wos": false,
+        "indexed_doaj": true,
+        "community_label": "Scopus · ⚠️ A pagamento (USD 800 + tasse)"
+      },
+      "orientation": { "theoretical": 50, "applied": 88, "industrial": 55 },
+      "selectivity": "medium",
+      "topics": ["robotics", "cognitive-robotics", "embodied-ai", "human-robot-interaction", "manipulation"],
+      "aims_scope": "Cognitive Robotics covers bio-inspired cognitive robotics, embodied AI, developmental learning, robot manipulation, and human-robot collaboration.",
+      "procedure_checklist": [
+        "Budget APC necessario: USD 800 + tasse (esenzione terminata il 31 dic 2024)"
+      ],
+      "links": {
+        "homepage": "https://www.keaipublishing.com/en/journals/cognitive-robotics/",
+        "cfp_or_scope": "https://www.keaipublishing.com/en/journals/cognitive-robotics/",
+        "guidelines_or_apc": "https://www.keaipublishing.com/en/journals/cognitive-robotics/open-access/",
+        "indexing": "https://www.keaipublishing.com/en/journals/cognitive-robotics/"
+      },
+      "verification": {
+        "last_verified": "2026-12-22",
+        "status": "expired",
+        "warning": "ANTI-TRAPPOLA: waiver scaduto il 31 dic 2024 (ora USD 800 + tasse).",
+        "verify_url": "https://www.keaipublishing.com/en/journals/cognitive-robotics/open-access/",
+        "expected_patterns": ["800|Cognitive Robotics"]
+      }
+    },
+    {
+      "id": "intelligence-and-robotics",
+      "name": "Intelligence & Robotics (⚠️ Waiver Scaduto)",
+      "short_name": "Intell. & Robotics",
+      "type": "journal",
+      "category": "anti_trap",
+      "publisher": "OAE Publishing",
+      "issn": "2770-3541",
+      "location": null,
+      "event_dates": null,
+      "deadlines": {
+        "abstract": null,
+        "paper": null,
+        "special_issue": null,
+        "is_tbd": false,
+        "estimated_window": "Waiver scaduto il 6 set 2024.",
+        "deadline_note": "Tariffa attuale: USD 1,800."
+      },
+      "apc": {
+        "model": "paid",
+        "normal_usd": 1800,
+        "current_cost_label": "USD 1,800 (waiver scaduto 6 set 2024)",
+        "waiver_deadline": "2024-09-06",
+        "institutional_eligible": false
+      },
+      "rankings": {
+        "tier": 3,
+        "icore_2026": null,
+        "ccf_2026": null,
+        "wos_index": null,
+        "jcr_quartile": null,
+        "impact_factor": null,
+        "scopus_quartile": "Scopus",
+        "citescore": null,
+        "sjr": null,
+        "indexed_scopus": true,
+        "indexed_wos": false,
+        "indexed_doaj": true,
+        "community_label": "OAE · ⚠️ A pagamento (USD 1,800)"
+      },
+      "orientation": { "theoretical": 40, "applied": 82, "industrial": 65 },
+      "selectivity": "medium",
+      "topics": ["robotics", "ai", "control", "autonomous-systems", "manipulation"],
+      "aims_scope": "Intelligence & Robotics (OAE) covers robotic intelligence, control, sensing, and autonomous systems applications.",
+      "procedure_checklist": [
+        "Verificare disponibilità budget USD 1,800 (waiver terminato set 2024)"
+      ],
+      "links": {
+        "homepage": "https://www.oaepublish.com/ir",
+        "cfp_or_scope": "https://www.oaepublish.com/ir",
+        "guidelines_or_apc": "https://www.oaepublish.com/about/publication_fees",
+        "indexing": "https://www.oaepublish.com/ir"
+      },
+      "verification": {
+        "last_verified": "2026-12-22",
+        "status": "expired",
+        "warning": "ANTI-TRAPPOLA: waiver OAE scaduto il 6 set 2024 (ora USD 1,800).",
+        "verify_url": "https://www.oaepublish.com/about/publication_fees",
+        "expected_patterns": ["Intelligence.*Robotics|1,800|1800"]
+      }
+    },
+    {
+      "id": "complex-system-modeling-simulation",
+      "name": "Complex System Modeling and Simulation (⚠️ Waiver Scaduto)",
+      "short_name": "CSMS (TUP/IEEE)",
+      "type": "journal",
+      "category": "anti_trap",
+      "publisher": "Tsinghua University Press / IEEE Xplore",
+      "issn": "2096-9929",
+      "location": null,
+      "event_dates": null,
+      "deadlines": {
+        "abstract": null,
+        "paper": null,
+        "special_issue": null,
+        "is_tbd": false,
+        "estimated_window": "Sussidio TUP fissato 'before 31 December 2025'.",
+        "deadline_note": "Verificare con TUP prima di inviare: sussidio ufficialmente scaduto salvo proroga non pubblicata."
+      },
+      "apc": {
+        "model": "conflict",
+        "normal_usd": 0,
+        "current_cost_label": "⚠️ Sussidio scaduto il 31 dic 2025 (verificare)",
+        "waiver_deadline": "2025-12-31",
+        "institutional_eligible": false
+      },
+      "rankings": {
+        "tier": 2,
+        "icore_2026": null,
+        "ccf_2026": null,
+        "wos_index": null,
+        "jcr_quartile": null,
+        "impact_factor": null,
+        "scopus_quartile": "Scopus",
+        "citescore": null,
+        "sjr": null,
+        "indexed_scopus": true,
+        "indexed_wos": false,
+        "indexed_doaj": false,
+        "community_label": "TUP / IEEE Xplore · ⚠️ Sussidio scaduto"
+      },
+      "orientation": { "theoretical": 65, "applied": 70, "industrial": 62 },
+      "selectivity": "medium",
+      "topics": ["simulation", "digital-twins", "modeling", "control", "optimization", "cyber-physical-systems"],
+      "aims_scope": "Complex System Modeling and Simulation publishes research on modeling, simulation, control, and optimization of complex engineering and cyber-physical systems.",
+      "procedure_checklist": [
+        "Richiedere conferma scritta a TUP sull'eventuale proroga del sussidio oltre il 31 dic 2025"
+      ],
+      "links": {
+        "homepage": "https://www.sciopen.com/journal/2096-9929",
+        "cfp_or_scope": "https://www.sciopen.com/journal/2096-9929",
+        "guidelines_or_apc": "https://www.sciopen.com/journal/join_journal/submission_guidelines?id=1400760152434008066&issn=2096-9929",
+        "indexing": "https://www.sciopen.com/journal/2096-9929"
+      },
+      "verification": {
+        "last_verified": "2026-12-22",
+        "status": "expired",
+        "warning": "ANTI-TRAPPOLA: linee guida indicano 'before 31 December 2025'.",
+        "verify_url": "https://www.sciopen.com/journal/join_journal/submission_guidelines?id=1400760152434008066&issn=2096-9929",
+        "expected_patterns": ["31 December 2025|2026|2027"]
+      }
+    },
+    {
+      "id": "iet-cyber-systems-robotics",
+      "name": "IET Cyber-Systems and Robotics (⚠️ Non più gratuito)",
+      "short_name": "IET Cyber-Syst. Rob.",
+      "type": "journal",
+      "category": "anti_trap",
+      "publisher": "Wiley / IET",
+      "issn": "2631-6315",
+      "location": null,
+      "event_dates": null,
+      "deadlines": {
+        "abstract": null,
+        "paper": null,
+        "special_issue": null,
+        "is_tbd": false,
+        "estimated_window": "Non più sponsorizzato da Zhejiang Univ.",
+        "deadline_note": "Ora USD 2,200 / EUR 2,000 (verificare copertura quota Wiley CRUI-CARE 2027)."
+      },
+      "apc": {
+        "model": "paid",
+        "normal_usd": 2200,
+        "current_cost_label": "USD 2,200 / EUR 2,000 (o verifica quota Wiley 2027)",
+        "waiver_deadline": null,
+        "institutional_eligible": true
+      },
+      "rankings": {
+        "tier": 2,
+        "icore_2026": null,
+        "ccf_2026": null,
+        "wos_index": "ESCI",
+        "jcr_quartile": "Q2",
+        "impact_factor": 2.8,
+        "scopus_quartile": "Q2",
+        "citescore": null,
+        "sjr": 0.47,
+        "indexed_scopus": true,
+        "indexed_wos": true,
+        "indexed_doaj": true,
+        "community_label": "WoS ESCI Q2 (IF 2.8) · ⚠️ APC USD 2,200 (check Wiley 2027)"
+      },
+      "orientation": { "theoretical": 45, "applied": 82, "industrial": 72 },
+      "selectivity": "medium",
+      "topics": ["robotics", "cyber-physical-systems", "control", "automation", "autonomous-systems", "sensors"],
+      "aims_scope": "IET Cyber-Systems and Robotics publishes research on robotic mechanics, cyber-physical control systems, automation, sensing, and intelligent autonomous machines.",
+      "procedure_checklist": [
+        "Verificare se eleggibile nella quota Wiley CRUI-CARE 2027 prima della sottomissione"
+      ],
+      "links": {
+        "homepage": "https://ietresearch.onlinelibrary.wiley.com/journal/26316315",
+        "cfp_or_scope": "https://ietresearch.onlinelibrary.wiley.com/journal/26316315",
+        "guidelines_or_apc": "https://www.theiet.org/publishing/publishing-with-the-iet/publishing-with-iet-journals/faqs",
+        "indexing": "https://ietresearch.onlinelibrary.wiley.com/journal/26316315"
+      },
+      "verification": {
+        "last_verified": "2026-12-22",
+        "status": "warning",
+        "warning": "ANTI-TRAPPOLA: non più Diamond OA gratuito (ora USD 2,200; possibile copertura Wiley CRUI-CARE 2027).",
+        "verify_url": "https://www.theiet.org/publishing/publishing-with-the-iet/publishing-with-iet-journals/faqs",
+        "expected_patterns": ["IET", "APC|Article Publication Charge"]
+      }
+    }
+  ]
+}

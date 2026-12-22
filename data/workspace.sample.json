@@ -1,0 +1,148 @@
+{
+  "schema_version": 1,
+  "researcher_profile": {
+    "name": "Sample Researcher",
+    "affiliation": "University / Industrial Research Lab",
+    "institution_email_domain": "univr.it",
+    "crui_care_enabled": true,
+    "default_lead_weeks": 8,
+    "default_reminder_minutes": 30
+  },
+  "archived_venues": [],
+  "custom_venues": [],
+  "venue_checklists": {},
+  "papers": [
+    {
+      "id": "paper-bio-pih",
+      "title": "Dual-Pathway Bio-Inspired Online Learning for Contact-Rich Peg-in-Hole Insertion",
+      "abstract": "Online adaptive cerebellar-inspired feedback error learning combined with contextual aim and yaw memory for sub-millimeter contact-rich robotic peg-in-hole assembly without demonstrations or offline reinforcement learning, validated on a 7-DoF torque-controlled manipulator at 1 kHz with cross-batch transfer.",
+      "repo_url": "",
+      "topics": ["bio-inspired", "cerebellar", "control", "manipulation", "peg-in-hole", "online-learning", "impedance"],
+      "orientation": {
+        "theoretical": 50,
+        "applied": 90,
+        "industrial": 65
+      },
+      "ready_in_weeks": 2,
+      "stage": "manuscript",
+      "target_venue_id": "birob",
+      "cascade": [
+        { "tier": 1, "venue_id": "birob", "status": "active", "notes": "APC 100% waived entro 31 dic 2026 (WoS ESCI Q1, IF 8.6)" },
+        { "tier": 2, "venue_id": "iros-2027", "status": "queued", "notes": "Estensione con cross-embodiment per ICORE A (1 mar 2027)" },
+        { "tier": 3, "venue_id": "autonomous-intelligent-systems", "status": "queued", "notes": "Diamond OA permanente USD 0 (Scopus + DOAJ)" }
+      ],
+      "history": [],
+      "checklist": {
+        "freeze_experiments": true,
+        "draft_overleaf": true,
+        "coauthor_review": false,
+        "ip_nda_clearance": false,
+        "early_upload": false
+      },
+      "ai_evaluation": {
+        "updated_at": "2026-12-22",
+        "source": "demo-seed",
+        "novelty_score": 82,
+        "methodological_score": 80,
+        "experimental_score": 85,
+        "summary": "Forte validazione hardware a 1 kHz e chiaro angolo bio-ispirato. Strategia consigliata prestige-first: BIROB (waiver imminente) o estensione completa verso IROS 2027 / IEEE RA-L.",
+        "recommended_cascade": ["birob", "iros-2027", "autonomous-intelligent-systems"]
+      }
+    },
+    {
+      "id": "paper-s1-vla",
+      "title": "System-1 Contrastive Action-Chunk Selection for Real-Time Vision-Language-Action Manipulation",
+      "abstract": "Fast System-1 contrastive policy selector combining frozen multimodal Vision-Language-Action backbones, 3D depth geometry encoding, InfoNCE hard-negative training, recurrent memory, and a continuous residual head for low-latency robotic manipulation trained on HPC clusters.",
+      "repo_url": "",
+      "topics": ["vla", "embodied-ai", "robot-learning", "contrastive-learning", "manipulation", "sim2real", "rl-il"],
+      "orientation": {
+        "theoretical": 60,
+        "applied": 95,
+        "industrial": 40
+      },
+      "ready_in_weeks": 12,
+      "stage": "experiments",
+      "target_venue_id": "corl-2027",
+      "cascade": [
+        { "tier": 1, "venue_id": "corl-2027", "status": "active", "notes": "Venue #1 mondiale Robot Learning (stimata fine maggio 2027)" },
+        { "tier": 2, "venue_id": "tmlr", "status": "queued", "notes": "Diamond OA rolling su OpenReview (Scopus + DOAJ)" },
+        { "tier": 3, "venue_id": "eips", "status": "queued", "notes": "APC waived fino al 30 giu 2027 — confermare via email continuità Scopus" }
+      ],
+      "history": [],
+      "checklist": {
+        "freeze_experiments": false,
+        "draft_overleaf": false,
+        "coauthor_review": false,
+        "ip_nda_clearance": false,
+        "early_upload": false
+      },
+      "ai_evaluation": {
+        "updated_at": "2026-12-22",
+        "source": "demo-seed",
+        "novelty_score": 88,
+        "methodological_score": 84,
+        "experimental_score": 70,
+        "summary": "Contributo metodologico molto attuale sui VLA a bassa latenza; una volta completate le ablation e i test su manipolatore reale, puntare prima a CoRL/ICLR o NeurIPS, con fallback rolling TMLR o EIPS.",
+        "recommended_cascade": ["corl-2027", "tmlr", "eips"]
+      }
+    },
+    {
+      "id": "paper-belief-rl",
+      "title": "Belief-State Imitation Learning with Safe Residual Reinforcement Learning for Precision Assembly",
+      "abstract": "Recurrent Gaussian-mixture belief-state imitation learning coupled with residual PPO reinforcement learning and impedance safety filtering for robust industrial peg-in-hole insertion under partial observability and contact uncertainty.",
+      "repo_url": "",
+      "topics": ["rl-il", "residual-rl", "safety", "peg-in-hole", "impedance", "manipulation", "industrial-robotics"],
+      "orientation": {
+        "theoretical": 55,
+        "applied": 85,
+        "industrial": 75
+      },
+      "ready_in_weeks": 8,
+      "stage": "experiments",
+      "target_venue_id": "iros-2027",
+      "cascade": [
+        { "tier": 1, "venue_id": "iros-2027", "status": "active", "notes": "Co-flagship ICORE A in Italia (scadenza 1 mar 2027)" },
+        { "tier": 2, "venue_id": "jai", "status": "queued", "notes": "Scopus Q1 + WoS ESCI; verificare eventuale proroga waiver oltre 31 dic 2026" },
+        { "tier": 3, "venue_id": "rlc-2027", "status": "queued", "notes": "Top venue dedicata al RL (Danimarca, rolling via RLJ)" }
+      ],
+      "history": [],
+      "checklist": {
+        "freeze_experiments": false,
+        "draft_overleaf": false,
+        "coauthor_review": false,
+        "ip_nda_clearance": false,
+        "early_upload": false
+      },
+      "ai_evaluation": null
+    },
+    {
+      "id": "paper-industrial-6d",
+      "title": "Stereo 6D Pose Estimation and CAD-Guided Grasping for Sub-Centimeter Industrial Pick-and-Place",
+      "abstract": "Industrial stereo vision pipeline combining oriented object detection, calibrated 2D-to-6D pose estimation, and CAD-derived grasp synthesis for sub-millimeter pick-and-place of small reflective parts on dual-arm collaborative factory robots.",
+      "repo_url": "",
+      "topics": ["pose-6d", "computer-vision", "cad-grasping", "industrial-robotics", "smart-manufacturing", "pick-and-place"],
+      "orientation": {
+        "theoretical": 20,
+        "applied": 80,
+        "industrial": 98
+      },
+      "ready_in_weeks": 9,
+      "stage": "drafting",
+      "target_venue_id": "case-2027",
+      "cascade": [
+        { "tier": 1, "venue_id": "elsevier-rcim", "status": "active", "notes": "Top Q1 Manufacturing/Robotics (€0 via CRUI-CARE UniVR)" },
+        { "tier": 2, "venue_id": "case-2027", "status": "queued", "notes": "Flagship IEEE RAS automazione industriale (Linz, 1 mar 2027)" },
+        { "tier": 3, "venue_id": "vciba", "status": "queued", "notes": "Diamond OA USD 0 (ESCI Q1 IF 6.0, CAD & industrial vision)" }
+      ],
+      "history": [],
+      "checklist": {
+        "freeze_experiments": false,
+        "draft_overleaf": true,
+        "coauthor_review": false,
+        "ip_nda_clearance": false,
+        "early_upload": false
+      },
+      "ai_evaluation": null
+    }
+  ]
+}

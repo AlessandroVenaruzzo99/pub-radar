@@ -1,0 +1,22 @@
+# Dependencies & build
+node_modules/
+dist/
+.vite/
+
+# Private researcher local workspace (never commit drafts/NDA notes)
+data/workspace.local.json
+data/*.local.json
+*.ics
+
+# Python
+__pycache__/
+*.py[cod]
+.pytest_cache/
+.venv/
+
+# OS / Editor
+.DS_Store
+Thumbs.db
+*.log
+.env
+.env.*

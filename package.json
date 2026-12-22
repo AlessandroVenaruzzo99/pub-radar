@@ -1,0 +1,22 @@
+{
+  "name": "pub-radar",
+  "version": "1.0.0",
+  "private": true,
+  "description": "Local-first academic publication radar for conferences, APC-free journals, smart scope matching, cascade planning, and MCP integration.",
+  "type": "module",
+  "scripts": {
+    "dev": "vite",
+    "build": "vite build",
+    "preview": "vite preview --port 4173",
+    "start": "npm run build && node server/local_server.mjs",
+    "serve": "node server/local_server.mjs",
+    "verify": "python3 scripts/verify_venues.py",
+    "mcp": "python3 mcp/server.py"
+  },
+  "devDependencies": {
+    "vite": "^6.3.5"
+  },
+  "engines": {
+    "node": ">=18.0.0"
+  }
+}

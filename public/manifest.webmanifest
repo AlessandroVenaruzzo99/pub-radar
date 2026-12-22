@@ -1,0 +1,17 @@
+{
+  "name": "PubRadar — Academic Publications Workbench",
+  "short_name": "PubRadar",
+  "description": "Radar locale-first per scadenze conferenze, journal APC-free, smart matching e strategia a cascata.",
+  "start_url": "./",
+  "display": "standalone",
+  "background_color": "#F8F7F4",
+  "theme_color": "#145A47",
+  "icons": [
+    {
+      "src": "./icon.svg",
+      "sizes": "any",
+      "type": "image/svg+xml",
+      "purpose": "any maskable"
+    }
+  ]
+}
