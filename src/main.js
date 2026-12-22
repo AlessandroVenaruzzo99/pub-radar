@@ -701,6 +701,28 @@ document.addEventListener('submit', async (ev) => {
         industrial: Number(fd.get('industrial') || 50),
       },
       selectivity: 'high',
+      acceptance_rate: (() => {
+        const rawAcc = String(fd.get('acceptance_rate_pct') || '').trim();
+        const num = rawAcc ? Number(rawAcc) : NaN;
+        if (Number.isFinite(num) && num >= 1 && num <= 100) {
+          return {
+            pct: num,
+            display: `${num}%`,
+            year: 'Custom',
+            basis: 'User-entered acceptance rate',
+            source_url: cfpUrl || null,
+            verified: true,
+          };
+        }
+        return {
+          pct: null,
+          display: null,
+          year: null,
+          basis: 'Not entered',
+          source_url: null,
+          verified: false,
+        };
+      })(),
       topics,
       aims_scope: String(fd.get('aims_scope') || '').trim(),
       procedure_checklist: [

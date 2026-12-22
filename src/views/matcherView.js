@@ -165,6 +165,9 @@ export function renderMatcherView(ctx) {
                 <button class="venue-link-btn cascade-name" data-action="open-venue" data-venue-id="${escapeHtml(step.venue_id)}">${escapeHtml(step.short_name)}</button>
                 <div class="row-sub">${escapeHtml(step.community_label || '')}</div>
                 <div class="row-sub mono">${escapeHtml(t('matcher.fitScore', { score: step.score }))} · ${escapeHtml(t('matcher.accShort', { band: step.acceptance.band }))}</div>
+                <div class="row-sub">${step.acceptance.is_official
+                  ? `<span class="mono acc-rate-official" style="font-size:11.5px;">${escapeHtml(t('acceptance.officialBadge', { rate: `${step.acceptance.official_display} (${step.acceptance.official_year})` }))}</span>`
+                  : `<span class="acc-rate-na" style="font-size:11.5px;">${escapeHtml(t('overview.accInline', { val: t('acceptance.notPublishedShort') }))}</span>`}</div>
                 <div class="row-sub">${escapeHtml(step.cost_label)}</div>
                 <div class="row-sub mono">${step.paper_deadline ? `${escapeHtml(t('matcher.deadlineShort'))} ${escapeHtml(formatDate(step.paper_deadline))}` : escapeHtml(t('common.rolling'))}</div>
               </div>
@@ -196,7 +199,8 @@ export function renderMatcherView(ctx) {
                   <div style="display:flex; gap:6px; flex-wrap:wrap; align-items:center; margin-bottom:4px;">
                     <button class="venue-link-btn" style="font-size:16px;" data-action="open-venue" data-venue-id="${escapeHtml(v.id)}">${escapeHtml(v.short_name)}</button>
                     <span class="badge badge-mono">${escapeHtml(categoryShortLabel(v.category))}</span>
-                    <span class="${accBadge}">${escapeHtml(t('matcher.accShort', { band: item.acceptance.band }))}</span>
+                    ${item.acceptance.is_official ? `<span class="badge badge-navy badge-mono" title="${escapeHtml(v.acceptance_rate?.basis || '')}">${escapeHtml(t('acceptance.officialBadge', { rate: `${item.acceptance.official_display} (${item.acceptance.official_year})` }))}</span>` : ''}
+                    <span class="${accBadge}" title="${escapeHtml(item.acceptance.is_official ? (v.acceptance_rate?.basis || '') : t('acceptance.selectivityPrefix') + ' ' + t(`acceptance.selectivityLevels.${v.selectivity || 'high'}`))}">${escapeHtml(item.acceptance.is_official ? t('acceptance.fitEstBadge', { band: item.acceptance.band }) : t('matcher.accShort', { band: item.acceptance.band }))}</span>
                     <span class="${statusBadgeClass(ms.urgency_key)}">${escapeHtml(ms.urgency_label)}</span>
                   </div>
                   <div class="row-sub" style="font-size:13px; color:var(--ink-secondary);">${escapeHtml(v.name)}</div>

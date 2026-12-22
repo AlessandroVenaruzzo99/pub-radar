@@ -28,6 +28,7 @@ export function renderVenuesView(ctx) {
     return hay.includes(q);
   });
 
+  const selectivityRank = { medium: 1, medium_high: 2, high: 3, very_high: 4 };
   filtered = filtered.map((v) => ({ v, ms: computeMilestones(v, undefined, leadWeeks) }));
   if (venuesState.sort === 'deadline') {
     filtered.sort((a, b) => {
@@ -37,6 +38,17 @@ export function renderVenuesView(ctx) {
     });
   } else if (venuesState.sort === 'prestige') {
     filtered.sort((a, b) => (a.v.rankings?.tier || 3) - (b.v.rankings?.tier || 3));
+  } else if (venuesState.sort === 'acceptance') {
+    filtered.sort((a, b) => {
+      const pa = typeof a.v.acceptance_rate?.pct === 'number' && a.v.acceptance_rate?.verified ? a.v.acceptance_rate.pct : null;
+      const pb = typeof b.v.acceptance_rate?.pct === 'number' && b.v.acceptance_rate?.verified ? b.v.acceptance_rate.pct : null;
+      if (pa !== null && pb !== null) return pb - pa || a.v.short_name.localeCompare(b.v.short_name);
+      if (pa !== null) return -1;
+      if (pb !== null) return 1;
+      const sa = selectivityRank[a.v.selectivity] || 3;
+      const sb = selectivityRank[b.v.selectivity] || 3;
+      return sa - sb || a.v.short_name.localeCompare(b.v.short_name);
+    });
   } else {
     filtered.sort((a, b) => a.v.short_name.localeCompare(b.v.short_name));
   }
@@ -76,18 +88,26 @@ export function renderVenuesView(ctx) {
           <select class="select" style="width:auto;" data-change="venues-sort">
             <option value="deadline" ${venuesState.sort === 'deadline' ? 'selected' : ''}>${escapeHtml(t('venues.sortDeadline'))}</option>
             <option value="prestige" ${venuesState.sort === 'prestige' ? 'selected' : ''}>${escapeHtml(t('venues.sortPrestige'))}</option>
+            <option value="acceptance" ${venuesState.sort === 'acceptance' ? 'selected' : ''}>${escapeHtml(t('venues.sortAcceptance'))}</option>
             <option value="name" ${venuesState.sort === 'name' ? 'selected' : ''}>${escapeHtml(t('venues.sortName'))}</option>
           </select>
         </div>
         <span class="row-sub mono">${escapeHtml(t('venues.countLabel', { count: filtered.length }))}</span>
       </div>
 
+      ${venuesState.category === 'apc_waiver_indexed' ? `
+        <div class="notice" style="margin:12px 18px 0;">
+          <div>${t('venues.indexedWaiverAccNotice')}</div>
+        </div>
+      ` : ''}
+
       <div class="data-table-wrap">
-        <table class="data-table">
+        <table class="data-table catalog-table">
           <thead>
             <tr>
               <th>${escapeHtml(t('venues.colVenue'))}</th>
               <th>${escapeHtml(t('venues.colRanking'))}</th>
+              <th>${escapeHtml(t('venues.colAcceptance'))}</th>
               <th>${escapeHtml(t('venues.colDeadline'))}</th>
               <th>${escapeHtml(t('venues.colCost'))}</th>
               <th>${escapeHtml(t('venues.colVerify'))}</th>
@@ -96,23 +116,36 @@ export function renderVenuesView(ctx) {
           </thead>
           <tbody>
             ${filtered.length === 0 ? `
-              <tr><td colspan="6" style="text-align:center; color:var(--ink-muted); padding:28px;">${escapeHtml(t('venues.noMatches'))}</td></tr>
-            ` : filtered.map(({ v, ms }) => `
+              <tr><td colspan="7" style="text-align:center; color:var(--ink-muted); padding:28px;">${escapeHtml(t('venues.noMatches'))}</td></tr>
+            ` : filtered.map(({ v, ms }) => {
+              const ar = v.acceptance_rate || null;
+              const hasOfficialAcc = Boolean(ar?.verified && typeof ar?.pct === 'number');
+              const selKey = v.selectivity || 'high';
+              return `
               <tr>
-                <td style="min-width:220px;">
+                <td style="min-width:190px; max-width:250px;">
                   <button class="venue-link-btn" data-action="open-venue" data-venue-id="${escapeHtml(v.id)}">${escapeHtml(v.short_name)}</button>
                   <div class="row-sub">${escapeHtml(v.name)}</div>
                   ${v.location ? `<div class="row-sub">${escapeHtml(v.location)} · ${escapeHtml(v.event_dates || '')}</div>` : ''}
                 </td>
-                <td style="min-width:140px;">
+                <td style="min-width:120px;">
                   <div class="mono" style="font-size:12px;">${escapeHtml(v.rankings?.community_label || '—')}</div>
                   <div class="row-sub">${escapeHtml(t('common.tier'))} ${v.rankings?.tier || 3} · ${v.rankings?.indexed_scopus ? 'Scopus' : ''}${v.rankings?.indexed_scopus && v.rankings?.indexed_wos ? ' + ' : ''}${v.rankings?.indexed_wos ? 'WoS' : ''}${!v.rankings?.indexed_scopus && !v.rankings?.indexed_wos ? escapeHtml(t('venues.notIndexed')) : ''}</div>
+                </td>
+                <td style="min-width:108px; white-space:nowrap;">
+                  ${hasOfficialAcc ? `
+                    <div class="mono acc-rate-official" title="${escapeHtml(ar.basis || '')}">${escapeHtml(ar.display)} <span class="acc-rate-year">(${escapeHtml(ar.year || '')})</span></div>
+                    <div class="row-sub">${escapeHtml(t('acceptance.officialTag'))}</div>
+                  ` : `
+                    <div class="acc-rate-na" title="${escapeHtml(ar?.basis || '')}">${escapeHtml(t('acceptance.notPublished'))}</div>
+                    <div class="row-sub">${escapeHtml(t('acceptance.selectivityPrefix'))} ${escapeHtml(t(`acceptance.selectivityLevels.${selKey}`))}</div>
+                  `}
                 </td>
                 <td class="mono" style="white-space:nowrap;">
                   ${ms.has_fixed_deadline ? escapeHtml(formatDate(ms.paper_deadline)) : escapeHtml(t('common.rollingShort'))} ${ms.is_tbd ? `<span title="${escapeHtml(t('venues.estimatedTitle'))}">*</span>` : ''}
                   ${ms.start_by ? `<div class="row-sub">${escapeHtml(t('venues.startPrefix'))} ${escapeHtml(formatDate(ms.start_by))}</div>` : ''}
                 </td>
-                <td style="max-width:210px;">
+                <td style="max-width:175px;">
                   <div style="font-size:12.5px;">${escapeHtml(v.apc?.current_cost_label || '—')}</div>
                 </td>
                 <td>
@@ -123,7 +156,8 @@ export function renderVenuesView(ctx) {
                   <button class="btn btn-sm btn-ghost" data-action="archive-venue" data-venue-id="${escapeHtml(v.id)}">${escapeHtml(t('common.archive'))}</button>
                 </td>
               </tr>
-            `).join('')}
+              `;
+            }).join('')}
           </tbody>
         </table>
       </div>

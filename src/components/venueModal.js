@@ -84,7 +84,7 @@ export function renderVenueModal(isOpen) {
             </div>
           </div>
 
-          <div class="form-grid-2">
+          <div class="form-grid-3">
             <div>
               <label class="field-label" for="cv-loc">${escapeHtml(t('modal.location'))}</label>
               <input class="input" id="cv-loc" name="location" placeholder="${escapeHtml(t('modal.locationPh'))}" />
@@ -92,6 +92,10 @@ export function renderVenueModal(isOpen) {
             <div>
               <label class="field-label" for="cv-url">${escapeHtml(t('modal.url'))}</label>
               <input class="input" id="cv-url" name="cfp_url" type="url" placeholder="https://..." />
+            </div>
+            <div>
+              <label class="field-label" for="cv-acc">${escapeHtml(t('modal.acceptanceRate'))}</label>
+              <input class="input" id="cv-acc" name="acceptance_rate_pct" type="number" min="1" max="100" step="0.1" placeholder="${escapeHtml(t('modal.acceptanceRatePh'))}" />
             </div>
           </div>
 

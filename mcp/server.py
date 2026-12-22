@@ -44,7 +44,7 @@ TOOLS: list[dict[str, Any]] = [
         "description": (
             "Search and rank conferences and APC-free journals against a paper topic, keywords, or abstract "
             "plus Theoretical / Applied / Industrial weights (0-100). Returns matched official Aims & Scope "
-            "excerpts, indicative acceptance bands, 'when to start' milestones, and a Prestige-First Cascade Ladder."
+            "excerpts, verified official historical acceptance rates ('Not published' when unavailable), indicative acceptance bands, 'when to start' milestones, and a Prestige-First Cascade Ladder."
         ),
         "inputSchema": {
             "type": "object",
@@ -66,7 +66,7 @@ TOOLS: list[dict[str, Any]] = [
     },
     {
         "name": "list_venues",
-        "description": "List PubRadar venues (conferences, APC-waiver journals, Diamond OA, CRUI-CARE, anti-trap) with deadlines and ranking labels.",
+        "description": "List PubRadar venues (conferences, APC-waiver journals, Diamond OA, CRUI-CARE, anti-trap) with deadlines, ranking labels, and verified official acceptance rates ('Not published' when unavailable).",
         "inputSchema": {
             "type": "object",
             "properties": {
@@ -82,7 +82,7 @@ TOOLS: list[dict[str, Any]] = [
     },
     {
         "name": "get_venue_details",
-        "description": "Return full verified metadata, official Aims & Scope, links, APC terms, rankings, checklist, and submission milestones for a venue ID.",
+        "description": "Return full verified metadata, official Aims & Scope, links, APC terms, rankings, verified official historical acceptance rate ('Not published' when unavailable), checklist, and submission milestones for a venue ID.",
         "inputSchema": {
             "type": "object",
             "properties": {
@@ -244,6 +244,7 @@ def call_tool(name: str, args: dict[str, Any]) -> Any:
                 "archived": v["id"] in archived_ids,
                 "community_label": v["rankings"].get("community_label"),
                 "cost_label": v["apc"].get("current_cost_label"),
+                "acceptance_rate": v.get("acceptance_rate"),
                 "paper_deadline": ms["paper_deadline"],
                 "start_by": ms["start_by"],
                 "urgency_label": ms["urgency_label"],

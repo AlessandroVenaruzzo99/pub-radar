@@ -114,6 +114,14 @@
           "January",
           "abstract"
         ]
+      },
+      "acceptance_rate": {
+        "pct": 13.6,
+        "display": "13.6%",
+        "year": "2026",
+        "basis": "IJCAI-ECAI 2026 Main Track report (713 / 5,233 submissions)",
+        "source_url": "https://www.bremen-research.de/en/activities/artificial-intelligence/ijcai-2026",
+        "verified": true
       }
     },
     {
@@ -196,6 +204,14 @@
           "January",
           "OpenReview"
         ]
+      },
+      "acceptance_rate": {
+        "pct": 26.6,
+        "display": "26.6%",
+        "year": "2026",
+        "basis": "ICML 2026 accepted papers statistics (6,352 / 23,918 submissions)",
+        "source_url": "https://csconfstats.xoveexu.com/conferences/icml/2026/",
+        "verified": true
       }
     },
     {
@@ -279,6 +295,14 @@
           "Calgary",
           "Paper"
         ]
+      },
+      "acceptance_rate": {
+        "pct": null,
+        "display": null,
+        "year": null,
+        "basis": "Official acceptance rate not publicly disclosed for recent editions",
+        "source_url": null,
+        "verified": false
       }
     },
     {
@@ -364,6 +388,14 @@
           "2027",
           "Firenze|Florence|IROS"
         ]
+      },
+      "acceptance_rate": {
+        "pct": 36.5,
+        "display": "36.5%",
+        "year": "2026",
+        "basis": "IROS 2026 proceedings statistics (1,585 / 4,348 submissions; IROS 2025 was 46.2%)",
+        "source_url": "https://csconfstats.xoveexu.com/conferences/iros/",
+        "verified": true
       }
     },
     {
@@ -449,6 +481,14 @@
           "2027",
           "Linz|CASE"
         ]
+      },
+      "acceptance_rate": {
+        "pct": null,
+        "display": null,
+        "year": null,
+        "basis": "Submission volume reported (626 in 2025), but official final acceptance rate is not publicly disclosed",
+        "source_url": null,
+        "verified": false
       }
     },
     {
@@ -531,6 +571,14 @@
           "March",
           "OpenReview"
         ]
+      },
+      "acceptance_rate": {
+        "pct": 24.3,
+        "display": "24.3%",
+        "year": "2026",
+        "basis": "ECML PKDD 2026 Springer LNAI proceedings preface (280 / 1,150 Research Track; ADS Track 90 / 381 = 23.6%)",
+        "source_url": "https://www.springerprofessional.de/en/machine-learning-and-knowledge-discovery-in-databases-research-t/53672984",
+        "verified": true
       }
     },
     {
@@ -611,6 +659,14 @@
           "2027",
           "Zagreb|ICAR"
         ]
+      },
+      "acceptance_rate": {
+        "pct": null,
+        "display": null,
+        "year": null,
+        "basis": "Official acceptance rate not publicly disclosed for recent editions",
+        "source_url": null,
+        "verified": false
       }
     },
     {
@@ -694,6 +750,14 @@
           "April",
           "Athens"
         ]
+      },
+      "acceptance_rate": {
+        "pct": 23.5,
+        "display": "23.5%",
+        "year": "2025",
+        "basis": "ECAI 2025 IOS Press proceedings preface (626 / 2,667 Main Track; PAIS track 45%)",
+        "source_url": "https://www.iospress.com/catalog/books/ecai-2025",
+        "verified": true
       }
     },
     {
@@ -774,6 +838,14 @@
           "2027",
           "RLC|RLJ"
         ]
+      },
+      "acceptance_rate": {
+        "pct": 39.0,
+        "display": "39.0%",
+        "year": "2025",
+        "basis": "RLC 2025 official review cycle statistics (115 / 295 submissions, published in RLJ)",
+        "source_url": "https://aip.riken.jp/news/rlc2025/",
+        "verified": true
       }
     },
     {
@@ -861,6 +933,14 @@
           "Rio",
           "ICRA"
         ]
+      },
+      "acceptance_rate": {
+        "pct": 38.0,
+        "display": "38.0%",
+        "year": "2026",
+        "basis": "ICRA 2026 proceedings statistics (1,882 / 4,947 submissions; ICRA 2025 was 38.7%)",
+        "source_url": "https://csconfstats.xoveexu.com/conferences/icra/2026/",
+        "verified": true
       }
     },
     {
@@ -943,6 +1023,14 @@
           "2027",
           "Hong Kong|Workshop"
         ]
+      },
+      "acceptance_rate": {
+        "pct": 24.0,
+        "display": "24.0%",
+        "year": "2025",
+        "basis": "ICCV 2025 proceedings statistics (2,698 / 11,239 submissions)",
+        "source_url": "https://csconfstats.xoveexu.com/conferences/iccv/",
+        "verified": true
       }
     },
     {
@@ -1027,6 +1115,14 @@
           "CoRL",
           "Robot Learning"
         ]
+      },
+      "acceptance_rate": {
+        "pct": 32.8,
+        "display": "32.8%",
+        "year": "2026",
+        "basis": "CoRL 2026 official statistics (687 / 2,094 active submissions)",
+        "source_url": "https://www.cs.utexas.edu/news/2026/ut-computer-science-puts-austin-center-global-robotics-corl-2026",
+        "verified": true
       }
     },
     {
@@ -1109,6 +1205,14 @@
           "2027",
           "Europe|NeurIPS"
         ]
+      },
+      "acceptance_rate": {
+        "pct": 25.7,
+        "display": "25.7%",
+        "year": "2026",
+        "basis": "NeurIPS 2026 Main Track official chairs report (7,899 / 30,709 valid submissions)",
+        "source_url": "https://blog.neurips.cc/2026/12/04/reflections-on-the-neurips-2026-main-track-review-process/",
+        "verified": true
       }
     },
     {
@@ -1189,6 +1293,14 @@
           "2027",
           "Pisa|ETFA"
         ]
+      },
+      "acceptance_rate": {
+        "pct": null,
+        "display": null,
+        "year": null,
+        "basis": "Official acceptance rates are stored in an IEEE TCFA members-only document (not publicly open)",
+        "source_url": "https://tcfa.ieee-ies.org/processes.html",
+        "verified": false
       }
     },
     {
@@ -1269,6 +1381,14 @@
         "expected_patterns": [
           "AAAI"
         ]
+      },
+      "acceptance_rate": {
+        "pct": 13.2,
+        "display": "13.2%",
+        "year": "2027",
+        "basis": "AAAI-27 Main Technical Track statistics (5,545 / 42,024 submissions; AAAI-26 was 17.6%)",
+        "source_url": "https://csconfstats.xoveexu.com/conferences/aaai/2027/",
+        "verified": true
       }
     },
     {
@@ -1350,6 +1470,14 @@
           "ICLR",
           "2028|Future"
         ]
+      },
+      "acceptance_rate": {
+        "pct": 27.4,
+        "display": "27.4%",
+        "year": "2026",
+        "basis": "ICLR 2026 official chairs retrospective (5,355 accepted)",
+        "source_url": "https://blog.iclr.cc/2026/03/31/a-retrospective-on-the-iclr-2026-review-process/",
+        "verified": true
       }
     },
     {
@@ -1435,6 +1563,14 @@
           "31-12-2026|31 December 2026",
           "waived"
         ]
+      },
+      "acceptance_rate": {
+        "pct": null,
+        "display": null,
+        "year": null,
+        "basis": "Not officially published by publisher (KeAi / Elsevier)",
+        "source_url": null,
+        "verified": false
       }
     },
     {
@@ -1517,6 +1653,14 @@
           "31 December 2026|31-12-2026",
           "waived"
         ]
+      },
+      "acceptance_rate": {
+        "pct": null,
+        "display": null,
+        "year": null,
+        "basis": "Not officially published by publisher (KeAi / Elsevier)",
+        "source_url": null,
+        "verified": false
       }
     },
     {
@@ -1601,6 +1745,14 @@
           "30 June 2027",
           "waived"
         ]
+      },
+      "acceptance_rate": {
+        "pct": null,
+        "display": null,
+        "year": null,
+        "basis": "Not officially published by publisher (KeAi / Elsevier)",
+        "source_url": null,
+        "verified": false
       }
     },
     {
@@ -1682,6 +1834,14 @@
           "31st of December 2027|31 December 2027",
           "waived"
         ]
+      },
+      "acceptance_rate": {
+        "pct": null,
+        "display": null,
+        "year": null,
+        "basis": "Not officially published by publisher (KeAi / Elsevier)",
+        "source_url": null,
+        "verified": false
       }
     },
     {
@@ -1761,6 +1921,14 @@
           "2025 to 2027",
           "open access fee"
         ]
+      },
+      "acceptance_rate": {
+        "pct": null,
+        "display": null,
+        "year": null,
+        "basis": "Not officially published by publisher (SciOpen reports review speed only, not acceptance %)",
+        "source_url": null,
+        "verified": false
       }
     },
     {
@@ -1839,6 +2007,14 @@
           "31 December 2027",
           "waived"
         ]
+      },
+      "acceptance_rate": {
+        "pct": null,
+        "display": null,
+        "year": null,
+        "basis": "Not officially published by publisher (KeAi / Elsevier)",
+        "source_url": null,
+        "verified": false
       }
     },
     {
@@ -1917,6 +2093,14 @@
           "31st of December 2028|31 December 2028",
           "waived"
         ]
+      },
+      "acceptance_rate": {
+        "pct": null,
+        "display": null,
+        "year": null,
+        "basis": "Not officially published by publisher (KeAi / Elsevier)",
+        "source_url": null,
+        "verified": false
       }
     },
     {
@@ -1996,6 +2180,14 @@
           "31 December 2026|01 Jan 2027",
           "waived|waiver"
         ]
+      },
+      "acceptance_rate": {
+        "pct": null,
+        "display": null,
+        "year": null,
+        "basis": "Not officially published by journal or publisher",
+        "source_url": null,
+        "verified": false
       }
     },
     {
@@ -2077,6 +2269,14 @@
           "SmartBot",
           "Wiley|Open"
         ]
+      },
+      "acceptance_rate": {
+        "pct": null,
+        "display": null,
+        "year": null,
+        "basis": "Not officially published by journal or publisher",
+        "source_url": null,
+        "verified": false
       }
     },
     {
@@ -2161,6 +2361,14 @@
           "31-12-2027|31 December 2027",
           "waived"
         ]
+      },
+      "acceptance_rate": {
+        "pct": null,
+        "display": null,
+        "year": null,
+        "basis": "Not officially published by journal or publisher",
+        "source_url": null,
+        "verified": false
       }
     },
     {
@@ -2242,6 +2450,14 @@
           "31-12-2027|31 December 2027",
           "waived"
         ]
+      },
+      "acceptance_rate": {
+        "pct": null,
+        "display": null,
+        "year": null,
+        "basis": "Not officially published by journal or publisher",
+        "source_url": null,
+        "verified": false
       }
     },
     {
@@ -2320,6 +2536,14 @@
           "31-Decem[vb]er-2027|31 December 2027",
           "waived"
         ]
+      },
+      "acceptance_rate": {
+        "pct": null,
+        "display": null,
+        "year": null,
+        "basis": "Not officially published by journal or publisher",
+        "source_url": null,
+        "verified": false
       }
     },
     {
@@ -2397,6 +2621,14 @@
           "31-12-2026|31 December 2026",
           "waived"
         ]
+      },
+      "acceptance_rate": {
+        "pct": null,
+        "display": null,
+        "year": null,
+        "basis": "Not officially published by journal or publisher",
+        "source_url": null,
+        "verified": false
       }
     },
     {
@@ -2477,6 +2709,14 @@
           "31-December-2029|31 December 2029",
           "waived"
         ]
+      },
+      "acceptance_rate": {
+        "pct": null,
+        "display": null,
+        "year": null,
+        "basis": "Not officially published by journal or publisher",
+        "source_url": null,
+        "verified": false
       }
     },
     {
@@ -2553,6 +2793,14 @@
           "31-December-2029|31 December 2029",
           "waived"
         ]
+      },
+      "acceptance_rate": {
+        "pct": null,
+        "display": null,
+        "year": null,
+        "basis": "Not officially published by journal or publisher",
+        "source_url": null,
+        "verified": false
       }
     },
     {
@@ -2631,6 +2879,14 @@
           "IET",
           "open access|APC"
         ]
+      },
+      "acceptance_rate": {
+        "pct": null,
+        "display": null,
+        "year": null,
+        "basis": "Not officially published by journal or publisher",
+        "source_url": null,
+        "verified": false
       }
     },
     {
@@ -2710,6 +2966,14 @@
           "JMLR|Machine Learning Research",
           "author|submission"
         ]
+      },
+      "acceptance_rate": {
+        "pct": 17.0,
+        "display": "17.0%",
+        "year": "2021",
+        "basis": "Official JMLR 20-year retrospective report (declined from 33% in 2007 to 17%)",
+        "source_url": "https://www.jmlr.org/news/2022/retrospectives.html",
+        "verified": true
       }
     },
     {
@@ -2790,6 +3054,14 @@
         "expected_patterns": [
           "TMLR|Transactions on Machine Learning"
         ]
+      },
+      "acceptance_rate": {
+        "pct": null,
+        "display": null,
+        "year": null,
+        "basis": "Not officially published (TMLR evaluates soundness on OpenReview with no fixed acceptance cap; withdrawn rejections remain private)",
+        "source_url": null,
+        "verified": false
       }
     },
     {
@@ -2867,6 +3139,14 @@
         "expected_patterns": [
           "JAIR|Artificial Intelligence Research"
         ]
+      },
+      "acceptance_rate": {
+        "pct": 10.6,
+        "display": "10.6%",
+        "year": "2025",
+        "basis": "Official JAIR Transparent Publishing stats (10.6% overall; 55.9% post-desk-check, 2025)",
+        "source_url": "https://jair.org/index.php/jair/transparent-publishing",
+        "verified": true
       }
     },
     {
@@ -2944,6 +3224,14 @@
         "expected_patterns": [
           "Reinforcement Learning"
         ]
+      },
+      "acceptance_rate": {
+        "pct": 39.0,
+        "display": "39.0%",
+        "year": "2025",
+        "basis": "RLC/RLJ 2025 review cycle statistics (115 / 295 submissions)",
+        "source_url": "https://aip.riken.jp/news/rlc2025/",
+        "verified": true
       }
     },
     {
@@ -3021,6 +3309,14 @@
         "expected_patterns": [
           "Intelligent Computing"
         ]
+      },
+      "acceptance_rate": {
+        "pct": null,
+        "display": null,
+        "year": null,
+        "basis": "Not officially published by journal or publisher",
+        "source_url": null,
+        "verified": false
       }
     },
     {
@@ -3099,6 +3395,14 @@
           "CSIG",
           "exempt|Article Processing Charge"
         ]
+      },
+      "acceptance_rate": {
+        "pct": null,
+        "display": null,
+        "year": null,
+        "basis": "Not officially published by journal or publisher",
+        "source_url": null,
+        "verified": false
       }
     },
     {
@@ -3177,6 +3481,14 @@
           "Visual Computing",
           "Industry"
         ]
+      },
+      "acceptance_rate": {
+        "pct": null,
+        "display": null,
+        "year": null,
+        "basis": "Not officially published by journal or publisher",
+        "source_url": null,
+        "verified": false
       }
     },
     {
@@ -3256,6 +3568,14 @@
         "expected_patterns": [
           "no publication fees|no APC|2730-616X"
         ]
+      },
+      "acceptance_rate": {
+        "pct": null,
+        "display": null,
+        "year": null,
+        "basis": "Not officially published by journal or publisher",
+        "source_url": null,
+        "verified": false
       }
     },
     {
@@ -3332,6 +3652,14 @@
           "Extreme Manufacturing",
           "25\\.1|Impact"
         ]
+      },
+      "acceptance_rate": {
+        "pct": null,
+        "display": null,
+        "year": null,
+        "basis": "Not officially published by journal or publisher",
+        "source_url": null,
+        "verified": false
       }
     },
     {
@@ -3406,6 +3734,14 @@
         "expected_patterns": [
           "Diamond Open Access|free of charge"
         ]
+      },
+      "acceptance_rate": {
+        "pct": null,
+        "display": null,
+        "year": null,
+        "basis": "Not officially published by journal or publisher",
+        "source_url": null,
+        "verified": false
       }
     },
     {
@@ -3480,6 +3816,14 @@
         "expected_patterns": [
           "subsidized open access|TUP pays"
         ]
+      },
+      "acceptance_rate": {
+        "pct": null,
+        "display": null,
+        "year": null,
+        "basis": "Not officially published by journal or publisher",
+        "source_url": null,
+        "verified": false
       }
     },
     {
@@ -3556,6 +3900,14 @@
         "expected_patterns": [
           "no article processing fees"
         ]
+      },
+      "acceptance_rate": {
+        "pct": null,
+        "display": null,
+        "year": null,
+        "basis": "Not officially published by journal or publisher",
+        "source_url": null,
+        "verified": false
       }
     },
     {
@@ -3637,6 +3989,14 @@
         "expected_patterns": [
           "Transactions on Robotics"
         ]
+      },
+      "acceptance_rate": {
+        "pct": 20.0,
+        "display": "~20%",
+        "year": "FAQ",
+        "basis": "Official IEEE RAS T-RO FAQ ('typically around 20% acceptance')",
+        "source_url": "https://www.ieee-ras.org/publications/t-ro/t-ro-faq/",
+        "verified": true
       }
     },
     {
@@ -3721,6 +4081,14 @@
         "expected_patterns": [
           "Robotics and Automation Letters"
         ]
+      },
+      "acceptance_rate": {
+        "pct": 36.0,
+        "display": "36.0%",
+        "year": "2024",
+        "basis": "Official IEEE RAS RA-L FAQ (36% in 2024; 38% in 2023)",
+        "source_url": "https://www.ieee-ras.org/publications/ra-l/faq/",
+        "verified": true
       }
     },
     {
@@ -3804,6 +4172,14 @@
           "Elsevier",
           "2027|Open Access"
         ]
+      },
+      "acceptance_rate": {
+        "pct": null,
+        "display": null,
+        "year": null,
+        "basis": "Not officially published by Elsevier",
+        "source_url": null,
+        "verified": false
       }
     },
     {
@@ -3885,6 +4261,14 @@
           "Elsevier",
           "2027|Open Access"
         ]
+      },
+      "acceptance_rate": {
+        "pct": null,
+        "display": null,
+        "year": null,
+        "basis": "Not officially published by Elsevier",
+        "source_url": null,
+        "verified": false
       }
     },
     {
@@ -3959,6 +4343,14 @@
         "expected_patterns": [
           "2950-550X"
         ]
+      },
+      "acceptance_rate": {
+        "pct": null,
+        "display": null,
+        "year": null,
+        "basis": "Not officially published by journal or publisher",
+        "source_url": null,
+        "verified": false
       }
     },
     {
@@ -4037,6 +4429,14 @@
         "expected_patterns": [
           "20\\.9|Cyborg"
         ]
+      },
+      "acceptance_rate": {
+        "pct": null,
+        "display": null,
+        "year": null,
+        "basis": "Not officially published by journal or publisher",
+        "source_url": null,
+        "verified": false
       }
     },
     {
@@ -4110,6 +4510,14 @@
         "expected_patterns": [
           "800|Cognitive Robotics"
         ]
+      },
+      "acceptance_rate": {
+        "pct": null,
+        "display": null,
+        "year": null,
+        "basis": "Not officially published by journal or publisher",
+        "source_url": null,
+        "verified": false
       }
     },
     {
@@ -4183,6 +4591,14 @@
         "expected_patterns": [
           "Intelligence.*Robotics|1,800|1800"
         ]
+      },
+      "acceptance_rate": {
+        "pct": null,
+        "display": null,
+        "year": null,
+        "basis": "Not officially published by journal or publisher",
+        "source_url": null,
+        "verified": false
       }
     },
     {
@@ -4257,6 +4673,14 @@
         "expected_patterns": [
           "31 December 2025|2026|2027"
         ]
+      },
+      "acceptance_rate": {
+        "pct": null,
+        "display": null,
+        "year": null,
+        "basis": "Not officially published by journal or publisher",
+        "source_url": null,
+        "verified": false
       }
     },
     {
@@ -4332,6 +4756,14 @@
           "IET",
           "APC|Article Publication Charge"
         ]
+      },
+      "acceptance_rate": {
+        "pct": null,
+        "display": null,
+        "year": null,
+        "basis": "Not officially published by journal or publisher",
+        "source_url": null,
+        "verified": false
       }
     }
   ]

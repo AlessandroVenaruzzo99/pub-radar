@@ -1150,6 +1150,29 @@ input[type='range'].editorial-range::-moz-range-thumb {
   z-index: 90;
 }
 
+.catalog-table th,
+.catalog-table td {
+  padding: 11px 10px;
+}
+
+.acc-rate-official {
+  font-weight: 600;
+  color: var(--navy);
+  font-size: 12.5px;
+}
+
+.acc-rate-year {
+  font-weight: 400;
+  color: var(--ink-muted);
+  font-size: 11px;
+}
+
+.acc-rate-na {
+  color: var(--ink-muted);
+  font-size: 12px;
+  font-style: italic;
+}
+
 .mobile-topbar {
   display: none;
 }

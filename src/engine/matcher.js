@@ -256,13 +256,36 @@ function extractScopeExcerpts(venue, termWeights) {
 }
 
 function acceptanceBand(venue, scopeScore, orientScore) {
-  const base = SELECTIVITY_BASE[venue.selectivity] || 30;
+  const ar = venue.acceptance_rate || null;
+  const officialPct = typeof ar?.pct === 'number' ? ar.pct : null;
+  const isOfficial = Boolean(ar?.verified && officialPct !== null);
+  const base = officialPct !== null ? officialPct : (SELECTIVITY_BASE[venue.selectivity] || 30);
   const fitDelta = (0.6 * scopeScore + 0.4 * orientScore - 65) * 0.25;
-  const est = Math.max(12, Math.min(68, base + fitDelta));
-  if (est < 25) return { band: t('acceptance.low'), level: 'low', indicative_pct: Math.round(est) };
-  if (est < 40) return { band: t('acceptance.medium'), level: 'medium', indicative_pct: Math.round(est) };
-  if (est < 55) return { band: t('acceptance.medium_high'), level: 'medium_high', indicative_pct: Math.round(est) };
-  return { band: t('acceptance.high'), level: 'high', indicative_pct: Math.round(est) };
+  const est = Math.max(8, Math.min(75, base + fitDelta));
+  let band;
+  let level;
+  if (est < 25) {
+    band = t('acceptance.low');
+    level = 'low';
+  } else if (est < 40) {
+    band = t('acceptance.medium');
+    level = 'medium';
+  } else if (est < 55) {
+    band = t('acceptance.medium_high');
+    level = 'medium_high';
+  } else {
+    band = t('acceptance.high');
+    level = 'high';
+  }
+  return {
+    band,
+    level,
+    indicative_pct: Math.round(est),
+    official_pct: officialPct,
+    official_display: ar?.display || null,
+    official_year: ar?.year || null,
+    is_official: isOfficial,
+  };
 }
 
 function feasibilityScore(venue, readyInWeeks, budgetMode, refDate) {

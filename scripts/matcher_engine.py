@@ -291,10 +291,14 @@ def compute_scope_bm25(venues: list[dict[str, Any]], query_weights: dict[str, fl
 
 
 def acceptance_band(venue: dict[str, Any], scope_score: float, orient_score: float) -> dict[str, Any]:
+    ar = venue.get("acceptance_rate") or {}
+    raw_pct = ar.get("pct")
+    official_pct = float(raw_pct) if isinstance(raw_pct, (int, float)) and not isinstance(raw_pct, bool) else None
+    is_official = bool(ar.get("verified") and official_pct is not None)
     sel = venue.get("selectivity", "high")
-    base = SELECTIVITY_BASE.get(sel, 30)
+    base = official_pct if official_pct is not None else SELECTIVITY_BASE.get(sel, 30)
     fit_delta = ((0.6 * scope_score + 0.4 * orient_score) - 65.0) * 0.25
-    est = max(12.0, min(68.0, base + fit_delta))
+    est = max(8.0, min(75.0, base + fit_delta))
     if est < 25:
         band = "Low (15–25%)"
         level = "low"
@@ -307,11 +311,20 @@ def acceptance_band(venue: dict[str, Any], scope_score: float, orient_score: flo
     else:
         band = "High (55%+)"
         level = "high"
+    note = (
+        "Anchored on verified historical acceptance rate and adjusted for scope alignment."
+        if is_official
+        else "Indicative estimate based on venue selectivity and scope alignment."
+    )
     return {
         "band": band,
         "level": level,
         "indicative_pct": round(est),
-        "note": "Indicative estimate based on venue selectivity and scope alignment.",
+        "official_pct": official_pct,
+        "official_display": ar.get("display") or None,
+        "official_year": ar.get("year") or None,
+        "is_official": is_official,
+        "note": note,
     }
 
 

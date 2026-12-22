@@ -89,6 +89,24 @@ export function renderVenueDrawer(venue, ctx) {
               <div class="kv-k">${escapeHtml(t('drawer.lastVerified'))}</div>
               <div class="kv-v mono">${escapeHtml(ver.last_verified || '—')}</div>
             </div>
+            <div style="grid-column: 1 / -1; border-top:1px solid var(--line); padding-top:8px; margin-top:2px;">
+              <div class="kv-k">${escapeHtml(t('drawer.acceptanceRate'))}</div>
+              ${venue.acceptance_rate?.verified && typeof venue.acceptance_rate?.pct === 'number' ? `
+                <div class="kv-v">
+                  <span class="mono acc-rate-official">${escapeHtml(venue.acceptance_rate.display)}</span>
+                  <span class="acc-rate-year">(${escapeHtml(venue.acceptance_rate.year || '')})</span>
+                  ${venue.acceptance_rate.source_url ? `<a href="${safeUrl(venue.acceptance_rate.source_url)}" target="_blank" rel="noopener noreferrer" style="margin-left:8px; font-size:12px; font-weight:500;">${escapeHtml(t('acceptance.sourceLink'))}</a>` : ''}
+                </div>
+                <div class="row-sub">${escapeHtml(venue.acceptance_rate.basis || '')}</div>
+              ` : `
+                <div class="kv-v">
+                  <span class="acc-rate-na">${escapeHtml(t('drawer.acceptanceUnpublished'))}</span>
+                  <span class="row-sub" style="display:inline;"> · ${escapeHtml(t('acceptance.selectivityPrefix'))} ${escapeHtml(t(`acceptance.selectivityLevels.${venue.selectivity || 'high'}`))}</span>
+                  ${venue.acceptance_rate?.source_url ? `<a href="${safeUrl(venue.acceptance_rate.source_url)}" target="_blank" rel="noopener noreferrer" style="margin-left:8px; font-size:12px; font-weight:500;">${escapeHtml(t('acceptance.sourceLink'))}</a>` : ''}
+                </div>
+                <div class="row-sub">${escapeHtml(venue.acceptance_rate?.basis || '')}</div>
+              `}
+            </div>
           </div>
 
           ${venue.deadlines?.deadline_note ? `
