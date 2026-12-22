@@ -7,59 +7,50 @@ import re
 from datetime import date, datetime, timedelta, timezone
 from typing import Any
 
-# Italian <-> English academic domain synonym expansion
+# English academic domain synonym expansion
 SYNONYMS: dict[str, list[str]] = {
-    "manipolazione": ["manipulation", "grasping", "dexterous", "insertion", "peg-in-hole"],
-    "manipulation": ["grasping", "insertion", "peg-in-hole", "dexterous", "pick-and-place"],
-    "presa": ["grasping", "pick-and-place", "grasp"],
-    "inserimento": ["insertion", "peg-in-hole", "contact-rich", "assembly"],
-    "assemblaggio": ["assembly", "insertion", "peg-in-hole", "manufacturing"],
-    "controllo": ["control", "impedance", "admittance", "adaptive", "force", "feedback"],
-    "control": ["impedance", "admittance", "adaptive", "feedback", "learning-based-control"],
-    "impedenza": ["impedance", "admittance", "force", "torque", "contact-rich"],
-    "ammettenza": ["admittance", "impedance", "force", "compliance"],
-    "cerebellare": ["cerebellar", "bio-inspired", "biomimetic", "neuro-inspired", "bionic"],
-    "bioispirato": ["bio-inspired", "biomimetic", "bionic", "neuro-inspired", "cerebellar"],
-    "bio-ispirato": ["bio-inspired", "biomimetic", "bionic", "neuro-inspired", "cerebellar"],
-    "bionico": ["bionic", "biomimetic", "bio-inspired"],
-    "industriale": ["industrial", "manufacturing", "factory", "automation", "assembly"],
+    "manipulation": ["grasping", "insertion", "peg-in-hole", "dexterous", "pick-and-place", "contact-rich"],
+    "grasping": ["pick-and-place", "grasp", "manipulation", "dexterous"],
+    "insertion": ["peg-in-hole", "contact-rich", "assembly", "manipulation"],
+    "assembly": ["insertion", "peg-in-hole", "manufacturing", "industrial"],
+    "control": ["impedance", "admittance", "adaptive", "force", "feedback", "learning-based-control"],
+    "impedance": ["admittance", "force", "torque", "contact-rich", "compliance"],
+    "admittance": ["impedance", "force", "compliance", "control"],
+    "cerebellar": ["bio-inspired", "biomimetic", "neuro-inspired", "bionic"],
+    "bio-inspired": ["biomimetic", "bionic", "neuro-inspired", "cerebellar"],
+    "biomimetic": ["bio-inspired", "bionic", "neuro-inspired", "cerebellar"],
+    "bionic": ["biomimetic", "bio-inspired", "neuro-inspired"],
     "industrial": ["manufacturing", "factory", "automation", "collaborative", "assembly"],
-    "manifattura": ["manufacturing", "factory", "smart-manufacturing", "production"],
-    "fabbrica": ["factory", "manufacturing", "industrial", "automation"],
-    "automazione": ["automation", "industrial", "manufacturing", "cyber-physical"],
+    "manufacturing": ["factory", "smart-manufacturing", "production", "industrial"],
+    "factory": ["manufacturing", "industrial", "automation", "cyber-physical"],
+    "automation": ["industrial", "manufacturing", "cyber-physical", "robotics"],
     "robot": ["robotics", "robotic", "manipulator", "autonomous"],
-    "robotica": ["robotics", "robot", "manipulation", "autonomous"],
-    "visione": ["vision", "computer-vision", "perception", "stereo", "3d", "pose"],
-    "posa": ["pose", "pose-6d", "6d", "object-detection"],
-    "stereo": ["stereo", "3d-vision", "depth", "perception"],
-    "sicurezza": ["safety", "safe", "trustworthy", "reliability", "risk"],
-    "safety": ["safe", "trustworthy", "reliability", "behavioral"],
-    "rinforzo": ["reinforcement", "rl", "residual-rl", "hierarchical-rl"],
-    "imitazione": ["imitation", "imitation-learning", "demonstrations", "bc"],
-    "apprendimento": ["learning", "machine-learning", "robot-learning", "reinforcement-learning"],
-    "vla": ["vision-language-action", "vla", "vlm", "embodied", "foundation", "multimodal"],
+    "robotics": ["robot", "manipulation", "autonomous", "embodied"],
+    "vision": ["computer-vision", "perception", "stereo", "3d", "pose"],
+    "pose": ["pose-6d", "6d", "object-detection", "estimation"],
+    "stereo": ["3d-vision", "depth", "perception", "vision"],
+    "safety": ["safe", "trustworthy", "reliability", "risk"],
+    "reinforcement": ["rl", "residual-rl", "hierarchical-rl", "reinforcement-learning"],
+    "imitation": ["imitation-learning", "demonstrations", "bc", "policy"],
+    "learning": ["machine-learning", "robot-learning", "reinforcement-learning", "deep-learning"],
+    "vla": ["vision-language-action", "vlm", "embodied", "foundation", "multimodal"],
     "embodied": ["embodied-ai", "physical", "vla", "sensorimotor", "robot-learning"],
-    "contrastivo": ["contrastive", "contrastive-learning", "representation", "self-supervised"],
     "contrastive": ["contrastive-learning", "representation", "self-supervised"],
-    "simulazione": ["simulation", "sim2real", "digital-twins", "virtual"],
+    "simulation": ["sim2real", "digital-twins", "virtual", "physics"],
     "sim2real": ["sim-to-real", "transfer", "simulation", "digital-twins"],
-    "gemello": ["digital-twins", "digital", "twin", "simulation"],
-    "neurosimbolico": ["neuro-symbolic", "symbolic", "reasoning", "planning", "llm"],
-    "neuro-simbolico": ["neuro-symbolic", "symbolic", "reasoning", "planning", "llm"],
-    "collaborativo": ["collaborative", "human-robot", "hri", "cobots"],
-    "tattile": ["tactile", "sensor", "sensing", "sensor-fusion"],
-    "ottica": ["optics", "precision", "inspection", "metrology"],
-    "sostenibile": ["sustainability", "sustainable", "green", "remanufacturing"],
+    "twin": ["digital-twins", "digital", "simulation"],
+    "neuro-symbolic": ["symbolic", "reasoning", "planning", "llm"],
+    "collaborative": ["human-robot", "hri", "cobots", "shared-autonomy"],
+    "tactile": ["sensor", "sensing", "sensor-fusion", "haptic"],
+    "optics": ["precision", "inspection", "metrology", "photonics"],
+    "sustainable": ["sustainability", "green", "remanufacturing", "efficiency"],
 }
 
 STOPWORDS = {
     "a", "an", "and", "are", "as", "at", "be", "by", "for", "from", "in", "into",
     "is", "it", "of", "on", "or", "that", "the", "this", "to", "with", "via",
-    "di", "da", "del", "della", "delle", "dei", "degli", "e", "ed", "il", "la",
-    "le", "lo", "gli", "i", "in", "nel", "nella", "nelle", "su", "sul", "sulla",
-    "per", "con", "tra", "fra", "un", "una", "uno", "che", "piu", "più", "come",
-    "sono", "essere", "sia", "anche", "molto", "lavoro", "paper", "articolo",
-    "ricerca", "progetto", "using", "based", "toward", "towards", "novel",
+    "using", "based", "toward", "towards", "novel", "paper", "research", "project",
+    "work", "study", "method", "approach", "system",
 }
 
 SELECTIVITY_BASE = {
@@ -188,27 +179,27 @@ def compute_milestones(venue: dict[str, Any], ref_date: date | None = None, lead
 
     days_rem = (paper_d - today).days
     steps = [
-        {"key": "freeze_experiments", "label": f"Freeze esperimenti & codice (T−{lead_weeks} sett.)", "date": (paper_d - timedelta(weeks=lead_weeks)).isoformat()},
-        {"key": "draft_overleaf", "label": "Prima bozza completa Overleaf (T−4 sett.)", "date": (paper_d - timedelta(weeks=4)).isoformat()},
-        {"key": "coauthor_review", "label": "Revisione co-autori & clearance IP/NDA (T−2 sett.)", "date": (paper_d - timedelta(weeks=2)).isoformat()},
-        {"key": "tech_check", "label": "Check template, anonimità & portale (T−7 gg)", "date": (paper_d - timedelta(days=7)).isoformat()},
-        {"key": "early_upload", "label": "Upload anticipato versione stabile (T−2 gg)", "date": (paper_d - timedelta(days=2)).isoformat()},
+        {"key": "freeze_experiments", "label": f"Freeze experiments & code (T−{lead_weeks}w)", "date": (paper_d - timedelta(weeks=lead_weeks)).isoformat()},
+        {"key": "draft_overleaf", "label": "Complete first Overleaf draft (T−4w)", "date": (paper_d - timedelta(weeks=4)).isoformat()},
+        {"key": "coauthor_review", "label": "Co-author review & IP/NDA clearance (T−2w)", "date": (paper_d - timedelta(weeks=2)).isoformat()},
+        {"key": "tech_check", "label": "Template, anonymity & portal check (T−7d)", "date": (paper_d - timedelta(days=7)).isoformat()},
+        {"key": "early_upload", "label": "Early stable upload (T−2d)", "date": (paper_d - timedelta(days=2)).isoformat()},
     ]
     if abs_d:
-        steps.insert(3, {"key": "abstract_due", "label": "Scadenza Abstract obbligatorio", "date": abs_d.isoformat()})
+        steps.insert(3, {"key": "abstract_due", "label": "Mandatory abstract deadline", "date": abs_d.isoformat()})
     steps.sort(key=lambda s: s["date"])
 
     start_by = paper_d - timedelta(weeks=lead_weeks)
     if days_rem < 0:
-        label = "Scaduta"
+        label = "Expired"
     elif days_rem <= 14:
-        label = "Critica (≤14 gg)"
+        label = "Critical (≤14d)"
     elif days_rem <= 45:
-        label = "Urgente (≤45 gg)"
+        label = "Urgent (≤45d)"
     elif start_by <= today:
-        label = "Iniziare ora"
+        label = "Start now"
     else:
-        label = f"Avvio tra {(start_by - today).days} gg"
+        label = f"Starts in {(start_by - today).days}d"
 
     return {
         "has_fixed_deadline": True,
@@ -305,22 +296,22 @@ def acceptance_band(venue: dict[str, Any], scope_score: float, orient_score: flo
     fit_delta = ((0.6 * scope_score + 0.4 * orient_score) - 65.0) * 0.25
     est = max(12.0, min(68.0, base + fit_delta))
     if est < 25:
-        band = "Bassa (15–25%)"
+        band = "Low (15–25%)"
         level = "low"
     elif est < 40:
-        band = "Media (25–40%)"
+        band = "Medium (25–40%)"
         level = "medium"
     elif est < 55:
-        band = "Medio-Alta (40–55%)"
+        band = "Medium-High (40–55%)"
         level = "medium_high"
     else:
-        band = "Alta (55%+)"
+        band = "High (55%+)"
         level = "high"
     return {
         "band": band,
         "level": level,
         "indicative_pct": round(est),
-        "note": "Stima indicativa basata su selettività della sede e allineamento allo scope.",
+        "note": "Indicative estimate based on venue selectivity and scope alignment.",
     }
 
 
@@ -454,7 +445,7 @@ def build_cascade_ladder(scored: list[dict[str, Any]]) -> list[dict[str, Any]]:
         lambda x: x["venue"]["rankings"].get("tier") == 1,
     )
     pick(
-        "Tier 2 — Target Solido",
+        "Tier 2 — Strong Target",
         lambda x: x["venue"]["rankings"].get("tier") == 2
         or (x["venue"]["rankings"].get("tier") == 1 and x["venue"]["selectivity"] != "very_high"),
     )
@@ -511,7 +502,7 @@ def export_ics(
     lines = [
         "BEGIN:VCALENDAR",
         "VERSION:2.0",
-        "PRODID:-//PubRadar//Academic Publication Manager//IT",
+        "PRODID:-//PubRadar//Academic Publication Manager//EN",
         "CALSCALE:GREGORIAN",
         "METHOD:PUBLISH",
         f"X-WR-CALNAME:{_ics_escape(calendar_name)}",
@@ -530,18 +521,18 @@ def export_ics(
         if not paper_d or paper_d < today - timedelta(days=30):
             continue
 
-        tbd_tag = " [TBD stima]" if ms["is_tbd"] else ""
+        tbd_tag = " [TBD est.]" if ms["is_tbd"] else ""
         kind_tag = "CFP" if v["type"] == "conference" else "APC-FREE"
-        summary = f"[{kind_tag}]{tbd_tag} {v['short_name']} — Scadenza Paper"
+        summary = f"[{kind_tag}]{tbd_tag} {v['short_name']} — Paper Deadline"
         desc_parts = [
             v["name"],
             f"Rank: {v['rankings'].get('community_label') or ''}",
-            f"Costo/APC: {v['apc'].get('current_cost_label') or ''}",
+            f"Cost/APC: {v['apc'].get('current_cost_label') or ''}",
         ]
         if v.get("location"):
-            desc_parts.append(f"Luogo: {v['location']} ({v.get('event_dates') or ''})")
+            desc_parts.append(f"Location: {v['location']} ({v.get('event_dates') or ''})")
         if v.get("deadlines", {}).get("deadline_note"):
-            desc_parts.append(f"Note: {v['deadlines']['deadline_note']}")
+            desc_parts.append(f"Notes: {v['deadlines']['deadline_note']}")
         if v.get("links", {}).get("cfp_or_scope"):
             desc_parts.append(f"URL: {v['links']['cfp_or_scope']}")
 
@@ -559,12 +550,12 @@ def export_ics(
             "BEGIN:VALARM",
             "ACTION:DISPLAY",
             "TRIGGER:-P14D",
-            f"DESCRIPTION:{_ics_escape('Tra 14 giorni: ' + summary)}",
+            f"DESCRIPTION:{_ics_escape('In 14 days: ' + summary)}",
             "END:VALARM",
             "BEGIN:VALARM",
             "ACTION:DISPLAY",
             "TRIGGER:-P3D",
-            f"DESCRIPTION:{_ics_escape('Tra 3 giorni: ' + summary)}",
+            f"DESCRIPTION:{_ics_escape('In 3 days: ' + summary)}",
             "END:VALARM",
             "END:VEVENT",
         ])
@@ -591,7 +582,7 @@ def export_ics(
                     "BEGIN:VALARM",
                     "ACTION:DISPLAY",
                     "TRIGGER:-P1D",
-                    f"DESCRIPTION:{_ics_escape('Domani: ' + ms_sum)}",
+                    f"DESCRIPTION:{_ics_escape('Tomorrow: ' + ms_sum)}",
                     "END:VALARM",
                     "END:VEVENT",
                 ])

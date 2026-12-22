@@ -1,3 +1,4 @@
+import { getLanguage, t } from '../i18n/index.js';
 import { addDays, computeMilestones, parseIsoDate, todayLocal } from './timeline.js';
 
 function icsEscape(val) {
@@ -43,18 +44,19 @@ export function generateIcs({
   onlyVenueIds = null,
   includeMilestones = true,
   leadWeeks = 8,
-  calendarName = 'PubRadar — Academic Publications',
+  calendarName = null,
 }) {
   const today = todayLocal();
   const cutoff = addDays(today, -30);
   const nowStamp = new Date().toISOString().replace(/[-:]/g, '').replace(/\.\d+Z$/, 'Z');
+  const langTag = getLanguage().toUpperCase();
   const lines = [
     'BEGIN:VCALENDAR',
     'VERSION:2.0',
-    'PRODID:-//PubRadar//Academic Publication Manager//IT',
+    `PRODID:-//PubRadar//Academic Publication Manager//${langTag}`,
     'CALSCALE:GREGORIAN',
     'METHOD:PUBLISH',
-    `X-WR-CALNAME:${icsEscape(calendarName)}`,
+    `X-WR-CALNAME:${icsEscape(calendarName || t('ics.calName'))}`,
   ];
 
   let eventCount = 0;
@@ -66,16 +68,16 @@ export function generateIcs({
     const paperD = parseIsoDate(ms.paper_deadline);
     if (!paperD || paperD < cutoff) continue;
 
-    const tbdTag = ms.is_tbd ? ' [TBD stima]' : '';
+    const tbdTag = ms.is_tbd ? ` ${t('common.tbdTag')}` : '';
     const kindTag = v.type === 'conference' ? 'CFP' : 'APC-FREE';
-    const summary = `[${kindTag}]${tbdTag} ${v.short_name} — Scadenza Paper`;
+    const summary = `[${kindTag}]${tbdTag} ${v.short_name} — ${t('ics.paperDeadline')}`;
     const descParts = [
       v.name,
-      `Rank: ${v.rankings?.community_label || ''}`,
-      `Costo/APC: ${v.apc?.current_cost_label || ''}`,
+      `${t('ics.rank')} ${v.rankings?.community_label || ''}`,
+      `${t('ics.cost')} ${v.apc?.current_cost_label || ''}`,
     ];
-    if (v.location) descParts.push(`Luogo: ${v.location} (${v.event_dates || ''})`);
-    if (v.deadlines?.deadline_note) descParts.push(`Note: ${v.deadlines.deadline_note}`);
+    if (v.location) descParts.push(`${t('ics.location')} ${v.location} (${v.event_dates || ''})`);
+    if (v.deadlines?.deadline_note) descParts.push(`${t('ics.notes')} ${v.deadlines.deadline_note}`);
     if (v.links?.cfp_or_scope) descParts.push(`URL: ${v.links.cfp_or_scope}`);
 
     lines.push(
@@ -91,12 +93,12 @@ export function generateIcs({
       'BEGIN:VALARM',
       'ACTION:DISPLAY',
       'TRIGGER:-P14D',
-      `DESCRIPTION:${icsEscape(`Tra 14 giorni: ${summary}`)}`,
+      `DESCRIPTION:${icsEscape(`${t('ics.alarm14')} ${summary}`)}`,
       'END:VALARM',
       'BEGIN:VALARM',
       'ACTION:DISPLAY',
       'TRIGGER:-P3D',
-      `DESCRIPTION:${icsEscape(`Tra 3 giorni: ${summary}`)}`,
+      `DESCRIPTION:${icsEscape(`${t('ics.alarm3')} ${summary}`)}`,
       'END:VALARM',
       'END:VEVENT',
     );
@@ -121,7 +123,7 @@ export function generateIcs({
           'BEGIN:VALARM',
           'ACTION:DISPLAY',
           'TRIGGER:-P1D',
-          `DESCRIPTION:${icsEscape(`Domani: ${msSum}`)}`,
+          `DESCRIPTION:${icsEscape(`${t('ics.alarm1')} ${msSum}`)}`,
           'END:VALARM',
           'END:VEVENT',
         );

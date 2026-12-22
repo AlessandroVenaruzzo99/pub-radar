@@ -43,7 +43,7 @@ Use this skill when the user shares a manuscript (PDF/LaTeX/abstract), links a r
      ```bash
      python3 scripts/pubradar_cli.py ai-eval <paper_id> \
        --novelty <N> --methodology <M> --experimental <E> \
-       --summary "<concise evaluation in Italian>" \
+       --summary "<concise evaluation in English (or the user's preferred language)>" \
        --cascade "<tier1_id>,<tier2_id>,<tier3_id>" \
        --apply-cascade
      ```

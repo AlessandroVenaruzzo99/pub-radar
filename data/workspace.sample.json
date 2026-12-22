@@ -3,7 +3,8 @@
   "researcher_profile": {
     "name": "Sample Researcher",
     "affiliation": "University / Industrial Research Lab",
-    "institution_email_domain": "univr.it",
+    "institution_email_domain": "university.edu",
+    "language": "en",
     "crui_care_enabled": true,
     "default_lead_weeks": 8,
     "default_reminder_minutes": 30
@@ -27,9 +28,9 @@
       "stage": "manuscript",
       "target_venue_id": "birob",
       "cascade": [
-        { "tier": 1, "venue_id": "birob", "status": "active", "notes": "APC 100% waived entro 31 dic 2026 (WoS ESCI Q1, IF 8.6)" },
-        { "tier": 2, "venue_id": "iros-2027", "status": "queued", "notes": "Estensione con cross-embodiment per ICORE A (1 mar 2027)" },
-        { "tier": 3, "venue_id": "autonomous-intelligent-systems", "status": "queued", "notes": "Diamond OA permanente USD 0 (Scopus + DOAJ)" }
+        { "tier": 1, "venue_id": "birob", "status": "active", "notes": "100% APC waived if submitted by Dec 31, 2026 (WoS ESCI Q1, IF 8.6)" },
+        { "tier": 2, "venue_id": "iros-2027", "status": "queued", "notes": "Cross-embodiment extension for ICORE A (Mar 1, 2027)" },
+        { "tier": 3, "venue_id": "autonomous-intelligent-systems", "status": "queued", "notes": "Permanent Diamond OA USD 0 (Scopus + DOAJ)" }
       ],
       "history": [],
       "checklist": {
@@ -45,7 +46,7 @@
         "novelty_score": 82,
         "methodological_score": 80,
         "experimental_score": 85,
-        "summary": "Forte validazione hardware a 1 kHz e chiaro angolo bio-ispirato. Strategia consigliata prestige-first: BIROB (waiver imminente) o estensione completa verso IROS 2027 / IEEE RA-L.",
+        "summary": "Strong 1 kHz hardware validation with a clear bio-inspired angle. Recommended prestige-first strategy: BIROB (imminent waiver deadline) or full extension targeting IROS 2027 / IEEE RA-L.",
         "recommended_cascade": ["birob", "iros-2027", "autonomous-intelligent-systems"]
       }
     },
@@ -64,9 +65,9 @@
       "stage": "experiments",
       "target_venue_id": "corl-2027",
       "cascade": [
-        { "tier": 1, "venue_id": "corl-2027", "status": "active", "notes": "Venue #1 mondiale Robot Learning (stimata fine maggio 2027)" },
-        { "tier": 2, "venue_id": "tmlr", "status": "queued", "notes": "Diamond OA rolling su OpenReview (Scopus + DOAJ)" },
-        { "tier": 3, "venue_id": "eips", "status": "queued", "notes": "APC waived fino al 30 giu 2027 — confermare via email continuità Scopus" }
+        { "tier": 1, "venue_id": "corl-2027", "status": "active", "notes": "#1 global Robot Learning venue (est. late May 2027)" },
+        { "tier": 2, "venue_id": "tmlr", "status": "queued", "notes": "Rolling Diamond OA on OpenReview (Scopus + DOAJ)" },
+        { "tier": 3, "venue_id": "eips", "status": "queued", "notes": "APC waived until Jun 30, 2027 — confirm Scopus continuity via email" }
       ],
       "history": [],
       "checklist": {
@@ -82,7 +83,7 @@
         "novelty_score": 88,
         "methodological_score": 84,
         "experimental_score": 70,
-        "summary": "Contributo metodologico molto attuale sui VLA a bassa latenza; una volta completate le ablation e i test su manipolatore reale, puntare prima a CoRL/ICLR o NeurIPS, con fallback rolling TMLR o EIPS.",
+        "summary": "Highly timely methodological contribution on low-latency VLAs; once ablations and real-robot trials complete, target CoRL/ICLR or NeurIPS first, with rolling fallback to TMLR or EIPS.",
         "recommended_cascade": ["corl-2027", "tmlr", "eips"]
       }
     },
@@ -101,9 +102,9 @@
       "stage": "experiments",
       "target_venue_id": "iros-2027",
       "cascade": [
-        { "tier": 1, "venue_id": "iros-2027", "status": "active", "notes": "Co-flagship ICORE A in Italia (scadenza 1 mar 2027)" },
-        { "tier": 2, "venue_id": "jai", "status": "queued", "notes": "Scopus Q1 + WoS ESCI; verificare eventuale proroga waiver oltre 31 dic 2026" },
-        { "tier": 3, "venue_id": "rlc-2027", "status": "queued", "notes": "Top venue dedicata al RL (Danimarca, rolling via RLJ)" }
+        { "tier": 1, "venue_id": "iros-2027", "status": "active", "notes": "ICORE A co-flagship in Florence, Italy (Mar 1, 2027)" },
+        { "tier": 2, "venue_id": "jai", "status": "queued", "notes": "Scopus Q1 + WoS ESCI; check whether waiver extends beyond Dec 31, 2026" },
+        { "tier": 3, "venue_id": "rlc-2027", "status": "queued", "notes": "Top dedicated RL venue (Denmark, rolling via RLJ)" }
       ],
       "history": [],
       "checklist": {
@@ -130,8 +131,8 @@
       "stage": "drafting",
       "target_venue_id": "case-2027",
       "cascade": [
-        { "tier": 1, "venue_id": "elsevier-rcim", "status": "active", "notes": "Top Q1 Manufacturing/Robotics (€0 via CRUI-CARE UniVR)" },
-        { "tier": 2, "venue_id": "case-2027", "status": "queued", "notes": "Flagship IEEE RAS automazione industriale (Linz, 1 mar 2027)" },
+        { "tier": 1, "venue_id": "elsevier-rcim", "status": "active", "notes": "Top Q1 Manufacturing/Robotics (€0 via institutional transformative agreement)" },
+        { "tier": 2, "venue_id": "case-2027", "status": "queued", "notes": "IEEE RAS industrial automation flagship (Linz, Mar 1, 2027)" },
         { "tier": 3, "venue_id": "vciba", "status": "queued", "notes": "Diamond OA USD 0 (ESCI Q1 IF 6.0, CAD & industrial vision)" }
       ],
       "history": [],

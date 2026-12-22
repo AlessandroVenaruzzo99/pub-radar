@@ -1,57 +1,49 @@
+import { getQueryAliases, t } from '../i18n/index.js';
 import { computeMilestones, todayLocal } from './timeline.js';
 
 export const SYNONYMS = {
-  manipolazione: ['manipulation', 'grasping', 'dexterous', 'insertion', 'peg-in-hole'],
-  manipulation: ['grasping', 'insertion', 'peg-in-hole', 'dexterous', 'pick-and-place'],
-  presa: ['grasping', 'pick-and-place', 'grasp'],
-  inserimento: ['insertion', 'peg-in-hole', 'contact-rich', 'assembly'],
-  assemblaggio: ['assembly', 'insertion', 'peg-in-hole', 'manufacturing'],
-  controllo: ['control', 'impedance', 'admittance', 'adaptive', 'force', 'feedback'],
-  control: ['impedance', 'admittance', 'adaptive', 'feedback', 'learning-based-control'],
-  impedenza: ['impedance', 'admittance', 'force', 'torque', 'contact-rich'],
-  ammettenza: ['admittance', 'impedance', 'force', 'compliance'],
-  cerebellare: ['cerebellar', 'bio-inspired', 'biomimetic', 'neuro-inspired', 'bionic'],
-  bioispirato: ['bio-inspired', 'biomimetic', 'bionic', 'neuro-inspired', 'cerebellar'],
-  'bio-ispirato': ['bio-inspired', 'biomimetic', 'bionic', 'neuro-inspired', 'cerebellar'],
-  bionico: ['bionic', 'biomimetic', 'bio-inspired'],
-  industriale: ['industrial', 'manufacturing', 'factory', 'automation', 'assembly'],
+  manipulation: ['grasping', 'insertion', 'peg-in-hole', 'dexterous', 'pick-and-place', 'contact-rich'],
+  grasping: ['pick-and-place', 'grasp', 'manipulation', 'dexterous'],
+  insertion: ['peg-in-hole', 'contact-rich', 'assembly', 'manipulation'],
+  assembly: ['insertion', 'peg-in-hole', 'manufacturing', 'industrial'],
+  control: ['impedance', 'admittance', 'adaptive', 'force', 'feedback', 'learning-based-control'],
+  impedance: ['admittance', 'force', 'torque', 'contact-rich', 'compliance'],
+  admittance: ['impedance', 'force', 'compliance', 'control'],
+  cerebellar: ['bio-inspired', 'biomimetic', 'neuro-inspired', 'bionic'],
+  'bio-inspired': ['biomimetic', 'bionic', 'neuro-inspired', 'cerebellar'],
+  biomimetic: ['bio-inspired', 'bionic', 'neuro-inspired', 'cerebellar'],
+  bionic: ['biomimetic', 'bio-inspired', 'neuro-inspired'],
   industrial: ['manufacturing', 'factory', 'automation', 'collaborative', 'assembly'],
-  manifattura: ['manufacturing', 'factory', 'smart-manufacturing', 'production'],
-  fabbrica: ['factory', 'manufacturing', 'industrial', 'automation'],
-  automazione: ['automation', 'industrial', 'manufacturing', 'cyber-physical'],
+  manufacturing: ['factory', 'smart-manufacturing', 'production', 'industrial'],
+  factory: ['manufacturing', 'industrial', 'automation', 'cyber-physical'],
+  automation: ['industrial', 'manufacturing', 'cyber-physical', 'robotics'],
   robot: ['robotics', 'robotic', 'manipulator', 'autonomous'],
-  robotica: ['robotics', 'robot', 'manipulation', 'autonomous'],
-  visione: ['vision', 'computer-vision', 'perception', 'stereo', '3d', 'pose'],
-  posa: ['pose', 'pose-6d', '6d', 'object-detection'],
-  stereo: ['stereo', '3d-vision', 'depth', 'perception'],
-  sicurezza: ['safety', 'safe', 'trustworthy', 'reliability', 'risk'],
-  safety: ['safe', 'trustworthy', 'reliability', 'behavioral'],
-  rinforzo: ['reinforcement', 'rl', 'residual-rl', 'hierarchical-rl'],
-  imitazione: ['imitation', 'imitation-learning', 'demonstrations', 'bc'],
-  apprendimento: ['learning', 'machine-learning', 'robot-learning', 'reinforcement-learning'],
-  vla: ['vision-language-action', 'vla', 'vlm', 'embodied', 'foundation', 'multimodal'],
+  robotics: ['robot', 'manipulation', 'autonomous', 'embodied'],
+  vision: ['computer-vision', 'perception', 'stereo', '3d', 'pose'],
+  pose: ['pose-6d', '6d', 'object-detection', 'estimation'],
+  stereo: ['3d-vision', 'depth', 'perception', 'vision'],
+  safety: ['safe', 'trustworthy', 'reliability', 'risk'],
+  reinforcement: ['rl', 'residual-rl', 'hierarchical-rl', 'reinforcement-learning'],
+  imitation: ['imitation-learning', 'demonstrations', 'bc', 'policy'],
+  learning: ['machine-learning', 'robot-learning', 'reinforcement-learning', 'deep-learning'],
+  vla: ['vision-language-action', 'vlm', 'embodied', 'foundation', 'multimodal'],
   embodied: ['embodied-ai', 'physical', 'vla', 'sensorimotor', 'robot-learning'],
-  contrastivo: ['contrastive', 'contrastive-learning', 'representation', 'self-supervised'],
   contrastive: ['contrastive-learning', 'representation', 'self-supervised'],
-  simulazione: ['simulation', 'sim2real', 'digital-twins', 'virtual'],
+  simulation: ['sim2real', 'digital-twins', 'virtual', 'physics'],
   sim2real: ['sim-to-real', 'transfer', 'simulation', 'digital-twins'],
-  gemello: ['digital-twins', 'digital', 'twin', 'simulation'],
-  neurosimbolico: ['neuro-symbolic', 'symbolic', 'reasoning', 'planning', 'llm'],
-  'neuro-simbolico': ['neuro-symbolic', 'symbolic', 'reasoning', 'planning', 'llm'],
-  collaborativo: ['collaborative', 'human-robot', 'hri', 'cobots'],
-  tattile: ['tactile', 'sensor', 'sensing', 'sensor-fusion'],
-  ottica: ['optics', 'precision', 'inspection', 'metrology'],
-  sostenibile: ['sustainability', 'sustainable', 'green', 'remanufacturing'],
+  twin: ['digital-twins', 'digital', 'simulation'],
+  'neuro-symbolic': ['symbolic', 'reasoning', 'planning', 'llm'],
+  collaborative: ['human-robot', 'hri', 'cobots', 'shared-autonomy'],
+  tactile: ['sensor', 'sensing', 'sensor-fusion', 'haptic'],
+  optics: ['precision', 'inspection', 'metrology', 'photonics'],
+  sustainable: ['sustainability', 'green', 'remanufacturing', 'efficiency'],
 };
 
 const STOPWORDS = new Set([
   'a', 'an', 'and', 'are', 'as', 'at', 'be', 'by', 'for', 'from', 'in', 'into',
   'is', 'it', 'of', 'on', 'or', 'that', 'the', 'this', 'to', 'with', 'via',
-  'di', 'da', 'del', 'della', 'delle', 'dei', 'degli', 'e', 'ed', 'il', 'la',
-  'le', 'lo', 'gli', 'i', 'nel', 'nella', 'nelle', 'su', 'sul', 'sulla',
-  'per', 'con', 'tra', 'fra', 'un', 'una', 'uno', 'che', 'piu', 'più', 'come',
-  'sono', 'essere', 'sia', 'anche', 'molto', 'lavoro', 'paper', 'articolo',
-  'ricerca', 'progetto', 'using', 'based', 'toward', 'towards', 'novel',
+  'using', 'based', 'toward', 'towards', 'novel', 'paper', 'research', 'project',
+  'work', 'study', 'method', 'approach', 'system',
 ]);
 
 const SELECTIVITY_BASE = {
@@ -76,12 +68,14 @@ export const TOPIC_PRESETS = [
   { id: 'neuro-symbolic', label: 'Neuro-symbolic' },
 ];
 
-export const ORIENTATION_PRESETS = [
-  { id: 'theoretical', label: 'Teorico / Metodologico', theoretical: 85, applied: 55, industrial: 15 },
-  { id: 'applied', label: 'Applicativo / Lab', theoretical: 45, applied: 90, industrial: 45 },
-  { id: 'industrial', label: 'Industriale / Fabbrica', theoretical: 20, applied: 80, industrial: 95 },
-  { id: 'hybrid', label: 'Ibrido (Teoria + Industria)', theoretical: 60, applied: 85, industrial: 75 },
-];
+export function getOrientationPresets() {
+  return [
+    { id: 'theoretical', label: t('matcher.presets.theoretical'), theoretical: 85, applied: 55, industrial: 15 },
+    { id: 'applied', label: t('matcher.presets.applied'), theoretical: 45, applied: 90, industrial: 45 },
+    { id: 'industrial', label: t('matcher.presets.industrial'), theoretical: 20, applied: 80, industrial: 95 },
+    { id: 'hybrid', label: t('matcher.presets.hybrid'), theoretical: 60, applied: 85, industrial: 75 },
+  ];
+}
 
 export function tokenize(text) {
   if (!text) return [];
@@ -100,13 +94,15 @@ export function tokenize(text) {
 }
 
 export function expandTerms(tokens, extraTopics = []) {
+  const aliases = getQueryAliases();
   const weights = new Map();
   const bump = (k, w) => {
     weights.set(k, Math.max(weights.get(k) || 0, w));
   };
   for (const tok of tokens) {
     bump(tok, 1.0);
-    for (const syn of SYNONYMS[tok] || []) {
+    const expanded = [...(SYNONYMS[tok] || []), ...(aliases[tok] || [])];
+    for (const syn of expanded) {
       bump(syn, 0.85);
       for (const part of syn.split('-')) {
         if (part.length >= 2 && !STOPWORDS.has(part)) bump(part, 0.65);
@@ -119,7 +115,8 @@ export function expandTerms(tokens, extraTopics = []) {
     bump(clean, 1.4);
     for (const tok of tokenize(clean)) {
       bump(tok, 1.25);
-      for (const syn of SYNONYMS[tok] || []) bump(syn, 0.9);
+      const expanded = [...(SYNONYMS[tok] || []), ...(aliases[tok] || [])];
+      for (const syn of expanded) bump(syn, 0.9);
     }
   }
   return weights;
@@ -186,7 +183,7 @@ function computeScopeBM25(venues, queryWeights) {
   const df = new Map();
   for (const toks of docs.values()) {
     totalLen += toks.length;
-    for (const t of new Set(toks)) df.set(t, (df.get(t) || 0) + 1);
+    for (const tKey of new Set(toks)) df.set(tKey, (df.get(tKey) || 0) + 1);
   }
   const avgdl = totalLen / nDocs || 1;
 
@@ -196,7 +193,7 @@ function computeScopeBM25(venues, queryWeights) {
   const raw = new Map();
   for (const [vid, toks] of docs.entries()) {
     const tf = new Map();
-    for (const t of toks) tf.set(t, (tf.get(t) || 0) + 1);
+    for (const tok of toks) tf.set(tok, (tf.get(tok) || 0) + 1);
     let score = 0;
     const dl = toks.length || 1;
     for (const [qt, qw] of queryWeights.entries()) {
@@ -262,10 +259,10 @@ function acceptanceBand(venue, scopeScore, orientScore) {
   const base = SELECTIVITY_BASE[venue.selectivity] || 30;
   const fitDelta = (0.6 * scopeScore + 0.4 * orientScore - 65) * 0.25;
   const est = Math.max(12, Math.min(68, base + fitDelta));
-  if (est < 25) return { band: 'Bassa (15–25%)', level: 'low', indicative_pct: Math.round(est) };
-  if (est < 40) return { band: 'Media (25–40%)', level: 'medium', indicative_pct: Math.round(est) };
-  if (est < 55) return { band: 'Medio-Alta (40–55%)', level: 'medium_high', indicative_pct: Math.round(est) };
-  return { band: 'Alta (55%+)', level: 'high', indicative_pct: Math.round(est) };
+  if (est < 25) return { band: t('acceptance.low'), level: 'low', indicative_pct: Math.round(est) };
+  if (est < 40) return { band: t('acceptance.medium'), level: 'medium', indicative_pct: Math.round(est) };
+  if (est < 55) return { band: t('acceptance.medium_high'), level: 'medium_high', indicative_pct: Math.round(est) };
+  return { band: t('acceptance.high'), level: 'high', indicative_pct: Math.round(est) };
 }
 
 function feasibilityScore(venue, readyInWeeks, budgetMode, refDate) {
@@ -311,15 +308,15 @@ export function buildCascadeLadder(scored) {
     });
   };
 
-  pick('Tier 1 — Flagship (Prestige-First)', (x) => Number(x.venue.rankings?.tier) === 1);
+  pick(t('cascadeRoles.tier1'), (x) => Number(x.venue.rankings?.tier) === 1);
   pick(
-    'Tier 2 — Target Solido',
+    t('cascadeRoles.tier2'),
     (x) =>
       Number(x.venue.rankings?.tier) === 2 ||
       (Number(x.venue.rankings?.tier) === 1 && x.venue.selectivity !== 'very_high'),
   );
   pick(
-    'Tier 3 — Fallback / APC-Free',
+    t('cascadeRoles.tier3'),
     (x) =>
       ['apc_waiver_indexed', 'diamond_oa', 'apc_waiver_emerging'].includes(x.venue.category) ||
       Number(x.venue.rankings?.tier) === 3,
@@ -387,16 +384,16 @@ export function matchVenues({
 }
 
 export function highlightExcerpt(text, terms) {
-  let escaped = String(text ?? '')
+  const escaped = String(text ?? '')
     .replace(/&/g, '&amp;')
     .replace(/</g, '&lt;')
     .replace(/>/g, '&gt;');
   if (!terms || terms.length === 0) return escaped;
-  const cleanTerms = [...new Set(terms.map((t) => t.trim()).filter((t) => t.length >= 2))]
+  const cleanTerms = [...new Set(terms.map((term) => term.trim()).filter((term) => term.length >= 2))]
     .sort((a, b) => b.length - a.length)
     .slice(0, 12);
   if (cleanTerms.length === 0) return escaped;
-  const pattern = cleanTerms.map((t) => t.replace(/[.*+?^${}()|[\]\\]/g, '\\$&')).join('|');
+  const pattern = cleanTerms.map((term) => term.replace(/[.*+?^${}()|[\]\\]/g, '\\$&')).join('|');
   const re = new RegExp(`\\b(${pattern})\\b`, 'gi');
   return escaped.replace(re, '<mark>$1</mark>');
 }

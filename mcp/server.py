@@ -98,7 +98,7 @@ TOOLS: list[dict[str, Any]] = [
             "type": "object",
             "properties": {
                 "venue_id": {"type": "string"},
-                "reason": {"type": "string", "default": "Archiviata via MCP"},
+                "reason": {"type": "string", "default": "Archived via MCP"},
             },
             "required": ["venue_id"],
         },
@@ -255,7 +255,7 @@ def call_tool(name: str, args: dict[str, Any]) -> Any:
         vid = str(args.get("venue_id", ""))
         v = next((x for x in venues if x["id"] == vid), None)
         if not v:
-            raise ValueError(f"Venue non trovata: {vid}")
+            raise ValueError(f"Venue not found: {vid}")
         return {
             "venue": v,
             "archived": vid in archived_ids,
@@ -264,7 +264,7 @@ def call_tool(name: str, args: dict[str, Any]) -> Any:
         }
 
     if name == "archive_venue":
-        return archive_venue_by_id(str(args["venue_id"]), str(args.get("reason", "Archiviata via MCP")))
+        return archive_venue_by_id(str(args["venue_id"]), str(args.get("reason", "Archived via MCP")))
 
     if name == "restore_venue":
         return restore_venue_by_id(str(args["venue_id"]))
@@ -321,7 +321,7 @@ def call_tool(name: str, args: dict[str, Any]) -> Any:
             "flagged": flagged[:25],
         }
 
-    raise KeyError(f"Tool sconosciuto: {name}")
+    raise KeyError(f"Unknown tool: {name}")
 
 
 def read_message() -> tuple[dict[str, Any] | None, str]:

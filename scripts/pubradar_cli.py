@@ -90,13 +90,13 @@ def archive_venue_by_id(venue_id: str, reason: str = "", workspace_path: Path = 
     ws = load_workspace(workspace_path)
     _, venues = get_all_venues(ws)
     if not any(v["id"] == venue_id for v in venues):
-        raise ValueError(f"Venue non trovata: {venue_id}")
+        raise ValueError(f"Venue not found: {venue_id}")
     archived = get_archived_map(ws)
     if venue_id not in archived:
         entry = {
             "venue_id": venue_id,
             "archived_at": datetime.now(timezone.utc).strftime("%Y-%m-%d"),
-            "reason": reason or "Archiviata manualmente",
+            "reason": reason or "Archived manually",
         }
         ws.setdefault("archived_venues", []).append(entry)
         save_workspace(ws, workspace_path)
@@ -132,7 +132,7 @@ def upsert_paper_record(payload: dict[str, Any], workspace_path: Path = LOCAL_WO
     existing = next((p for p in papers if p.get("id") == pid), None)
     base: dict[str, Any] = existing if existing else {
         "id": pid,
-        "title": "Nuovo Paper",
+        "title": "New Paper",
         "abstract": "",
         "repo_url": "",
         "topics": [],
@@ -180,7 +180,7 @@ def save_ai_evaluation(
     ws = load_workspace(workspace_path)
     paper = next((p for p in ws.get("papers", []) if p.get("id") == paper_id), None)
     if not paper:
-        raise ValueError(f"Paper non trovato: {paper_id}")
+        raise ValueError(f"Paper not found: {paper_id}")
     evaluation = {
         "updated_at": today_iso(),
         "source": source,
@@ -197,7 +197,7 @@ def save_ai_evaluation(
                 "tier": idx + 1,
                 "venue_id": vid,
                 "status": "active" if idx == 0 else "queued",
-                "notes": f"Consigliato da {source}",
+                "notes": f"Recommended by {source}",
             }
             for idx, vid in enumerate(recommended_cascade)
         ]
@@ -371,7 +371,7 @@ def main() -> int:
     if args.command == "details":
         v = next((x for x in venues if x["id"] == args.venue_id), None)
         if not v:
-            print(json.dumps({"error": f"Venue non trovata: {args.venue_id}"}), file=sys.stderr)
+            print(json.dumps({"error": f"Venue not found: {args.venue_id}"}), file=sys.stderr)
             return 1
         out = {
             "venue": v,
@@ -397,7 +397,7 @@ def main() -> int:
     if args.command == "paper-upsert":
         raw = Path(args.json_file).read_text(encoding="utf-8") if args.json_file else args.json_str
         if not raw:
-            print(json.dumps({"error": "Specificare --json o --file"}), file=sys.stderr)
+            print(json.dumps({"error": "Specify --json or --file"}), file=sys.stderr)
             return 1
         payload = json.loads(raw)
         print(json.dumps(upsert_paper_record(payload), ensure_ascii=False, indent=2))
@@ -406,7 +406,7 @@ def main() -> int:
     if args.command == "paper-cascade":
         paper = next((p for p in ws.get("papers", []) if p.get("id") == args.paper_id), None)
         if not paper:
-            print(json.dumps({"error": f"Paper non trovato: {args.paper_id}"}), file=sys.stderr)
+            print(json.dumps({"error": f"Paper not found: {args.paper_id}"}), file=sys.stderr)
             return 1
         if args.venues:
             vids = _parse_topics(args.venues)

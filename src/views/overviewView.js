@@ -1,8 +1,9 @@
+import { getDateLocale, t } from '../i18n/index.js';
 import {
   categoryShortLabel,
   computeMilestones,
   escapeHtml,
-  formatItDate,
+  formatDate,
   statusBadgeClass,
 } from '../engine/timeline.js';
 
@@ -27,65 +28,63 @@ export function renderOverviewView(ctx) {
 
   const summary = verification?.summary || {};
   const lastVerDate = verification?.generated_at
-    ? new Date(verification.generated_at).toLocaleDateString('it-IT', { day: '2-digit', month: 'short', year: 'numeric' })
-    : 'N/D';
+    ? new Date(verification.generated_at).toLocaleDateString(getDateLocale(), { day: '2-digit', month: 'short', year: 'numeric' })
+    : 'N/A';
 
   return `
     <div class="page-header">
       <div>
-        <h1 class="page-title">Panoramica PubRadar</h1>
-        <p class="page-subtitle">
-          Controllo centrale delle scadenze verificate, dei trigger <strong>&ldquo;quando iniziare a lavorare&rdquo;</strong> (T−${leadWeeks} sett.) e della strategia prestige-first dei tuoi paper.
-        </p>
+        <h1 class="page-title">${escapeHtml(t('overview.title'))}</h1>
+        <p class="page-subtitle">${t('overview.subtitle', { weeks: leadWeeks })}</p>
       </div>
       <div class="header-actions">
-        <button class="btn" data-action="export-all-ics">Esporta .ics attivi</button>
-        <button class="btn btn-primary" data-action="goto-view" data-view="matcher">Avvia Smart Matcher</button>
+        <button class="btn" data-action="export-all-ics">${escapeHtml(t('common.exportActiveIcs'))}</button>
+        <button class="btn btn-primary" data-action="goto-view" data-view="matcher">${escapeHtml(t('overview.ctaMatcher'))}</button>
       </div>
     </div>
 
     <div class="kpi-strip">
       <div class="kpi-card">
-        <div class="kpi-label">Sedi attive nel radar</div>
+        <div class="kpi-label">${escapeHtml(t('overview.kpiActive'))}</div>
         <div class="kpi-value">${activeVenues.length}</div>
-        <div class="kpi-meta">${activeConfs} conferenze · ${freeJournals} journal free / CRUI</div>
+        <div class="kpi-meta">${escapeHtml(t('overview.kpiActiveMeta', { confs: activeConfs, journals: freeJournals }))}</div>
       </div>
       <div class="kpi-card">
-        <div class="kpi-label">Scadenze ≤ 30 giorni</div>
+        <div class="kpi-label">${escapeHtml(t('overview.kpiUrgent'))}</div>
         <div class="kpi-value ${urgentCount > 0 ? 'urgent' : ''}">${urgentCount}</div>
-        <div class="kpi-meta">Richiedono freeze o invio imminente</div>
+        <div class="kpi-meta">${escapeHtml(t('overview.kpiUrgentMeta'))}</div>
       </div>
       <div class="kpi-card">
-        <div class="kpi-label">Paper monitorati</div>
+        <div class="kpi-label">${escapeHtml(t('overview.kpiPapers'))}</div>
         <div class="kpi-value accent">${papers.length}</div>
-        <div class="kpi-meta">${archivedIds.size} sedi archiviate / escluse</div>
+        <div class="kpi-meta">${escapeHtml(t('overview.kpiPapersMeta', { archived: archivedIds.size }))}</div>
       </div>
       <div class="kpi-card">
-        <div class="kpi-label">Verifica settimanale</div>
+        <div class="kpi-label">${escapeHtml(t('overview.kpiVerify'))}</div>
         <div class="kpi-value" style="font-size:20px; padding-top:6px;">${escapeHtml(lastVerDate)}</div>
-        <div class="kpi-meta">${summary.urgent || 0} urgenti · ${summary.changed || 0} variati</div>
+        <div class="kpi-meta">${escapeHtml(t('overview.kpiVerifyMeta', { urgent: summary.urgent || 0, changed: summary.changed || 0 }))}</div>
       </div>
     </div>
 
     <div class="two-col">
       <section class="panel">
         <div class="panel-header">
-          <h2 class="panel-title">Prossimi trigger di inizio lavoro</h2>
-          <button class="btn btn-sm btn-ghost" data-action="goto-view" data-view="venues">Tutte le sedi →</button>
+          <h2 class="panel-title">${escapeHtml(t('overview.triggersTitle'))}</h2>
+          <button class="btn btn-sm btn-ghost" data-action="goto-view" data-view="venues">${escapeHtml(t('overview.allVenuesBtn'))}</button>
         </div>
         <div class="data-table-wrap">
           <table class="data-table">
             <thead>
               <tr>
-                <th>Sede</th>
-                <th>Scadenza</th>
-                <th>Avvio (T−${leadWeeks}w)</th>
-                <th style="text-align:right;">Stato</th>
+                <th>${escapeHtml(t('overview.colVenue'))}</th>
+                <th>${escapeHtml(t('overview.colDeadline'))}</th>
+                <th>${escapeHtml(t('overview.colStartBy', { weeks: leadWeeks }))}</th>
+                <th style="text-align:right;">${escapeHtml(t('overview.colStatus'))}</th>
               </tr>
             </thead>
             <tbody>
               ${startNowTriggers.length === 0 ? `
-                <tr><td colspan="4" style="text-align:center; color:var(--ink-muted); padding:24px;">Nessuna scadenza fissa nei prossimi 120 giorni.</td></tr>
+                <tr><td colspan="4" style="text-align:center; color:var(--ink-muted); padding:24px;">${escapeHtml(t('overview.noTriggers'))}</td></tr>
               ` : startNowTriggers.map(({ v, ms }) => `
                 <tr>
                   <td>
@@ -93,16 +92,16 @@ export function renderOverviewView(ctx) {
                     <div class="row-sub">${escapeHtml(categoryShortLabel(v.category))} · ${escapeHtml(v.rankings?.community_label || '')}</div>
                   </td>
                   <td class="mono" style="white-space:nowrap;">
-                    ${escapeHtml(formatItDate(ms.paper_deadline))}
-                    <div class="row-sub">${ms.days_remaining} gg</div>
+                    ${escapeHtml(formatDate(ms.paper_deadline))}
+                    <div class="row-sub">${escapeHtml(t('overview.daysShort', { days: ms.days_remaining }))}</div>
                   </td>
                   <td class="mono" style="white-space:nowrap;">
-                    ${ms.start_now ? '<strong style="color:var(--crimson);">ORA</strong>' : escapeHtml(formatItDate(ms.start_by))}
+                    ${ms.start_now ? `<strong style="color:var(--crimson);">${escapeHtml(t('overview.now'))}</strong>` : escapeHtml(formatDate(ms.start_by))}
                   </td>
                   <td style="text-align:right; white-space:nowrap;">
                     <span class="${statusBadgeClass(ms.urgency_key)}">${escapeHtml(ms.urgency_label)}</span>
                     <div style="margin-top:4px;">
-                      <button class="btn btn-sm btn-ghost" style="height:24px; padding:0 6px; font-size:11.5px; color:var(--ink-muted);" data-action="archive-venue" data-venue-id="${escapeHtml(v.id)}" title="Archivia">Archivia</button>
+                      <button class="btn btn-sm btn-ghost" style="height:24px; padding:0 6px; font-size:11.5px; color:var(--ink-muted);" data-action="archive-venue" data-venue-id="${escapeHtml(v.id)}" title="${escapeHtml(t('common.archive'))}">${escapeHtml(t('common.archive'))}</button>
                     </div>
                   </td>
                 </tr>
@@ -115,14 +114,14 @@ export function renderOverviewView(ctx) {
       <div class="stack">
         <section class="panel">
           <div class="panel-header">
-            <h2 class="panel-title">Paper attivi &amp; Cascade</h2>
-            <button class="btn btn-sm btn-ghost" data-action="goto-view" data-view="papers">Gestisci →</button>
+            <h2 class="panel-title">${escapeHtml(t('overview.papersTitle'))}</h2>
+            <button class="btn btn-sm btn-ghost" data-action="goto-view" data-view="papers">${escapeHtml(t('overview.manageBtn'))}</button>
           </div>
           <div class="row-list">
             ${papers.length === 0 ? `
               <div class="empty-state">
-                <h3>Nessun paper salvato</h3>
-                <p>Aggiungi il tuo primo lavoro dalla vista Paper oppure salva una cascade dallo Smart Matcher.</p>
+                <h3>${escapeHtml(t('overview.emptyPapersTitle'))}</h3>
+                <p>${escapeHtml(t('overview.emptyPapersBody'))}</p>
               </div>
             ` : papers.map((p) => {
               const activeTier = (p.cascade || []).find((c) => c.status === 'active') || (p.cascade || [])[0];
@@ -135,14 +134,14 @@ export function renderOverviewView(ctx) {
                       <span>${escapeHtml(p.title)}</span>
                     </div>
                     <div class="row-sub" style="margin-top:4px;">
-                      Target attivo: <strong>${escapeHtml(targetVenue ? targetVenue.short_name : (activeTier?.venue_id || 'Da assegnare'))}</strong>
-                      ${targetMs?.has_fixed_deadline ? ` · <span class="mono">${escapeHtml(formatItDate(targetMs.paper_deadline))}</span>` : ''}
+                      ${escapeHtml(t('overview.activeTarget'))} <strong>${escapeHtml(targetVenue ? targetVenue.short_name : (activeTier?.venue_id || t('overview.toAssign')))}</strong>
+                      ${targetMs?.has_fixed_deadline ? ` · <span class="mono">${escapeHtml(formatDate(targetMs.paper_deadline))}</span>` : ''}
                     </div>
                     <div class="row-sub" style="margin-top:2px;">
-                      Scala: ${(p.cascade || []).map((c) => escapeHtml(venueMap.get(c.venue_id)?.short_name || c.venue_id)).join(' → ') || '—'}
+                      ${escapeHtml(t('overview.ladder'))} ${(p.cascade || []).map((c) => escapeHtml(venueMap.get(c.venue_id)?.short_name || c.venue_id)).join(' → ') || '—'}
                     </div>
                   </div>
-                  <button class="btn btn-sm" data-action="match-for-paper" data-paper-id="${escapeHtml(p.id)}">Match</button>
+                  <button class="btn btn-sm" data-action="match-for-paper" data-paper-id="${escapeHtml(p.id)}">${escapeHtml(t('common.match'))}</button>
                 </div>
               `;
             }).join('')}
@@ -151,15 +150,13 @@ export function renderOverviewView(ctx) {
 
         <section class="panel">
           <div class="panel-header">
-            <h2 class="panel-title">Anti-Trappola &amp; Qualità Dati</h2>
+            <h2 class="panel-title">${escapeHtml(t('overview.qualityTitle'))}</h2>
           </div>
           <div class="panel-body" style="font-size:13px; color:var(--ink-secondary); display:flex; flex-direction:column; gap:10px;">
-            <p style="margin:0;">
-              Le riviste con waiver scaduto o tariffe in conflitto sono isolate nella categoria <strong>Anti-Trappola</strong> ed escluse di default dallo Smart Matcher e dai promemoria.
-            </p>
+            <p style="margin:0;">${t('overview.qualityBody')}</p>
             <div style="display:flex; gap:8px; flex-wrap:wrap;">
-              <button class="btn btn-sm" data-action="goto-view" data-view="venues" data-category="anti_trap">Vedi voci Anti-Trappola</button>
-              <button class="btn btn-sm" data-action="goto-view" data-view="sync">Report verifica / MCP</button>
+              <button class="btn btn-sm" data-action="goto-view" data-view="venues" data-category="anti_trap">${escapeHtml(t('overview.viewAntiTrap'))}</button>
+              <button class="btn btn-sm" data-action="goto-view" data-view="sync">${escapeHtml(t('overview.viewSync'))}</button>
             </div>
           </div>
         </section>

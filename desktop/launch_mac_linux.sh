@@ -5,7 +5,7 @@ ROOT_DIR="$(cd "$SCRIPT_DIR/.." && pwd)"
 cd "$ROOT_DIR"
 
 if [ ! -d "node_modules" ]; then
-  echo "Installazione dipendenze (prima esecuzione)..."
+  echo "Installing dependencies (first run)..."
   npm install
 fi
 
@@ -16,7 +16,7 @@ fi
 PORT="${PORT:-4173}"
 URL="http://127.0.0.1:${PORT}"
 
-echo "Avvio PubRadar Desktop Server su ${URL}"
+echo "Starting PubRadar Desktop Server at ${URL}"
 node server/local_server.mjs &
 SERVER_PID=$!
 
@@ -28,7 +28,7 @@ if command -v open >/dev/null 2>&1; then
 elif command -v xdg-open >/dev/null 2>&1; then
   xdg-open "$URL"
 else
-  echo "Apri manualmente: $URL"
+  echo "Open manually: $URL"
 fi
 
 wait "$SERVER_PID"

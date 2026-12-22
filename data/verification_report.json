@@ -10,6 +10,6 @@
     "changed": 0,
     "unreachable": 0
   },
-  "notes": "Baseline inizializzata dalla verifica manuale effettuata direttamente sui portali ufficiali degli editori e IEEE-RAS al 17-22 dicembre 2026. Il workflow GitHub Actions aggiorna questo report automaticamente ogni lunedi alle 06:00 UTC.",
+  "notes": "Baseline initialized from manual verification performed directly on official publisher and IEEE-RAS portals on December 17-22, 2026. The GitHub Actions workflow refreshes this report automatically every Monday at 06:00 UTC.",
   "items": []
 }

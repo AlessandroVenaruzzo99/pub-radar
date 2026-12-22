@@ -101,19 +101,19 @@ def verify_one(venue: dict[str, Any], today: date) -> dict[str, Any]:
 
     if venue.get("category") == "anti_trap":
         result["status"] = ver.get("status", "warning")
-        result["message"] = ver.get("warning") or "Voce anti-trappola."
+        result["message"] = ver.get("warning") or "Anti-trap watchlist entry."
         return result
 
     if not url:
         result["status"] = "unreachable"
-        result["message"] = "Nessun verify_url configurato."
+        result["message"] = "No verify_url configured."
         return result
 
     http_status, raw_body, err = fetch_url(url)
     result["http_status"] = http_status
     if err or http_status is None or http_status >= 400:
         result["status"] = "unreachable"
-        result["message"] = f"HTTP {http_status or 'ERR'}: {err or 'pagina non raggiungibile'}"
+        result["message"] = f"HTTP {http_status or 'ERR'}: {err or 'page unreachable'}"
         return result
 
     text = strip_html(raw_body)
@@ -129,19 +129,19 @@ def verify_one(venue: dict[str, Any], today: date) -> dict[str, Any]:
 
     if result["deadline_state"] in {"expired", "waiver_expired"}:
         result["status"] = "expired"
-        result["message"] = "Scadenza o waiver superati rispetto alla data odierna."
+        result["message"] = "Deadline or APC waiver has passed relative to today."
     elif missing:
         result["status"] = "changed"
-        result["message"] = f"Pattern non più rilevati ({', '.join(missing)}) — verifica manuale consigliata."
+        result["message"] = f"Expected patterns no longer detected ({', '.join(missing)}) — manual check recommended."
     elif result["deadline_state"].startswith(("urgent", "waiver_urgent")):
         result["status"] = "urgent"
-        result["message"] = f"Pagina verificata; scadenza imminente ({result['deadline_state']})."
+        result["message"] = f"Page verified; upcoming deadline ({result['deadline_state']})."
     elif ver.get("warning"):
         result["status"] = "warning"
         result["message"] = ver["warning"]
     else:
         result["status"] = "ok"
-        result["message"] = "Pagina ufficiale raggiungibile e pattern confermati."
+        result["message"] = "Official page reachable and expected patterns confirmed."
 
     return result
 
@@ -179,7 +179,7 @@ def main() -> int:
         "mode": "dry_run" if args.dry_run else "automated_weekly",
         "total_venues": len(items),
         "summary": summary,
-        "notes": "Controllo automatico su pagine ufficiali CFP / Open Access. Alcuni siti (Elsevier/Wiley/Cloudflare) possono restituire HTTP 403 ai bot automatici: in tal caso lo stato è 'unreachable' senza alterare i dati verificati.",
+        "notes": "Automated check against official CFP and Open Access policy pages. Some publisher portals (Elsevier/Wiley/Cloudflare) return HTTP 403 to automated clients and are flagged as 'unreachable' without overwriting manually verified data.",
         "items": items,
     }
 

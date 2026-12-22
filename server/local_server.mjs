@@ -49,7 +49,7 @@ function readBody(req) {
     req.on('data', (chunk) => {
       raw += chunk;
       if (raw.length > 5 * 1024 * 1024) {
-        reject(new Error('Payload troppo grande'));
+        reject(new Error('Payload too large'));
         req.destroy();
       }
     });
@@ -69,7 +69,7 @@ function ensureLocalWorkspace() {
         JSON.stringify(
           {
             schema_version: 1,
-            researcher_profile: { name: 'Researcher', affiliation: '', crui_care_enabled: false, default_lead_weeks: 8 },
+            researcher_profile: { name: 'Researcher', affiliation: '', language: 'en', crui_care_enabled: false, default_lead_weeks: 8 },
             archived_venues: [],
             custom_venues: [],
             venue_checklists: {},
@@ -117,7 +117,7 @@ function safeServeStatic(reqPath, res) {
       return;
     }
     res.writeHead(404);
-    res.end('Not found — esegui npm run build');
+    res.end('Not found — run npm run build first');
     return;
   }
 
@@ -156,7 +156,7 @@ const server = http.createServer(async (req, res) => {
       const raw = await readBody(req);
       const parsed = JSON.parse(raw);
       if (typeof parsed !== 'object' || parsed === null) {
-        return sendJson(res, 400, { error: 'JSON workspace non valido' });
+        return sendJson(res, 400, { error: 'Invalid workspace JSON' });
       }
       fs.writeFileSync(LOCAL_WS_PATH, JSON.stringify(parsed, null, 2) + '\n', 'utf-8');
       return sendJson(res, 200, { ok: true, saved_at: new Date().toISOString() });
@@ -227,7 +227,7 @@ const server = http.createServer(async (req, res) => {
         try {
           return sendJson(res, 200, JSON.parse(stdout));
         } catch {
-          return sendJson(res, 500, { ok: false, error: 'Output matcher non valido' });
+          return sendJson(res, 500, { ok: false, error: 'Invalid matcher output' });
         }
       });
     }
@@ -239,6 +239,6 @@ const server = http.createServer(async (req, res) => {
 });
 
 server.listen(PORT, HOST, () => {
-  console.log(`PubRadar Desktop Server attivo su http://${HOST}:${PORT}`);
-  console.log(`Workspace locale: ${LOCAL_WS_PATH}`);
+  console.log(`PubRadar Desktop Server running at http://${HOST}:${PORT}`);
+  console.log(`Local workspace: ${LOCAL_WS_PATH}`);
 });

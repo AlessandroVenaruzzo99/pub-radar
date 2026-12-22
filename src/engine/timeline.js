@@ -1,3 +1,5 @@
+import { getDateLocale, t } from '../i18n/index.js';
+
 export function escapeHtml(str) {
   return String(str ?? '')
     .replace(/&/g, '&amp;')
@@ -46,10 +48,10 @@ export function diffDays(a, b) {
   return Math.round((a.getTime() - b.getTime()) / (1000 * 60 * 60 * 24));
 }
 
-export function formatItDate(val) {
+export function formatDate(val) {
   const d = typeof val === 'string' ? parseIsoDate(val) : val;
-  if (!d) return 'Rolling / aperta';
-  return d.toLocaleDateString('it-IT', { day: '2-digit', month: 'short', year: 'numeric' });
+  if (!d) return t('common.rolling');
+  return d.toLocaleDateString(getDateLocale(), { day: '2-digit', month: 'short', year: 'numeric' });
 }
 
 export function computeMilestones(venue, refDate = todayLocal(), leadWeeks = 8) {
@@ -66,7 +68,7 @@ export function computeMilestones(venue, refDate = todayLocal(), leadWeeks = 8) 
       start_by: null,
       start_now: false,
       urgency_key: 'rolling',
-      urgency_label: 'Rolling',
+      urgency_label: t('common.rollingShort'),
       steps: [],
     };
   }
@@ -76,53 +78,53 @@ export function computeMilestones(venue, refDate = todayLocal(), leadWeeks = 8) 
   const steps = [
     {
       key: 'freeze_experiments',
-      label: `Freeze esperimenti & codice (T−${leadWeeks} sett.)`,
+      label: t('milestones.freeze', { weeks: leadWeeks }),
       date: toIsoDate(startByDate),
     },
     {
       key: 'draft_overleaf',
-      label: 'Prima bozza completa Overleaf (T−4 sett.)',
+      label: t('milestones.draft'),
       date: toIsoDate(addDays(paperD, -28)),
     },
     {
       key: 'coauthor_review',
-      label: 'Revisione co-autori & clearance IP/NDA (T−2 sett.)',
+      label: t('milestones.coauthor'),
       date: toIsoDate(addDays(paperD, -14)),
     },
     {
       key: 'tech_check',
-      label: 'Check template, anonimità & portale (T−7 gg)',
+      label: t('milestones.techCheck'),
       date: toIsoDate(addDays(paperD, -7)),
     },
     {
       key: 'early_upload',
-      label: 'Upload anticipato versione stabile (T−2 gg)',
+      label: t('milestones.earlyUpload'),
       date: toIsoDate(addDays(paperD, -2)),
     },
   ];
   if (absD) {
     steps.push({
       key: 'abstract_due',
-      label: 'Scadenza Abstract obbligatorio',
+      label: t('milestones.abstractDue'),
       date: toIsoDate(absD),
     });
   }
   steps.sort((a, b) => a.date.localeCompare(b.date));
 
   let urgencyKey = 'ok';
-  let urgencyLabel = `Avvio tra ${diffDays(startByDate, refDate)} gg`;
+  let urgencyLabel = t('milestones.startsIn', { days: diffDays(startByDate, refDate) });
   if (daysRem < 0) {
     urgencyKey = 'expired';
-    urgencyLabel = 'Scaduta';
+    urgencyLabel = t('milestones.expired');
   } else if (daysRem <= 14) {
     urgencyKey = 'urgent';
-    urgencyLabel = 'Critica (≤14 gg)';
+    urgencyLabel = t('milestones.critical');
   } else if (daysRem <= 45) {
     urgencyKey = 'warn';
-    urgencyLabel = 'Urgente (≤45 gg)';
+    urgencyLabel = t('milestones.urgent');
   } else if (startByDate <= refDate) {
     urgencyKey = 'warn';
-    urgencyLabel = 'Iniziare ora';
+    urgencyLabel = t('milestones.startNow');
   }
 
   return {
@@ -158,13 +160,7 @@ export function statusBadgeClass(status) {
 }
 
 export function categoryShortLabel(categoryId) {
-  const map = {
-    conference: 'Conferenza',
-    apc_waiver_indexed: 'Waiver Indicizzato',
-    apc_waiver_emerging: 'Waiver Emergente',
-    diamond_oa: 'Diamond OA',
-    crui_subscription: 'CRUI / Subscr.',
-    anti_trap: 'Anti-Trappola',
-  };
-  return map[categoryId] || categoryId;
+  const key = `categories.${categoryId}`;
+  const out = t(key);
+  return out === key ? categoryId : out;
 }

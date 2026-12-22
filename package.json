@@ -1,6 +1,6 @@
 {
   "name": "pub-radar",
-  "version": "1.0.0",
+  "version": "1.1.0",
   "private": true,
   "description": "Local-first academic publication radar for conferences, APC-free journals, smart scope matching, cascade planning, and MCP integration.",
   "type": "module",
@@ -11,7 +11,9 @@
     "start": "npm run build && node server/local_server.mjs",
     "serve": "node server/local_server.mjs",
     "verify": "python3 scripts/verify_venues.py",
-    "mcp": "python3 mcp/server.py"
+    "mcp": "python3 mcp/server.py",
+    "setup:plugin": "python3 scripts/setup_antigravity.py --mode plugin",
+    "setup:mcp": "python3 scripts/setup_antigravity.py --mode mcp"
   },
   "devDependencies": {
     "vite": "^6.3.5"

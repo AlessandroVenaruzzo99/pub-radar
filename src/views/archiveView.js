@@ -1,4 +1,5 @@
-import { categoryShortLabel, escapeHtml, formatItDate } from '../engine/timeline.js';
+import { t } from '../i18n/index.js';
+import { categoryShortLabel, escapeHtml, formatDate } from '../engine/timeline.js';
 
 export function renderArchiveView(ctx) {
   const { venues, workspace } = ctx;
@@ -8,40 +9,36 @@ export function renderArchiveView(ctx) {
   return `
     <div class="page-header">
       <div>
-        <h1 class="page-title">Archivio / Sedi Rimosse</h1>
-        <p class="page-subtitle">
-          Le conferenze e i journal archiviati sono esclusi dallo Smart Matcher, dalla panoramica e da ogni esportazione calendario <code>.ics</code>. Puoi ripristinarli in qualsiasi momento con un click.
-        </p>
+        <h1 class="page-title">${escapeHtml(t('archive.title'))}</h1>
+        <p class="page-subtitle">${t('archive.subtitle')}</p>
       </div>
       ${archived.length > 0 ? `
         <div class="header-actions">
-          <button class="btn btn-primary" data-action="restore-all-venues">Ripristina tutto (${archived.length})</button>
+          <button class="btn btn-primary" data-action="restore-all-venues">${escapeHtml(t('archive.restoreAll', { count: archived.length }))}</button>
         </div>
       ` : ''}
     </div>
 
     <div class="notice" style="margin-bottom:18px;">
-      <div>
-        <strong>Nota calendario:</strong> le sedi in archivio non vengono incluse nei file <code>.ics</code> generati da PubRadar. Se avevi già importato gli eventi in Google Calendar, rimuovi l'appuntamento singolo o reimporta il calendario filtrato.
-      </div>
+      <div>${t('archive.notice')}</div>
     </div>
 
     <section class="panel">
       ${archived.length === 0 ? `
         <div class="empty-state">
-          <h3>Nessuna sede archiviata</h3>
-          <p>Quando non sei interessato a una conferenza o a un journal, premi <strong>Archivia</strong>: apparirà qui e potrai rimetterla quando vuoi.</p>
+          <h3>${escapeHtml(t('archive.emptyTitle'))}</h3>
+          <p>${t('archive.emptyBody')}</p>
         </div>
       ` : `
         <div class="data-table-wrap">
           <table class="data-table">
             <thead>
               <tr>
-                <th>Sede</th>
-                <th>Categoria</th>
-                <th>Scadenza</th>
-                <th>Data archivio</th>
-                <th>Motivo</th>
+                <th>${escapeHtml(t('archive.colVenue'))}</th>
+                <th>${escapeHtml(t('archive.colCategory'))}</th>
+                <th>${escapeHtml(t('archive.colDeadline'))}</th>
+                <th>${escapeHtml(t('archive.colArchivedAt'))}</th>
+                <th>${escapeHtml(t('archive.colReason'))}</th>
                 <th></th>
               </tr>
             </thead>
@@ -56,11 +53,11 @@ export function renderArchiveView(ctx) {
                         : `<span class="mono">${escapeHtml(entry.venue_id)}</span>`}
                     </td>
                     <td>${v ? escapeHtml(categoryShortLabel(v.category)) : '—'}</td>
-                    <td class="mono">${v?.deadlines?.paper ? escapeHtml(formatItDate(v.deadlines.paper)) : 'Rolling'}</td>
+                    <td class="mono">${v?.deadlines?.paper ? escapeHtml(formatDate(v.deadlines.paper)) : escapeHtml(t('common.rollingShort'))}</td>
                     <td class="mono">${escapeHtml(entry.archived_at || '—')}</td>
-                    <td style="color:var(--ink-secondary);">${escapeHtml(entry.reason || 'Rimossa manualmente')}</td>
+                    <td style="color:var(--ink-secondary);">${escapeHtml(entry.reason || t('archive.defaultReason'))}</td>
                     <td style="text-align:right; white-space:nowrap;">
-                      <button class="btn btn-sm btn-primary" data-action="restore-venue" data-venue-id="${escapeHtml(entry.venue_id)}">Ripristina</button>
+                      <button class="btn btn-sm btn-primary" data-action="restore-venue" data-venue-id="${escapeHtml(entry.venue_id)}">${escapeHtml(t('common.restore'))}</button>
                     </td>
                   </tr>
                 `;

@@ -1,7 +1,7 @@
 {
-  "name": "PubRadar — Academic Publications Workbench",
+  "name": "PubRadar — Academic Publication Workbench",
   "short_name": "PubRadar",
-  "description": "Radar locale-first per scadenze conferenze, journal APC-free, smart matching e strategia a cascata.",
+  "description": "Local-first radar for conference deadlines, APC-free journals, smart scope matching, and cascade submission planning.",
   "start_url": "./",
   "display": "standalone",
   "background_color": "#F8F7F4",

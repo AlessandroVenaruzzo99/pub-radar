@@ -1,26 +1,45 @@
 {
-  "antigravity_desktop": {
+  "antigravity_plugin": {
+    "description": "Recommended: installs PubRadar as a toggleable Plugin under Antigravity > Plugins > Installed (bundles MCP server + Skill).",
+    "setup_command": "python3 scripts/setup_antigravity.py --mode plugin",
+    "config_path": "~/.gemini/config/plugins/pub-radar/mcp_config.json",
+    "content": {
+      "mcpServers": {
+        "pub-radar": {
+          "command": "python3",
+          "args": [
+            "/ABSOLUTE/PATH/TO/pub-radar/mcp/server.py"
+          ]
+        }
+      }
+    }
+  },
+  "antigravity_global_mcp": {
+    "description": "Standalone global MCP server (appears under Antigravity > Plugins > Installed > MCP Servers).",
+    "setup_command": "python3 scripts/setup_antigravity.py --mode mcp",
     "config_path": "~/.gemini/config/mcp_config.json",
     "content": {
       "mcpServers": {
         "pub-radar": {
           "command": "python3",
           "args": [
-            "/PERCORSO/ASSOLUTO/A/pub-radar/mcp/server.py"
+            "/ABSOLUTE/PATH/TO/pub-radar/mcp/server.py"
           ]
         }
       }
     }
   },
   "claude_desktop_and_cowork": {
+    "setup_command": "python3 scripts/setup_antigravity.py --mode claude",
     "config_path_macos": "~/Library/Application Support/Claude/claude_desktop_config.json",
     "config_path_windows": "%APPDATA%\\Claude\\claude_desktop_config.json",
+    "config_path_linux": "~/.config/Claude/claude_desktop_config.json",
     "content": {
       "mcpServers": {
         "pub-radar": {
           "command": "python3",
           "args": [
-            "/PERCORSO/ASSOLUTO/A/pub-radar/mcp/server.py"
+            "/ABSOLUTE/PATH/TO/pub-radar/mcp/server.py"
           ]
         }
       }

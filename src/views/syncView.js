@@ -1,12 +1,13 @@
+import { getDateLocale, t } from '../i18n/index.js';
 import { escapeHtml, statusBadgeClass } from '../engine/timeline.js';
 
 export function renderSyncView(ctx) {
   const { mode, repoPath, verification, verifying, archivedIds, workspace, leadWeeks } = ctx;
   const summary = verification?.summary || {};
   const items = verification?.items || [];
-  const mcpPath = repoPath ? `${repoPath}/mcp/server.py` : '/PERCORSO/ASSOLUTO/A/pub-radar/mcp/server.py';
+  const mcpPath = repoPath ? `${repoPath}/mcp/server.py` : '/ABSOLUTE/PATH/TO/pub-radar/mcp/server.py';
 
-  const antigravitySnippet = JSON.stringify(
+  const mcpSnippet = JSON.stringify(
     {
       mcpServers: {
         'pub-radar': {
@@ -24,55 +25,57 @@ export function renderSyncView(ctx) {
     .concat(items.filter((it) => it.status === 'ok'))
     .slice(0, 30);
 
+  const genAt = verification?.generated_at
+    ? new Date(verification.generated_at).toLocaleString(getDateLocale(), {
+        day: '2-digit',
+        month: 'short',
+        year: 'numeric',
+        hour: '2-digit',
+        minute: '2-digit',
+      })
+    : 'N/A';
+
   return `
     <div class="page-header">
       <div>
-        <h1 class="page-title">Verifica Settimanale, Export &amp; MCP</h1>
-        <p class="page-subtitle">
-          Controllo autonomo delle pagine ufficiali CFP / APC waiver (ogni lunedì via GitHub Actions), esportazione calendario <code>.ics</code>, backup JSON e configurazione MCP per Antigravity e Claude Desktop / Cowork.
-        </p>
+        <h1 class="page-title">${escapeHtml(t('sync.title'))}</h1>
+        <p class="page-subtitle">${t('sync.subtitle')}</p>
       </div>
       <div class="header-actions">
         ${mode === 'local_desktop'
-          ? `<button class="btn btn-primary" data-action="run-verify" ${verifying ? 'disabled' : ''}>${verifying ? 'Verifica in corso…' : 'Esegui verifica ora'}</button>`
-          : '<span class="badge badge-navy">Modalità Web / GitHub Pages</span>'}
+          ? `<button class="btn btn-primary" data-action="run-verify" ${verifying ? 'disabled' : ''}>${escapeHtml(verifying ? t('sync.verifying') : t('sync.runVerify'))}</button>`
+          : `<span class="badge badge-navy">${escapeHtml(t('sync.staticBadge'))}</span>`}
       </div>
     </div>
 
     <div class="two-col" style="margin-bottom:20px;">
       <section class="panel">
         <div class="panel-header">
-          <h2 class="panel-title">Esportazione Calendario &amp; Backup</h2>
+          <h2 class="panel-title">${escapeHtml(t('sync.exportTitle'))}</h2>
         </div>
         <div class="panel-body stack">
-          <div style="font-size:13px; color:var(--ink-secondary);">
-            I file <code>.ics</code> generati sono conformi RFC-5545 (CRLF, folding 75 byte, promemoria <code>T−14d</code>/<code>T−3d</code> e milestone <code>T−${leadWeeks}w</code>) ed <strong>escludono automaticamente le ${archivedIds.size} sedi archiviate</strong>.
-          </div>
+          <div style="font-size:13px; color:var(--ink-secondary);">${t('sync.exportBody', { weeks: leadWeeks, archived: archivedIds.size })}</div>
           <div style="display:flex; gap:8px; flex-wrap:wrap;">
-            <button class="btn btn-primary" data-action="export-all-ics">Esporta .ics (tutte attive)</button>
-            <button class="btn" data-action="export-cascade-ics">Esporta .ics (solo Cascade paper)</button>
+            <button class="btn btn-primary" data-action="export-all-ics">${escapeHtml(t('sync.exportAllBtn'))}</button>
+            <button class="btn" data-action="export-cascade-ics">${escapeHtml(t('sync.exportCascadeBtn'))}</button>
           </div>
           <div style="border-top:1px solid var(--line); padding-top:14px;">
-            <div class="field-label">Backup workspace personale (JSON)</div>
+            <div class="field-label">${escapeHtml(t('sync.backupLabel'))}</div>
             <div style="display:flex; gap:8px; flex-wrap:wrap; align-items:center;">
-              <button class="btn btn-sm" data-action="export-workspace-json">Scarica workspace JSON</button>
+              <button class="btn btn-sm" data-action="export-workspace-json">${escapeHtml(t('sync.downloadJson'))}</button>
               <label class="btn btn-sm" style="cursor:pointer;">
-                Importa JSON
+                ${escapeHtml(t('sync.importJson'))}
                 <input type="file" accept="application/json,.json" data-action="import-workspace-json" style="display:none;" />
               </label>
-              <button class="btn btn-sm btn-ghost" data-action="reset-sample-workspace">Ripristina demo</button>
+              <button class="btn btn-sm btn-ghost" data-action="reset-sample-workspace">${escapeHtml(t('sync.resetDemo'))}</button>
             </div>
-            <div class="row-sub" style="margin-top:6px;">
-              ${mode === 'local_desktop'
-                ? 'Persistenza locale attiva: <code>data/workspace.local.json</code> (gitignored).'
-                : 'Persistenza browser attiva: <code>localStorage</code> (condivisibile via export JSON).'}
-            </div>
+            <div class="row-sub" style="margin-top:6px;">${mode === 'local_desktop' ? t('sync.diskPersist') : t('sync.browserPersist')}</div>
           </div>
           <div style="border-top:1px solid var(--line); padding-top:14px;">
-            <div class="field-label">Anticipo predefinito per inizio lavori (settimane)</div>
+            <div class="field-label">${escapeHtml(t('sync.leadWeeksLabel'))}</div>
             <div style="display:flex; gap:8px; align-items:center;">
               <input class="input mono" type="number" min="2" max="24" value="${leadWeeks}" style="max-width:100px;" data-change="set-lead-weeks" />
-              <span class="row-sub">Applicato ai calcoli &ldquo;Iniziare entro&rdquo; e alle milestone .ics (${workspace.papers?.length || 0} paper salvati).</span>
+              <span class="row-sub">${escapeHtml(t('sync.leadWeeksHint', { papers: workspace.papers?.length || 0 }))}</span>
             </div>
           </div>
         </div>
@@ -80,17 +83,21 @@ export function renderSyncView(ctx) {
 
       <section class="panel">
         <div class="panel-header">
-          <h2 class="panel-title">Server MCP (Antigravity Desktop &amp; Claude Cowork)</h2>
-          <button class="btn btn-sm" data-action="copy-mcp-config">Copia JSON</button>
+          <h2 class="panel-title">${escapeHtml(t('sync.mcpTitle'))}</h2>
+          <button class="btn btn-sm" data-action="copy-mcp-config">${escapeHtml(t('sync.copyJson'))}</button>
         </div>
         <div class="panel-body stack">
-          <div style="font-size:13px; color:var(--ink-secondary);">
-            Collega PubRadar direttamente ai tuoi assistenti AI locali tramite Stdio MCP (zero dipendenze Python, 10 tool nativi).
-            Incolla la configurazione in <code>~/.gemini/config/mcp_config.json</code> (Antigravity) o in <code>claude_desktop_config.json</code> (Claude Desktop / Cowork):
+          <div style="font-size:13px; color:var(--ink-secondary);">${t('sync.mcpIntro')}</div>
+          <div>
+            <div class="field-label" style="margin-bottom:4px;">${escapeHtml(t('sync.mcpPluginCmdLabel'))}</div>
+            <pre class="code-block">python3 scripts/setup_antigravity.py --mode plugin</pre>
           </div>
-          <pre class="code-block" id="mcp-config-snippet">${escapeHtml(antigravitySnippet)}</pre>
+          <div>
+            <div class="field-label" style="margin-bottom:4px;">${t('sync.mcpDirectLabel')}</div>
+            <pre class="code-block" id="mcp-config-snippet">${escapeHtml(mcpSnippet)}</pre>
+          </div>
           <div class="row-sub">
-            Tool esposti: <code>search_and_match_venues</code>, <code>list_venues</code>, <code>get_venue_details</code>, <code>archive_venue</code>, <code>restore_venue</code>, <code>list_papers</code>, <code>upsert_paper</code>, <code>save_ai_paper_evaluation</code>, <code>export_active_ics</code>, <code>get_verification_status</code>.
+            ${escapeHtml(t('sync.mcpToolsList'))} <code>search_and_match_venues</code>, <code>list_venues</code>, <code>get_venue_details</code>, <code>archive_venue</code>, <code>restore_venue</code>, <code>list_papers</code>, <code>upsert_paper</code>, <code>save_ai_paper_evaluation</code>, <code>export_active_ics</code>, <code>get_verification_status</code>.
           </div>
         </div>
       </section>
@@ -99,18 +106,18 @@ export function renderSyncView(ctx) {
     <section class="panel">
       <div class="panel-header">
         <div>
-          <h2 class="panel-title">Stato ultima verifica ufficiale</h2>
+          <h2 class="panel-title">${escapeHtml(t('sync.reportTitle'))}</h2>
           <div class="row-sub">
-            Generato: <span class="mono">${escapeHtml(verification?.generated_at || 'N/D')}</span>
-            · Modalità: <strong>${escapeHtml(verification?.mode || 'N/D')}</strong>
+            ${escapeHtml(t('sync.reportGenerated'))} <span class="mono">${escapeHtml(genAt)}</span>
+            · ${escapeHtml(t('sync.reportMode'))} <strong>${escapeHtml(verification?.mode || 'N/A')}</strong>
           </div>
         </div>
         <div class="chip-row">
           <span class="badge badge-accent">OK: ${summary.ok || 0}</span>
-          <span class="badge badge-urgent">Urgenti: ${summary.urgent || 0}</span>
+          <span class="badge badge-urgent">Urgent: ${summary.urgent || 0}</span>
           <span class="badge badge-warn">Warning: ${summary.warning || 0}</span>
-          <span class="badge badge-warn">Variati: ${summary.changed || 0}</span>
-          <span class="badge badge-urgent">Scaduti: ${summary.expired || 0}</span>
+          <span class="badge badge-warn">Changed: ${summary.changed || 0}</span>
+          <span class="badge badge-urgent">Expired: ${summary.expired || 0}</span>
           <span class="badge badge-navy">Bot-block/403: ${summary.unreachable || 0}</span>
         </div>
       </div>
@@ -121,18 +128,18 @@ export function renderSyncView(ctx) {
         <table class="data-table">
           <thead>
             <tr>
-              <th>Sede</th>
-              <th>Stato</th>
-              <th>HTTP</th>
-              <th>Scadenza</th>
-              <th>Messaggio</th>
+              <th>${escapeHtml(t('sync.colVenue'))}</th>
+              <th>${escapeHtml(t('sync.colStatus'))}</th>
+              <th>${escapeHtml(t('sync.colHttp'))}</th>
+              <th>${escapeHtml(t('sync.colDeadlineState'))}</th>
+              <th>${escapeHtml(t('sync.colMessage'))}</th>
             </tr>
           </thead>
           <tbody>
             ${flaggedItems.length === 0 ? `
               <tr>
                 <td colspan="5" style="text-align:center; color:var(--ink-muted); padding:26px;">
-                  Baseline verificata manualmente al 22 dic 2026. ${mode === 'local_desktop' ? 'Premi <strong>Esegui verifica ora</strong> oppure attendi il run automatico settimanale su GitHub Actions.' : 'Il report dettagliato per singola sede viene aggiornato automaticamente ogni lunedì alle 06:00 UTC su GitHub Actions.'}
+                  ${mode === 'local_desktop' ? t('sync.reportEmptyLocal') : t('sync.reportEmptyWeb')}
                 </td>
               </tr>
             ` : flaggedItems.map((it) => `

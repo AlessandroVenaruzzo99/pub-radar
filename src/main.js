@@ -1,5 +1,12 @@
 import './styles/index.css';
 import {
+  SUPPORTED_LANGUAGES,
+  getLanguage,
+  hasSavedLanguage,
+  setLanguage,
+  t,
+} from './i18n/index.js';
+import {
   getArchivedIdSet,
   getMergedVenues,
   loadInitialData,
@@ -85,7 +92,7 @@ async function saveWs(msg) {
     await persistWorkspace(state.mode, state.workspace);
     if (msg) showToast(msg);
   } catch (err) {
-    showToast(msg ? `${msg} (salvato solo in browser)` : `Salvataggio disco non disponibile: ${err.message}`);
+    showToast(msg ? `${msg} ${t('toasts.browserOnly')}` : t('toasts.diskUnavailable', { error: err.message }));
   }
 }
 
@@ -112,11 +119,11 @@ function buildCtx() {
 function renderApp(preserveFocusId = null) {
   const root = document.getElementById('app');
   if (state.loading) {
-    root.innerHTML = `<div style="padding:48px; text-align:center; color:var(--ink-muted); font-family:var(--font-serif); font-size:20px;">Caricamento PubRadar…</div>`;
+    root.innerHTML = `<div style="padding:48px; text-align:center; color:var(--ink-muted); font-family:var(--font-serif); font-size:20px;">${escapeHtml(t('app.loading'))}</div>`;
     return;
   }
   if (state.error) {
-    root.innerHTML = `<div style="padding:48px; max-width:640px; margin:0 auto;"><h2>Errore di caricamento</h2><p>${escapeHtml(state.error)}</p></div>`;
+    root.innerHTML = `<div style="padding:48px; max-width:640px; margin:0 auto;"><h2>${escapeHtml(t('app.loadError'))}</h2><p>${escapeHtml(state.error)}</p></div>`;
     return;
   }
 
@@ -131,15 +138,16 @@ function renderApp(preserveFocusId = null) {
   }
 
   const ctx = buildCtx();
+  const activeLang = getLanguage();
   const activeVenueCount = ctx.venues.filter((v) => !ctx.archivedIds.has(v.id) && v.category !== 'anti_trap').length;
 
   const navItems = [
-    { id: 'overview', label: 'Panoramica', count: null },
-    { id: 'matcher', label: 'Smart Matcher', count: null },
-    { id: 'venues', label: 'Conferenze & Journal', count: activeVenueCount },
-    { id: 'papers', label: 'Paper & Cascade', count: ctx.workspace.papers.length },
-    { id: 'archive', label: 'Archivio', count: ctx.archivedIds.size },
-    { id: 'sync', label: 'Verifica & MCP', count: null },
+    { id: 'overview', label: t('nav.overview'), count: null },
+    { id: 'matcher', label: t('nav.matcher'), count: null },
+    { id: 'venues', label: t('nav.venues'), count: activeVenueCount },
+    { id: 'papers', label: t('nav.papers'), count: ctx.workspace.papers.length },
+    { id: 'archive', label: t('nav.archive'), count: ctx.archivedIds.size },
+    { id: 'sync', label: t('nav.sync'), count: null },
   ];
 
   let viewHtml = '';
@@ -174,11 +182,11 @@ function renderApp(preserveFocusId = null) {
           <img src="./icon.svg" alt="PubRadar" />
           <div>
             <div class="brand-name">PubRadar</div>
-            <div class="brand-sub">Academic Workbench</div>
+            <div class="brand-sub">${escapeHtml(t('app.subtitle'))}</div>
           </div>
         </div>
 
-        <nav class="nav-list" aria-label="Navigazione principale">
+        <nav class="nav-list" aria-label="Main navigation">
           ${navItems.map((it) => `
             <button class="nav-btn ${state.activeView === it.id ? 'active' : ''}" data-action="goto-view" data-view="${it.id}">
               <span class="nav-btn-left">${escapeHtml(it.label)}</span>
@@ -188,12 +196,27 @@ function renderApp(preserveFocusId = null) {
         </nav>
 
         <div class="sidebar-footer">
+          <div class="lang-row">
+            <span>${escapeHtml(t('app.languageLabel'))}</span>
+            <div class="lang-switcher" role="group" aria-label="${escapeHtml(t('app.languageLabel'))}">
+              ${SUPPORTED_LANGUAGES.map((lang) => `
+                <button
+                  type="button"
+                  class="lang-btn ${activeLang === lang.code ? 'active' : ''}"
+                  data-action="set-language"
+                  data-lang="${lang.code}"
+                  title="${escapeHtml(lang.label)}"
+                  aria-pressed="${activeLang === lang.code ? 'true' : 'false'}"
+                >${escapeHtml(lang.short)}</button>
+              `).join('')}
+            </div>
+          </div>
           <div class="mode-indicator">
             <span class="mode-dot ${state.mode === 'local_desktop' ? '' : 'static'}"></span>
-            <span>${state.mode === 'local_desktop' ? 'Desktop locale (sync disco)' : 'Web statico (localStorage)'}</span>
+            <span>${escapeHtml(state.mode === 'local_desktop' ? t('app.modeDesktop') : t('app.modeStatic'))}</span>
           </div>
-          <div>Dataset aggiornato: <span class="mono">${escapeHtml(state.venuesUpdatedAt || '—')}</span></div>
-          <a href="https://github.com/AlessandroVenaruzzo99/pub-radar" target="_blank" rel="noopener noreferrer">Repository GitHub ↗</a>
+          <div>${escapeHtml(t('app.datasetUpdated'))} <span class="mono">${escapeHtml(state.venuesUpdatedAt || '—')}</span></div>
+          <a href="https://github.com/AlessandroVenaruzzo99/pub-radar" target="_blank" rel="noopener noreferrer">${escapeHtml(t('app.githubRepo'))}</a>
         </div>
       </aside>
 
@@ -224,22 +247,22 @@ function slugify(str) {
     .slice(0, 40);
 }
 
-async function archiveVenue(venueId, reason = 'Rimossa manualmente') {
+async function archiveVenue(venueId, reason = '') {
   const archived = state.workspace.archived_venues;
   if (!archived.some((x) => x.venue_id === venueId)) {
     archived.push({
       venue_id: venueId,
       archived_at: new Date().toISOString().slice(0, 10),
-      reason,
+      reason: reason || t('archive.defaultReason'),
     });
-    await saveWs('Sede archiviata (esclusa da Matcher e .ics).');
+    await saveWs(t('toasts.archived'));
   }
   renderApp();
 }
 
 async function restoreVenue(venueId) {
   state.workspace.archived_venues = state.workspace.archived_venues.filter((x) => x.venue_id !== venueId);
-  await saveWs('Sede ripristinata nel radar.');
+  await saveWs(t('toasts.restored'));
   renderApp();
 }
 
@@ -250,8 +273,8 @@ function exportAllIcs() {
     archivedIds: ctx.archivedIds,
     leadWeeks: ctx.leadWeeks,
   });
-  downloadTextFile('pubradar-scadenze-attive.ics', content);
-  showToast(`Esportati ${eventCount} eventi .ics (archiviate escluse).`);
+  downloadTextFile('pubradar-active-deadlines.ics', content);
+  showToast(t('toasts.exportedIcs', { count: eventCount }));
 }
 
 function exportCascadeIcs() {
@@ -263,7 +286,7 @@ function exportCascadeIcs() {
     }
   }
   if (only.size === 0) {
-    showToast('Nessuna sede presente nelle Cascade dei paper.');
+    showToast(t('toasts.noCascadeVenues'));
     return;
   }
   const { content, eventCount } = generateIcs({
@@ -271,10 +294,10 @@ function exportCascadeIcs() {
     archivedIds: ctx.archivedIds,
     onlyVenueIds: only,
     leadWeeks: ctx.leadWeeks,
-    calendarName: 'PubRadar — Cascade Paper',
+    calendarName: t('ics.calCascade'),
   });
-  downloadTextFile('pubradar-cascade-paper.ics', content);
-  showToast(`Esportati ${eventCount} eventi delle Cascade attive.`);
+  downloadTextFile('pubradar-paper-cascades.ics', content);
+  showToast(t('toasts.exportedCascadeIcs', { count: eventCount }));
 }
 
 // Event delegation
@@ -289,6 +312,17 @@ document.addEventListener('click', async (ev) => {
   }
 
   switch (action) {
+    case 'set-language': {
+      const code = btn.dataset.lang;
+      setLanguage(code);
+      if (state.workspace) {
+        state.workspace.researcher_profile = state.workspace.researcher_profile || {};
+        state.workspace.researcher_profile.language = code;
+        await saveWs();
+      }
+      renderApp();
+      break;
+    }
     case 'goto-view': {
       state.activeView = btn.dataset.view;
       if (btn.dataset.category) state.venuesState.category = btn.dataset.category;
@@ -331,7 +365,7 @@ document.addEventListener('click', async (ev) => {
     }
     case 'restore-all-venues': {
       state.workspace.archived_venues = [];
-      await saveWs('Tutte le sedi archiviate sono state ripristinate.');
+      await saveWs(t('toasts.restoredAll'));
       renderApp();
       break;
     }
@@ -408,10 +442,10 @@ document.addEventListener('click', async (ev) => {
           tier: idx + 1,
           venue_id: vid,
           status: idx === 0 ? 'active' : 'queued',
-          notes: 'Salvato da Smart Matcher',
+          notes: 'Saved from Smart Matcher',
         }));
         p.target_venue_id = ids[0];
-        await saveWs(`Cascade salvata su "${p.title.slice(0, 32)}…".`);
+        await saveWs(t('toasts.cascadeSaved', { title: p.title.slice(0, 32) }));
         renderApp();
       }
       break;
@@ -434,16 +468,16 @@ document.addEventListener('click', async (ev) => {
           date: new Date().toISOString().slice(0, 10),
           venue_id: cur.venue_id,
           outcome: 'rejected',
-          notes: 'Escalation manuale al Tier successivo',
+          notes: t('toasts.manualEscalation'),
         });
         const next = cascade.slice(activeIdx + 1).find((c) => c.status === 'queued');
         if (next) {
           next.status = 'active';
           p.target_venue_id = next.venue_id;
-          await saveWs(`Escalation completata → Tier ${next.tier} attivo.`);
+          await saveWs(t('toasts.escalated', { tier: next.tier }));
         } else {
           p.target_venue_id = null;
-          await saveWs('Esito registrato; nessun altro Tier in coda.');
+          await saveWs(t('toasts.escalatedEnd'));
         }
         renderApp();
       }
@@ -452,7 +486,7 @@ document.addEventListener('click', async (ev) => {
     case 'delete-paper': {
       const pid = btn.dataset.paperId;
       state.workspace.papers = state.workspace.papers.filter((p) => p.id !== pid);
-      await saveWs('Paper eliminato.');
+      await saveWs(t('toasts.paperDeleted'));
       renderApp();
       break;
     }
@@ -472,10 +506,10 @@ document.addEventListener('click', async (ev) => {
         leadWeeks: ctx.leadWeeks,
       });
       if (eventCount === 0) {
-        showToast('Questa sede è rolling / senza scadenza fissa.');
+        showToast(t('toasts.noFixedDeadline'));
       } else {
         downloadTextFile(`pubradar-${vid}.ics`, content);
-        showToast(`Esportato pubradar-${vid}.ics (${eventCount} eventi).`);
+        showToast(t('toasts.exportedSingle', { id: vid, count: eventCount }));
       }
       break;
     }
@@ -485,13 +519,13 @@ document.addEventListener('click', async (ev) => {
         JSON.stringify(state.workspace, null, 2),
         'application/json;charset=utf-8',
       );
-      showToast('Backup workspace JSON scaricato.');
+      showToast(t('toasts.backupDownloaded'));
       break;
     }
     case 'reset-sample-workspace': {
       const res = await fetch('./data/workspace.sample.json', { cache: 'no-store' });
       state.workspace = await res.json();
-      await saveWs('Workspace demo ripristinato.');
+      await saveWs(t('toasts.demoReset'));
       renderApp();
       break;
     }
@@ -499,7 +533,7 @@ document.addEventListener('click', async (ev) => {
       const el = document.getElementById('mcp-config-snippet');
       if (el && navigator.clipboard) {
         await navigator.clipboard.writeText(el.textContent || '');
-        showToast('Configurazione MCP copiata negli appunti.');
+        showToast(t('toasts.mcpCopied'));
       }
       break;
     }
@@ -509,9 +543,9 @@ document.addEventListener('click', async (ev) => {
       try {
         const res = await runServerVerify({});
         if (res.report) state.verification = res.report;
-        showToast('Verifica completata e report aggiornato.');
+        showToast(t('toasts.verifyDone'));
       } catch (err) {
-        showToast(`Errore verifica: ${err.message}`);
+        showToast(t('toasts.verifyError', { error: err.message }));
       } finally {
         state.verifying = false;
         renderApp();
@@ -525,96 +559,96 @@ document.addEventListener('click', async (ev) => {
 
 let inputDebounce = null;
 document.addEventListener('input', (ev) => {
-  const t = ev.target;
-  if (t.dataset.input === 'matcher-query') {
-    state.matcherState.query = t.value;
+  const el = ev.target;
+  if (el.dataset.input === 'matcher-query') {
+    state.matcherState.query = el.value;
     clearTimeout(inputDebounce);
     inputDebounce = setTimeout(() => renderApp('matcher-query'), 200);
     return;
   }
-  if (t.dataset.input === 'venues-search') {
-    state.venuesState.search = t.value;
+  if (el.dataset.input === 'venues-search') {
+    state.venuesState.search = el.value;
     clearTimeout(inputDebounce);
     inputDebounce = setTimeout(() => renderApp('venues-search'), 120);
     return;
   }
-  if (t.dataset.range) {
-    const k = t.dataset.range;
-    state.matcherState[k] = Number(t.value);
+  if (el.dataset.range) {
+    const k = el.dataset.range;
+    state.matcherState[k] = Number(el.value);
     const valId = k === 'theoretical' ? 'val-theo' : k === 'applied' ? 'val-app' : 'val-ind';
     const valEl = document.getElementById(valId);
-    if (valEl) valEl.textContent = t.value;
+    if (valEl) valEl.textContent = el.value;
   }
 });
 
 document.addEventListener('change', async (ev) => {
-  const t = ev.target;
-  if (t.dataset.range) {
-    state.matcherState[t.dataset.range] = Number(t.value);
+  const el = ev.target;
+  if (el.dataset.range) {
+    state.matcherState[el.dataset.range] = Number(el.value);
     renderApp();
     return;
   }
-  if (t.dataset.change === 'matcher-venueType') {
-    state.matcherState.venueType = t.value;
+  if (el.dataset.change === 'matcher-venueType') {
+    state.matcherState.venueType = el.value;
     renderApp();
     return;
   }
-  if (t.dataset.change === 'matcher-budgetMode') {
-    state.matcherState.budgetMode = t.value;
+  if (el.dataset.change === 'matcher-budgetMode') {
+    state.matcherState.budgetMode = el.value;
     renderApp();
     return;
   }
-  if (t.dataset.change === 'matcher-requireIndexed') {
-    state.matcherState.requireIndexed = t.value;
+  if (el.dataset.change === 'matcher-requireIndexed') {
+    state.matcherState.requireIndexed = el.value;
     renderApp();
     return;
   }
-  if (t.dataset.change === 'matcher-readyInWeeks') {
-    state.matcherState.readyInWeeks = Math.max(0, Number(t.value || 0));
+  if (el.dataset.change === 'matcher-readyInWeeks') {
+    state.matcherState.readyInWeeks = Math.max(0, Number(el.value || 0));
     renderApp();
     return;
   }
-  if (t.dataset.change === 'venues-sort') {
-    state.venuesState.sort = t.value;
+  if (el.dataset.change === 'venues-sort') {
+    state.venuesState.sort = el.value;
     renderApp();
     return;
   }
-  if (t.dataset.change === 'set-lead-weeks') {
+  if (el.dataset.change === 'set-lead-weeks') {
     state.workspace.researcher_profile = state.workspace.researcher_profile || {};
-    state.workspace.researcher_profile.default_lead_weeks = Math.max(2, Math.min(24, Number(t.value || 8)));
-    await saveWs('Anticipo predefinito aggiornato.');
+    state.workspace.researcher_profile.default_lead_weeks = Math.max(2, Math.min(24, Number(el.value || 8)));
+    await saveWs(t('toasts.leadUpdated'));
     renderApp();
     return;
   }
-  if (t.dataset.action === 'toggle-venue-check') {
-    const vid = t.dataset.venueId;
-    const idx = t.dataset.idx;
+  if (el.dataset.action === 'toggle-venue-check') {
+    const vid = el.dataset.venueId;
+    const idx = el.dataset.idx;
     state.workspace.venue_checklists[vid] = state.workspace.venue_checklists[vid] || {};
-    state.workspace.venue_checklists[vid][idx] = t.checked;
+    state.workspace.venue_checklists[vid][idx] = el.checked;
     await saveWs();
     renderApp();
     return;
   }
-  if (t.dataset.action === 'toggle-paper-check') {
-    const p = state.workspace.papers.find((x) => x.id === t.dataset.paperId);
+  if (el.dataset.action === 'toggle-paper-check') {
+    const p = state.workspace.papers.find((x) => x.id === el.dataset.paperId);
     if (p) {
       p.checklist = p.checklist || {};
-      p.checklist[t.dataset.key] = t.checked;
+      p.checklist[el.dataset.key] = el.checked;
       await saveWs();
       renderApp();
     }
     return;
   }
-  if (t.dataset.action === 'import-workspace-json' && t.files?.[0]) {
+  if (el.dataset.action === 'import-workspace-json' && el.files?.[0]) {
     try {
-      const txt = await t.files[0].text();
+      const txt = await el.files[0].text();
       const parsed = JSON.parse(txt);
-      if (!parsed || typeof parsed !== 'object') throw new Error('JSON non valido');
+      if (!parsed || typeof parsed !== 'object') throw new Error('Invalid JSON');
       state.workspace = parsed;
-      await saveWs('Workspace importato con successo.');
+      await saveWs(t('toasts.imported'));
       renderApp();
     } catch (err) {
-      showToast(`Errore import JSON: ${err.message}`);
+      showToast(t('toasts.importError', { error: err.message }));
     }
   }
 });
@@ -647,11 +681,11 @@ document.addEventListener('submit', async (ev) => {
         abstract: null,
         paper: paperDl,
         is_tbd: false,
-        deadline_note: 'Inserita manualmente nel workspace',
+        deadline_note: 'Added manually to workspace',
       },
       apc: {
         model: type === 'conference' ? 'conference_registration' : 'waiver_deadline',
-        current_cost_label: String(fd.get('current_cost_label') || '').trim() || 'Da verificare',
+        current_cost_label: String(fd.get('current_cost_label') || '').trim() || 'TBD',
         waiver_deadline: type === 'journal' ? paperDl : null,
       },
       rankings: {
@@ -670,9 +704,9 @@ document.addEventListener('submit', async (ev) => {
       topics,
       aims_scope: String(fd.get('aims_scope') || '').trim(),
       procedure_checklist: [
-        'Verificare CFP / Aims & Scope ufficiali',
-        'Controllare template e limiti di pagina',
-        'Caricare versione finale entro la scadenza',
+        'Verify official CFP / Aims & Scope',
+        'Check formatting template and page limits',
+        'Upload final version before the deadline',
       ],
       links: {
         homepage: cfpUrl,
@@ -687,7 +721,7 @@ document.addEventListener('submit', async (ev) => {
     };
     state.workspace.custom_venues.push(venue);
     state.venueModalOpen = false;
-    await saveWs(`Sede "${shortName}" aggiunta.`);
+    await saveWs(t('toasts.venueAdded', { name: shortName }));
     renderApp();
     return;
   }
@@ -726,7 +760,7 @@ document.addEventListener('submit', async (ev) => {
     };
     state.workspace.papers.unshift(paper);
     state.paperFormOpen = false;
-    await saveWs('Nuovo paper creato.');
+    await saveWs(t('toasts.paperCreated'));
     renderApp();
   }
 });
@@ -747,6 +781,11 @@ async function init() {
   try {
     const data = await loadInitialData();
     Object.assign(state, data, { loading: false });
+    if (!hasSavedLanguage()) {
+      setLanguage(state.workspace?.researcher_profile?.language || 'en');
+    } else {
+      setLanguage(getLanguage());
+    }
     if (state.workspace.papers.length > 0) {
       state.matcherState.targetPaperId = state.workspace.papers[0].id;
     }
