@@ -105,6 +105,7 @@ function buildCtx() {
     repoPath: state.repoPath,
     categories: state.categories,
     venues,
+    baseVenuesCount: state.baseVenues.length,
     archivedIds,
     workspace: state.workspace,
     verification: state.verification,
@@ -522,9 +523,46 @@ document.addEventListener('click', async (ev) => {
       showToast(t('toasts.backupDownloaded'));
       break;
     }
+    case 'start-blank-workspace': {
+      state.workspace.researcher_profile = state.workspace.researcher_profile || {};
+      state.workspace.researcher_profile.use_default_catalog = false;
+      const curDom = state.workspace.researcher_profile.research_domain || 'Robotics & AI';
+      if (curDom === 'Robotics & AI') {
+        state.workspace.researcher_profile.research_domain = 'Custom Domain';
+      }
+      state.workspace.papers = [];
+      state.workspace.archived_venues = [];
+      state.matcherState.selectedTopics = [];
+      state.matcherState.targetPaperId = '';
+      state.selectedVenueId = null;
+      await saveWs(t('toasts.blankStarted'));
+      renderApp();
+      break;
+    }
+    case 'enable-default-catalog': {
+      state.workspace.researcher_profile = state.workspace.researcher_profile || {};
+      state.workspace.researcher_profile.use_default_catalog = true;
+      await saveWs(t('toasts.starterEnabled'));
+      renderApp();
+      break;
+    }
+    case 'delete-custom-venue': {
+      const vid = btn.dataset.venueId;
+      state.workspace.custom_venues = (state.workspace.custom_venues || []).filter((v) => v.id !== vid);
+      state.workspace.archived_venues = (state.workspace.archived_venues || []).filter((x) => x.venue_id !== vid);
+      state.selectedVenueId = null;
+      await saveWs(t('toasts.customVenueDeleted'));
+      renderApp();
+      break;
+    }
     case 'reset-sample-workspace': {
+      const currentLang = getLanguage();
       const res = await fetch('./data/workspace.sample.json', { cache: 'no-store' });
       state.workspace = await res.json();
+      state.workspace.researcher_profile = state.workspace.researcher_profile || {};
+      state.workspace.researcher_profile.language = currentLang;
+      state.matcherState.selectedTopics = [];
+      state.matcherState.targetPaperId = state.workspace.papers[0]?.id || '';
       await saveWs(t('toasts.demoReset'));
       renderApp();
       break;
@@ -534,6 +572,14 @@ document.addEventListener('click', async (ev) => {
       if (el && navigator.clipboard) {
         await navigator.clipboard.writeText(el.textContent || '');
         showToast(t('toasts.mcpCopied'));
+      }
+      break;
+    }
+    case 'copy-mcp-prompt': {
+      const el = document.getElementById('mcp-domain-prompt');
+      if (el && navigator.clipboard) {
+        await navigator.clipboard.writeText(el.textContent || '');
+        showToast(t('toasts.promptCopied'));
       }
       break;
     }
@@ -617,6 +663,21 @@ document.addEventListener('change', async (ev) => {
     state.workspace.researcher_profile = state.workspace.researcher_profile || {};
     state.workspace.researcher_profile.default_lead_weeks = Math.max(2, Math.min(24, Number(el.value || 8)));
     await saveWs(t('toasts.leadUpdated'));
+    renderApp();
+    return;
+  }
+  if (el.dataset.change === 'set-research-domain') {
+    state.workspace.researcher_profile = state.workspace.researcher_profile || {};
+    state.workspace.researcher_profile.research_domain = el.value.trim() || 'Custom Domain';
+    await saveWs(t('toasts.domainUpdated'));
+    renderApp();
+    return;
+  }
+  if (el.dataset.action === 'toggle-default-catalog') {
+    state.workspace.researcher_profile = state.workspace.researcher_profile || {};
+    state.workspace.researcher_profile.use_default_catalog = el.checked;
+    state.matcherState.selectedTopics = [];
+    await saveWs(el.checked ? t('toasts.starterEnabled') : t('toasts.starterHidden'));
     renderApp();
     return;
   }

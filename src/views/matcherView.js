@@ -1,6 +1,7 @@
 import { t } from '../i18n/index.js';
 import {
-  TOPIC_PRESETS,
+  formatTopicLabel,
+  getDynamicTopicPresets,
   getOrientationPresets,
   highlightExcerpt,
   matchVenues,
@@ -35,6 +36,16 @@ export function renderMatcherView(ctx) {
 
   const papers = workspace.papers || [];
   const orientationPresets = getOrientationPresets();
+  const useDefaultCatalog = workspace?.researcher_profile?.use_default_catalog !== false;
+  const baseTopics = getDynamicTopicPresets(venues, archivedIds, 12);
+  const baseTopicIds = new Set(baseTopics.map((tp) => tp.id));
+  const extraSelected = (matcherState.selectedTopics || [])
+    .filter((id) => !baseTopicIds.has(id))
+    .map((id) => ({ id, label: formatTopicLabel(id), count: 0 }));
+  const dynamicTopics = [...baseTopics, ...extraSelected];
+  const queryPlaceholder = useDefaultCatalog
+    ? t('matcher.queryPlaceholder')
+    : t('matcher.queryPlaceholderGeneric');
 
   return `
     <div class="page-header">
@@ -55,18 +66,22 @@ export function renderMatcherView(ctx) {
             class="textarea"
             id="matcher-query"
             data-input="matcher-query"
-            placeholder="${escapeHtml(t('matcher.queryPlaceholder'))}"
+            placeholder="${escapeHtml(queryPlaceholder)}"
           >${escapeHtml(matcherState.query)}</textarea>
         </div>
 
         <div>
           <div class="field-label">${escapeHtml(t('matcher.quickTopics'))}</div>
-          <div class="chip-row">
-            ${TOPIC_PRESETS.map((tp) => {
-              const active = matcherState.selectedTopics.includes(tp.id);
-              return `<button type="button" class="chip ${active ? 'active' : ''}" data-action="toggle-topic-chip" data-topic="${escapeHtml(tp.id)}">${escapeHtml(tp.label)}</button>`;
-            }).join('')}
-          </div>
+          ${dynamicTopics.length === 0 ? `
+            <div class="row-sub">${escapeHtml(t('matcher.noTopicsHint'))}</div>
+          ` : `
+            <div class="chip-row">
+              ${dynamicTopics.map((tp) => {
+                const active = matcherState.selectedTopics.includes(tp.id);
+                return `<button type="button" class="chip ${active ? 'active' : ''}" data-action="toggle-topic-chip" data-topic="${escapeHtml(tp.id)}">${escapeHtml(tp.label)}</button>`;
+              }).join('')}
+            </div>
+          `}
         </div>
 
         <div>

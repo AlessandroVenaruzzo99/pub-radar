@@ -23,6 +23,21 @@ Live web demo (zero install, browser `localStorage`): **https://alessandrovenaru
 
 ---
 
+## Using PubRadar for Any Research Field
+
+PubRadar ships with a verified **Robotics & AI** starter pack (54 venues) so you can explore every feature right away — and it is built to adapt to **any academic discipline** (Bioinformatics, Physics, Medicine, Cybersecurity, Economics, NLP, Materials Science, etc.):
+
+1. **Via the UI (manual, zero AI required)**:
+   - Open **Sync & MCP → Research Domain & Starter Catalog** and click **Start blank (New domain)**.
+   - The Robotics & AI starter pack is hidden cleanly (your Archive stays empty), demo papers are cleared, and your custom domain label is saved.
+   - Add your own conferences and APC-free journals with **+ Add Venue** — **Quick Topics** in Smart Matcher regenerate automatically from your active venues' tags!
+2. **Via any MCP-compatible AI Assistant (recommended)**:
+   - Connect PubRadar to Antigravity or Claude Desktop / Cowork (see below).
+   - Paste the built-in onboarding prompt from **Sync & MCP** (or simply say: *"I work on Bioinformatics: switch PubRadar to my domain, search for verified top conferences and APC-free journals, and load them"*).
+   - The AI assistant uses `configure_workspace_domain` and `batch_upsert_custom_venues` to populate your workspace directly — zero manual JSON editing.
+
+---
+
 ## Best Way to Install on Your Desktop
 
 **Do you need a Python `venv`, `conda` env, or Docker?**
@@ -62,9 +77,9 @@ Personal data is saved in `data/workspace.local.json` (gitignored), so `git pull
 
 ## Connecting PubRadar to Antigravity & Claude Desktop / Cowork
 
-PubRadar ships a zero-dependency **Stdio JSON-RPC 2.0 MCP Server** (`mcp/server.py`) supporting both newline-delimited JSON and `Content-Length` framing, exposing **10 native tools**:
+PubRadar ships a zero-dependency **Stdio JSON-RPC 2.0 MCP Server** (`mcp/server.py`) supporting both newline-delimited JSON and `Content-Length` framing, exposing **14 native tools**:
 
-`search_and_match_venues`, `list_venues`, `get_venue_details`, `archive_venue`, `restore_venue`, `list_papers`, `upsert_paper`, `save_ai_paper_evaluation`, `export_active_ics`, `get_verification_status`.
+`search_and_match_venues`, `list_venues`, `get_venue_details`, `upsert_custom_venue`, `batch_upsert_custom_venues`, `delete_custom_venue`, `configure_workspace_domain`, `archive_venue`, `restore_venue`, `list_papers`, `upsert_paper`, `save_ai_paper_evaluation`, `export_active_ics`, `get_verification_status`.
 
 ### How Antigravity Connects & Where It Appears
 
@@ -78,7 +93,7 @@ Antigravity supports two ways to register PubRadar:
    Installs `~/.gemini/config/plugins/pub-radar/` containing:
    - `plugin.json` (plugin manifest)
    - `mcp_config.json` (auto-configured absolute path to `mcp/server.py`)
-   - `skills/pub-radar/SKILL.md` (submission-strategist workflow skill)
+   - `skills/pub-radar/SKILL.md` (multi-domain onboarding & submission-strategist workflow skill)
 
    It appears directly under **Plugins > Installed** as a toggleable bundle (you can turn it on/off anytime).
 
@@ -100,8 +115,8 @@ Use `--dry-run` to preview changes or `--uninstall` to remove cleanly. See also 
 ### How MCP Works at Runtime
 
 1. Antigravity spawns `python3 /ABSOLUTE/PATH/TO/pub-radar/mcp/server.py` as a local Stdio child process.
-2. On startup, Antigravity performs **Tool Discovery** (`tools/list`) and automatically injects all 10 tools into the agent's toolset.
-3. When you upload a PDF/LaTeX or ask where to submit a paper, the agent calls `search_and_match_venues`, `get_venue_details`, `upsert_paper`, and `save_ai_paper_evaluation` directly over stdin/stdout — writing results to `data/workspace.local.json`, immediately visible inside your PubRadar desktop app.
+2. On startup, Antigravity performs **Tool Discovery** (`tools/list`) and automatically injects all 14 tools into the agent's toolset.
+3. When you switch research domains, upload a PDF/LaTeX, or ask where to submit a paper, the agent calls `configure_workspace_domain`, `batch_upsert_custom_venues`, `search_and_match_venues`, `get_venue_details`, `upsert_paper`, and `save_ai_paper_evaluation` directly over stdin/stdout — writing results to `data/workspace.local.json`, immediately visible inside your PubRadar desktop app.
 
 ---
 
@@ -113,6 +128,14 @@ python3 scripts/pubradar_cli.py match \
   --query "bio-inspired impedance control for industrial peg-in-hole" \
   --theoretical 40 --applied 85 --industrial 80
 
+# Switch to a new research domain (hide starter pack cleanly)
+python3 scripts/pubradar_cli.py domain-config \
+  --domain "Bioinformatics" --use-default-catalog false --clear-papers
+
+# Add / update or delete a custom venue
+python3 scripts/pubradar_cli.py venue-upsert --json '{"short_name":"ISMB 2027","name":"Intelligent Systems for Molecular Biology 2027","type":"conference","topics":["bioinformatics","genomics"]}'
+python3 scripts/pubradar_cli.py venue-delete custom-ismb-2027
+
 # Archive / Restore a venue
 python3 scripts/pubradar_cli.py archive aim-2027 --reason "Out of scope"
 python3 scripts/pubradar_cli.py restore aim-2027
@@ -120,7 +143,7 @@ python3 scripts/pubradar_cli.py restore aim-2027
 # Export RFC-5545 .ics (archived venues automatically excluded)
 python3 scripts/pubradar_cli.py export-ics --out pubradar-active.ics
 
-# Dry-run official URL verifier
+# Dry-run official URL verifier (checks base + custom venues; pass --only-base for CI)
 python3 scripts/verify_venues.py --dry-run --limit 5
 ```
 
@@ -144,11 +167,11 @@ pub-radar/
 │   └── verification_report.json     # Weekly report updated by GitHub Actions
 ├── scripts/
 │   ├── matcher_engine.py            # BM25 + English synonyms + Cosine T/A/I + Cascade + ICS
-│   ├── verify_venues.py             # Concurrent HTTP verifier (Python stdlib)
-│   ├── pubradar_cli.py              # Full CLI
+│   ├── verify_venues.py             # Concurrent HTTP verifier (Python stdlib, supports custom venues)
+│   ├── pubradar_cli.py              # Full CLI (matching, domain config, custom venues, papers, ICS)
 │   └── setup_antigravity.py         # Automated Plugin / MCP / Claude Desktop installer
 ├── mcp/
-│   ├── server.py                    # Zero-dependency Stdio MCP server (10 tools)
+│   ├── server.py                    # Zero-dependency Stdio MCP server (14 tools)
 │   └── mcp_config.example.json      # Reference snippets for Antigravity & Claude Desktop/Cowork
 ├── server/local_server.mjs          # Zero-dependency Node desktop server (dist + /api/*)
 ├── src/

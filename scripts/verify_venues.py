@@ -153,10 +153,33 @@ def main() -> int:
     parser.add_argument("--dry-run", action="store_true", help="Print report without writing files.")
     parser.add_argument("--out", type=str, default=str(REPORT_PATH), help="Output report JSON path.")
     parser.add_argument("--workers", type=int, default=6, help="Concurrent HTTP workers.")
+    parser.add_argument("--only-base", action="store_true", help="Check only bundled data/venues.json entries.")
     args = parser.parse_args()
 
     data = json.loads(VENUES_PATH.read_text(encoding="utf-8"))
-    venues: list[dict[str, Any]] = data["venues"]
+    local_ws_path = ROOT / "data" / "workspace.local.json"
+    local_ws: dict[str, Any] | None = None
+    if not args.only_base and local_ws_path.exists():
+        try:
+            local_ws = json.loads(local_ws_path.read_text(encoding="utf-8"))
+        except Exception:  # noqa: BLE001
+            local_ws = None
+
+    use_default = True
+    if local_ws is not None:
+        use_default = local_ws.get("researcher_profile", {}).get("use_default_catalog", True) is not False
+
+    by_id: dict[str, dict[str, Any]] = {}
+    if use_default:
+        for v in data["venues"]:
+            if v.get("id"):
+                by_id[v["id"]] = v
+    if local_ws is not None:
+        for cv in local_ws.get("custom_venues", []):
+            if cv.get("id"):
+                by_id[cv["id"]] = cv
+
+    venues: list[dict[str, Any]] = list(by_id.values())
     if args.venue:
         venues = [v for v in venues if v["id"] == args.venue]
     if args.limit and args.limit > 0:
@@ -203,6 +226,17 @@ def main() -> int:
     if updated_count > 0:
         data["updated_at"] = today.isoformat()
         VENUES_PATH.write_text(json.dumps(data, ensure_ascii=False, indent=2) + "\n", encoding="utf-8")
+
+    if local_ws is not None:
+        custom_updated = 0
+        for cv in local_ws.get("custom_venues", []):
+            it = item_map.get(cv.get("id"))
+            if it and it["status"] in {"ok", "urgent", "warning"} and it["http_status"] and it["http_status"] < 400:
+                cv.setdefault("verification", {})["last_verified"] = today.isoformat()
+                custom_updated += 1
+        if custom_updated > 0:
+            local_ws_path.write_text(json.dumps(local_ws, ensure_ascii=False, indent=2) + "\n", encoding="utf-8")
+            updated_count += custom_updated
 
     print(f"Verification complete: {summary} | Updated {updated_count} venue timestamps.")
     return 0

@@ -179,9 +179,12 @@ export function renderVenueDrawer(venue, ctx) {
             <button class="btn btn-sm" data-action="export-single-ics" data-venue-id="${escapeHtml(venue.id)}">${escapeHtml(t('common.exportSingleIcs'))}</button>
             <button class="btn btn-sm" data-action="use-venue-in-matcher" data-venue-id="${escapeHtml(venue.id)}">${escapeHtml(t('drawer.useInMatcher'))}</button>
           </div>
-          ${isArchived
-            ? `<button class="btn btn-sm btn-primary" data-action="restore-venue" data-venue-id="${escapeHtml(venue.id)}">${escapeHtml(t('drawer.restoreVenue'))}</button>`
-            : `<button class="btn btn-sm btn-danger" data-action="archive-venue" data-venue-id="${escapeHtml(venue.id)}">${escapeHtml(t('drawer.archiveVenue'))}</button>`}
+          <div style="display:flex; gap:8px; flex-wrap:wrap;">
+            ${venue.custom ? `<button class="btn btn-sm btn-danger" data-action="delete-custom-venue" data-venue-id="${escapeHtml(venue.id)}">${escapeHtml(t('drawer.deleteCustomVenue'))}</button>` : ''}
+            ${isArchived
+              ? `<button class="btn btn-sm btn-primary" data-action="restore-venue" data-venue-id="${escapeHtml(venue.id)}">${escapeHtml(t('drawer.restoreVenue'))}</button>`
+              : `<button class="btn btn-sm btn-danger" data-action="archive-venue" data-venue-id="${escapeHtml(venue.id)}">${escapeHtml(t('drawer.archiveVenue'))}</button>`}
+          </div>
         </div>
       </aside>
     </div>

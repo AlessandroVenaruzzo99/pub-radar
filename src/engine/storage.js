@@ -103,15 +103,19 @@ export async function runServerVerify(opts = {}) {
 }
 
 export function getMergedVenues(baseVenues, workspace) {
-  const seen = new Set(baseVenues.map((v) => v.id));
-  const merged = [...baseVenues];
-  for (const cv of workspace.custom_venues || []) {
-    if (cv?.id && !seen.has(cv.id)) {
-      merged.push(cv);
-      seen.add(cv.id);
+  const useDefault = workspace?.researcher_profile?.use_default_catalog !== false;
+  const byId = new Map();
+  if (useDefault) {
+    for (const v of baseVenues) {
+      if (v?.id) byId.set(v.id, v);
     }
   }
-  return merged;
+  for (const cv of workspace?.custom_venues || []) {
+    if (cv?.id) {
+      byId.set(cv.id, { ...cv, custom: true });
+    }
+  }
+  return [...byId.values()];
 }
 
 export function getArchivedIdSet(workspace) {

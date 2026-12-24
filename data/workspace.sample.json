@@ -4,6 +4,8 @@
     "name": "Sample Researcher",
     "affiliation": "University / Industrial Research Lab",
     "institution_email_domain": "university.edu",
+    "research_domain": "Robotics & AI",
+    "use_default_catalog": true,
     "language": "en",
     "crui_care_enabled": true,
     "default_lead_weeks": 8,

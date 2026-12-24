@@ -38,6 +38,8 @@ def load_workspace(workspace_path: Path = LOCAL_WORKSPACE_PATH) -> dict[str, Any
                 "researcher_profile": {
                     "name": "Researcher",
                     "affiliation": "",
+                    "research_domain": "Robotics & AI",
+                    "use_default_catalog": True,
                     "crui_care_enabled": False,
                     "default_lead_weeks": 8,
                     "default_reminder_minutes": 30,
@@ -70,14 +72,21 @@ def get_archived_map(workspace: dict[str, Any]) -> dict[str, dict[str, Any]]:
 
 def get_all_venues(workspace: dict[str, Any] | None = None) -> tuple[list[dict[str, Any]], list[dict[str, Any]]]:
     data = json.loads(VENUES_PATH.read_text(encoding="utf-8"))
-    venues = list(data.get("venues", []))
+    use_default = True
+    if workspace is not None:
+        use_default = workspace.get("researcher_profile", {}).get("use_default_catalog", True) is not False
+    by_id: dict[str, dict[str, Any]] = {}
+    if use_default:
+        for v in data.get("venues", []):
+            if v.get("id"):
+                by_id[v["id"]] = v
     if workspace:
-        existing_ids = {v["id"] for v in venues}
         for cv in workspace.get("custom_venues", []):
-            if cv.get("id") and cv["id"] not in existing_ids:
-                venues.append(cv)
-                existing_ids.add(cv["id"])
-    return data.get("categories", []), venues
+            if cv.get("id"):
+                item = dict(cv)
+                item["custom"] = True
+                by_id[item["id"]] = item
+    return data.get("categories", []), list(by_id.values())
 
 
 def load_verification_report() -> dict[str, Any]:
@@ -117,6 +126,281 @@ def restore_venue_by_id(venue_id: str, workspace_path: Path = LOCAL_WORKSPACE_PA
     ws["archived_venues"] = new_list
     save_workspace(ws, workspace_path)
     return {"status": "restored" if removed else "not_archived", "venue_id": venue_id, "archived_count": len(new_list)}
+
+
+DEFAULT_CHECKLIST = [
+    "Verify official CFP / Aims & Scope",
+    "Check formatting template and page limits",
+    "Upload final version before the deadline",
+]
+
+
+def _slugify(text: str) -> str:
+    cleaned = "".join(ch if ch.isalnum() else "-" for ch in str(text or "").lower())
+    parts = [p for p in cleaned.split("-") if p]
+    return "-".join(parts)[:40]
+
+
+def _normalize_custom_venue(payload: dict[str, Any]) -> dict[str, Any]:
+    short_name = str(payload.get("short_name") or "").strip()
+    name = str(payload.get("name") or "").strip()
+    if not short_name or not name:
+        raise ValueError("Custom venue requires both 'short_name' and 'name'.")
+
+    raw_id = str(payload.get("id") or "").strip()
+    vid = raw_id if raw_id else f"custom-{_slugify(short_name) or 'venue'}"
+
+    vtype = str(payload.get("type") or "conference").strip()
+    if vtype not in {"conference", "journal"}:
+        raise ValueError("Venue 'type' must be 'conference' or 'journal'.")
+
+    default_cat = "conference" if vtype == "conference" else "diamond_oa"
+    category = str(payload.get("category") or default_cat).strip()
+    valid_cats = {
+        "conference",
+        "apc_waiver_indexed",
+        "apc_waiver_emerging",
+        "diamond_oa",
+        "crui_subscription",
+        "anti_trap",
+    }
+    if category not in valid_cats:
+        category = default_cat
+
+    dl_in = payload.get("deadlines") if isinstance(payload.get("deadlines"), dict) else {}
+    paper_dl = payload.get("paper_deadline") if "paper_deadline" in payload else dl_in.get("paper")
+    abstract_dl = payload.get("abstract_deadline") if "abstract_deadline" in payload else dl_in.get("abstract")
+    paper_dl = str(paper_dl).strip() if paper_dl else None
+    abstract_dl = str(abstract_dl).strip() if abstract_dl else None
+    is_tbd = bool(payload.get("is_tbd") if "is_tbd" in payload else dl_in.get("is_tbd", False))
+    deadline_note = str(payload.get("deadline_note") if "deadline_note" in payload else dl_in.get("deadline_note", "")).strip()
+
+    apc_in = payload.get("apc") if isinstance(payload.get("apc"), dict) else {}
+    default_apc_model = (
+        "conference_registration" if vtype == "conference"
+        else "waiver_deadline" if category in {"apc_waiver_indexed", "apc_waiver_emerging"}
+        else "diamond_oa" if category == "diamond_oa"
+        else "crui_care"
+    )
+    apc_model = str(payload.get("apc_model") or apc_in.get("model") or default_apc_model).strip()
+    current_cost_label = str(
+        payload.get("current_cost_label") if "current_cost_label" in payload else apc_in.get("current_cost_label", "TBD")
+    ).strip() or "TBD"
+    waiver_dl = payload.get("waiver_deadline") if "waiver_deadline" in payload else apc_in.get("waiver_deadline")
+    waiver_dl = str(waiver_dl).strip() if waiver_dl else (paper_dl if apc_model == "waiver_deadline" else None)
+
+    rank_in = payload.get("rankings") if isinstance(payload.get("rankings"), dict) else {}
+    tier_raw = payload.get("tier") if "tier" in payload else rank_in.get("tier", 2)
+    tier = max(1, min(3, int(tier_raw)))
+    indexed_scopus = bool(payload.get("indexed_scopus") if "indexed_scopus" in payload else rank_in.get("indexed_scopus", False))
+    indexed_wos = bool(payload.get("indexed_wos") if "indexed_wos" in payload else rank_in.get("indexed_wos", False))
+    indexed_doaj = bool(payload.get("indexed_doaj") if "indexed_doaj" in payload else rank_in.get("indexed_doaj", False))
+    community_label = str(
+        payload.get("community_label") if "community_label" in payload else rank_in.get("community_label", f"Tier {tier}")
+    ).strip() or f"Tier {tier}"
+    rankings: dict[str, Any] = {
+        **rank_in,
+        "tier": tier,
+        "indexed_scopus": indexed_scopus,
+        "indexed_wos": indexed_wos,
+        "indexed_doaj": indexed_doaj,
+        "community_label": community_label,
+    }
+    for opt_k in ("jcr_quartile", "scopus_quartile", "icore_2026"):
+        if opt_k in payload and payload[opt_k] is not None:
+            rankings[opt_k] = str(payload[opt_k]).strip()
+
+    orient_in = payload.get("orientation") if isinstance(payload.get("orientation"), dict) else {}
+    orientation = {
+        "theoretical": max(0, min(100, float(orient_in.get("theoretical", 50)))),
+        "applied": max(0, min(100, float(orient_in.get("applied", 80)))),
+        "industrial": max(0, min(100, float(orient_in.get("industrial", 40)))),
+    }
+
+    selectivity = str(payload.get("selectivity") or "high").strip()
+    if selectivity not in {"very_high", "high", "medium_high", "medium"}:
+        selectivity = "high"
+
+    ar_in = payload.get("acceptance_rate") if isinstance(payload.get("acceptance_rate"), dict) else {}
+    raw_pct = ar_in.get("pct")
+    pct: float | None = None
+    if isinstance(raw_pct, (int, float)) and not isinstance(raw_pct, bool) and 0 < float(raw_pct) <= 100:
+        pct = float(raw_pct)
+    verified = bool(ar_in.get("verified", pct is not None)) if pct is not None else False
+    exact = bool(ar_in.get("exact", verified)) if (verified and pct is not None) else False
+    as_of = str(ar_in.get("as_of") or ar_in.get("year") or "").strip() or (today_iso() if verified else None)
+    year = str(ar_in.get("year") or (as_of[:4] if as_of else "")).strip() or None
+    acceptance_rate = {
+        "pct": pct,
+        "display": str(ar_in.get("display")).strip() if ar_in.get("display") else (f"{pct:g}%" if pct is not None else None),
+        "year": year,
+        "as_of": as_of,
+        "basis": str(ar_in.get("basis") or ("Verified primary source" if verified else "Not officially published")).strip(),
+        "source_url": str(ar_in.get("source_url")).strip() if ar_in.get("source_url") else None,
+        "verified": verified,
+        "exact": exact,
+    }
+
+    raw_topics = payload.get("topics")
+    if isinstance(raw_topics, str):
+        topics = [t.strip().lower() for t in raw_topics.split(",") if t.strip()]
+    elif isinstance(raw_topics, list):
+        topics = [str(t).strip().lower() for t in raw_topics if str(t).strip()]
+    else:
+        topics = []
+
+    raw_checklist = payload.get("procedure_checklist")
+    if isinstance(raw_checklist, list) and any(str(x).strip() for x in raw_checklist):
+        procedure_checklist = [str(x).strip() for x in raw_checklist if str(x).strip()]
+    else:
+        procedure_checklist = list(DEFAULT_CHECKLIST)
+
+    links_in = payload.get("links") if isinstance(payload.get("links"), dict) else {}
+    homepage = str(links_in.get("homepage") or payload.get("url") or "").strip()
+    cfp_or_scope = str(links_in.get("cfp_or_scope") or homepage).strip()
+    guidelines = str(links_in.get("guidelines_or_apc") or homepage).strip()
+    indexing_url = str(links_in.get("indexing") or "").strip()
+    links: dict[str, Any] = {
+        "homepage": homepage,
+        "cfp_or_scope": cfp_or_scope,
+        "guidelines_or_apc": guidelines,
+    }
+    if indexing_url:
+        links["indexing"] = indexing_url
+
+    ver_in = payload.get("verification") if isinstance(payload.get("verification"), dict) else {}
+    verify_url = str(payload.get("verify_url") or ver_in.get("verify_url") or cfp_or_scope or homepage).strip()
+    expected_patterns = payload.get("expected_patterns") if isinstance(payload.get("expected_patterns"), list) else ver_in.get("expected_patterns", [])
+    warning = str(payload.get("warning") if "warning" in payload else ver_in.get("warning", "")).strip()
+    ver_status = str(ver_in.get("status") or ("warning" if warning or category == "anti_trap" else "ok")).strip()
+    verification = {
+        "last_verified": str(ver_in.get("last_verified") or today_iso()).strip(),
+        "status": ver_status,
+        "verify_url": verify_url,
+        "expected_patterns": [str(p) for p in expected_patterns if str(p).strip()],
+        "warning": warning,
+    }
+
+    return {
+        "id": vid,
+        "custom": True,
+        "name": name,
+        "short_name": short_name,
+        "type": vtype,
+        "category": category,
+        "publisher": str(payload.get("publisher") or "Custom entry").strip(),
+        "location": str(payload.get("location")).strip() if payload.get("location") else None,
+        "event_dates": str(payload.get("event_dates")).strip() if payload.get("event_dates") else None,
+        "deadlines": {
+            "abstract": abstract_dl,
+            "paper": paper_dl,
+            "is_tbd": is_tbd,
+            "deadline_note": deadline_note,
+        },
+        "apc": {
+            "model": apc_model,
+            "current_cost_label": current_cost_label,
+            "waiver_deadline": waiver_dl,
+        },
+        "rankings": rankings,
+        "orientation": orientation,
+        "selectivity": selectivity,
+        "acceptance_rate": acceptance_rate,
+        "topics": topics,
+        "aims_scope": str(payload.get("aims_scope") or "").strip(),
+        "procedure_checklist": procedure_checklist,
+        "links": links,
+        "verification": verification,
+    }
+
+
+def upsert_custom_venue_record(payload: dict[str, Any], workspace_path: Path = LOCAL_WORKSPACE_PATH) -> dict[str, Any]:
+    venue = _normalize_custom_venue(payload)
+    ws = load_workspace(workspace_path)
+    custom_list = ws.setdefault("custom_venues", [])
+    idx = next((i for i, item in enumerate(custom_list) if item.get("id") == venue["id"]), None)
+    if idx is not None:
+        custom_list[idx] = venue
+        status = "updated"
+    else:
+        custom_list.append(venue)
+        status = "created"
+    save_workspace(ws, workspace_path)
+    return {"status": status, "venue": venue, "custom_venues_count": len(custom_list)}
+
+
+def batch_upsert_custom_venues_records(venues_list: list[dict[str, Any]], workspace_path: Path = LOCAL_WORKSPACE_PATH) -> dict[str, Any]:
+    if not isinstance(venues_list, list) or len(venues_list) == 0:
+        raise ValueError("'venues' must be a non-empty array of venue objects.")
+    normalized = [_normalize_custom_venue(item) for item in venues_list]
+    ws = load_workspace(workspace_path)
+    custom_list = ws.setdefault("custom_venues", [])
+    created: list[str] = []
+    updated: list[str] = []
+    for venue in normalized:
+        idx = next((i for i, item in enumerate(custom_list) if item.get("id") == venue["id"]), None)
+        if idx is not None:
+            custom_list[idx] = venue
+            updated.append(venue["id"])
+        else:
+            custom_list.append(venue)
+            created.append(venue["id"])
+    save_workspace(ws, workspace_path)
+    return {
+        "status": "ok",
+        "count": len(normalized),
+        "created": created,
+        "updated": updated,
+        "custom_venues_count": len(custom_list),
+    }
+
+
+def delete_custom_venue_by_id(venue_id: str, workspace_path: Path = LOCAL_WORKSPACE_PATH) -> dict[str, Any]:
+    ws = load_workspace(workspace_path)
+    custom_list = ws.get("custom_venues", [])
+    new_custom = [item for item in custom_list if item.get("id") != venue_id]
+    if len(new_custom) == len(custom_list):
+        raise ValueError(f"Custom venue not found: {venue_id}")
+    ws["custom_venues"] = new_custom
+    ws["archived_venues"] = [
+        e for e in ws.get("archived_venues", [])
+        if (e if isinstance(e, str) else e.get("venue_id")) != venue_id
+    ]
+    save_workspace(ws, workspace_path)
+    return {"status": "deleted", "venue_id": venue_id, "custom_venues_count": len(new_custom)}
+
+
+def configure_workspace_domain_record(payload: dict[str, Any], workspace_path: Path = LOCAL_WORKSPACE_PATH) -> dict[str, Any]:
+    ws = load_workspace(workspace_path)
+    profile = ws.setdefault("researcher_profile", {})
+    if payload.get("research_domain") is not None:
+        profile["research_domain"] = str(payload["research_domain"]).strip() or "Custom Domain"
+    if payload.get("use_default_catalog") is not None:
+        profile["use_default_catalog"] = bool(payload["use_default_catalog"])
+    if payload.get("name") is not None:
+        profile["name"] = str(payload["name"]).strip()
+    if payload.get("affiliation") is not None:
+        profile["affiliation"] = str(payload["affiliation"]).strip()
+    if payload.get("default_lead_weeks") is not None:
+        profile["default_lead_weeks"] = max(2, min(24, int(payload["default_lead_weeks"])))
+
+    if payload.get("clear_papers"):
+        ws["papers"] = []
+    if payload.get("clear_archived"):
+        ws["archived_venues"] = []
+    if payload.get("clear_custom_venues"):
+        ws["custom_venues"] = []
+
+    save_workspace(ws, workspace_path)
+    _, merged = get_all_venues(ws)
+    return {
+        "status": "configured",
+        "researcher_profile": profile,
+        "active_venues_count": len(merged),
+        "custom_venues_count": len(ws.get("custom_venues", [])),
+        "papers_count": len(ws.get("papers", [])),
+        "archived_count": len(ws.get("archived_venues", [])),
+    }
 
 
 def upsert_paper_record(payload: dict[str, Any], workspace_path: Path = LOCAL_WORKSPACE_PATH) -> dict[str, Any]:
@@ -278,6 +562,20 @@ def build_parser() -> argparse.ArgumentParser:
     p_res = sub.add_parser("restore", help="Restore an archived venue")
     p_res.add_argument("venue_id")
 
+    p_vu = sub.add_parser("venue-upsert", help="Create or update a custom venue from JSON string or file")
+    p_vu.add_argument("--json", dest="json_str", default="")
+    p_vu.add_argument("--file", dest="json_file", default="")
+
+    p_vd = sub.add_parser("venue-delete", help="Permanently delete a custom venue")
+    p_vd.add_argument("venue_id")
+
+    p_dom = sub.add_parser("domain-config", help="Configure workspace research domain and default starter catalog")
+    p_dom.add_argument("--domain", default=None, help="Active research domain label")
+    p_dom.add_argument("--use-default-catalog", choices=["true", "false"], default=None)
+    p_dom.add_argument("--clear-papers", action="store_true")
+    p_dom.add_argument("--clear-archived", action="store_true")
+    p_dom.add_argument("--clear-custom-venues", action="store_true")
+
     sub.add_parser("paper-list", help="List saved papers in local workspace")
 
     p_up = sub.add_parser("paper-upsert", help="Create or update a paper from JSON string or file")
@@ -390,6 +688,35 @@ def main() -> int:
 
     if args.command == "restore":
         print(json.dumps(restore_venue_by_id(args.venue_id), ensure_ascii=False, indent=2))
+        return 0
+
+    if args.command == "venue-upsert":
+        raw = Path(args.json_file).read_text(encoding="utf-8") if args.json_file else args.json_str
+        if not raw:
+            print(json.dumps({"error": "Specify --json or --file"}), file=sys.stderr)
+            return 1
+        payload = json.loads(raw)
+        if isinstance(payload, list):
+            print(json.dumps(batch_upsert_custom_venues_records(payload), ensure_ascii=False, indent=2))
+        else:
+            print(json.dumps(upsert_custom_venue_record(payload), ensure_ascii=False, indent=2))
+        return 0
+
+    if args.command == "venue-delete":
+        print(json.dumps(delete_custom_venue_by_id(args.venue_id), ensure_ascii=False, indent=2))
+        return 0
+
+    if args.command == "domain-config":
+        cfg: dict[str, Any] = {
+            "clear_papers": args.clear_papers,
+            "clear_archived": args.clear_archived,
+            "clear_custom_venues": args.clear_custom_venues,
+        }
+        if args.domain is not None:
+            cfg["research_domain"] = args.domain
+        if args.use_default_catalog is not None:
+            cfg["use_default_catalog"] = args.use_default_catalog == "true"
+        print(json.dumps(configure_workspace_domain_record(cfg), ensure_ascii=False, indent=2))
         return 0
 
     if args.command == "paper-list":

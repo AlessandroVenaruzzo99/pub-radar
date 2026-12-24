@@ -22,21 +22,98 @@ from matcher_engine import compute_milestones, export_ics, match_venues  # noqa:
 from pubradar_cli import (  # noqa: E402
     _compact_match,
     archive_venue_by_id,
+    batch_upsert_custom_venues_records,
+    configure_workspace_domain_record,
+    delete_custom_venue_by_id,
     get_all_venues,
     get_archived_map,
     load_verification_report,
     load_workspace,
     restore_venue_by_id,
     save_ai_evaluation,
+    upsert_custom_venue_record,
     upsert_paper_record,
 )
 
 SERVER_INFO = {
     "name": "pub-radar",
-    "version": "1.0.0",
+    "version": "1.2.0",
 }
 
 PROTOCOL_VERSION = "2024-11-05"
+
+VENUE_OBJECT_SCHEMA: dict[str, Any] = {
+    "type": "object",
+    "properties": {
+        "id": {"type": "string", "description": "Optional stable ID (auto-slugged from short_name if omitted)."},
+        "short_name": {"type": "string", "description": "Short label, e.g. 'ISMB 2027' or 'GigaScience'."},
+        "name": {"type": "string", "description": "Full official conference or journal name."},
+        "type": {"type": "string", "enum": ["conference", "journal"]},
+        "category": {
+            "type": "string",
+            "enum": ["conference", "apc_waiver_indexed", "apc_waiver_emerging", "diamond_oa", "crui_subscription", "anti_trap"],
+        },
+        "publisher": {"type": "string"},
+        "location": {"type": "string"},
+        "event_dates": {"type": "string"},
+        "paper_deadline": {"type": "string", "description": "YYYY-MM-DD or null for rolling journals."},
+        "abstract_deadline": {"type": "string"},
+        "is_tbd": {"type": "boolean"},
+        "deadline_note": {"type": "string"},
+        "apc_model": {
+            "type": "string",
+            "enum": ["conference_registration", "waiver_deadline", "diamond_oa", "subscription_free", "crui_care", "paid_oa"],
+        },
+        "current_cost_label": {"type": "string", "description": "e.g. 'Diamond OA — USD 0' or 'Waived until 2027-06-30'."},
+        "waiver_deadline": {"type": "string"},
+        "tier": {"type": "integer", "minimum": 1, "maximum": 3},
+        "community_label": {"type": "string", "description": "e.g. 'ICORE A* / JCR Q1'."},
+        "indexed_scopus": {"type": "boolean"},
+        "indexed_wos": {"type": "boolean"},
+        "indexed_doaj": {"type": "boolean"},
+        "jcr_quartile": {"type": "string"},
+        "scopus_quartile": {"type": "string"},
+        "icore_2026": {"type": "string"},
+        "orientation": {
+            "type": "object",
+            "properties": {
+                "theoretical": {"type": "number", "minimum": 0, "maximum": 100},
+                "applied": {"type": "number", "minimum": 0, "maximum": 100},
+                "industrial": {"type": "number", "minimum": 0, "maximum": 100},
+            },
+        },
+        "selectivity": {"type": "string", "enum": ["very_high", "high", "medium_high", "medium"]},
+        "acceptance_rate": {
+            "type": "object",
+            "properties": {
+                "pct": {"type": ["number", "null"]},
+                "display": {"type": ["string", "null"]},
+                "year": {"type": ["string", "null"]},
+                "as_of": {"type": ["string", "null"]},
+                "basis": {"type": "string"},
+                "source_url": {"type": ["string", "null"]},
+                "verified": {"type": "boolean"},
+                "exact": {"type": "boolean"},
+            },
+        },
+        "topics": {"type": "array", "items": {"type": "string"}, "description": "Lowercase tags used for matching & dynamic Quick Topics."},
+        "aims_scope": {"type": "string", "description": "Official Aims & Scope or CFP summary used by BM25 Smart Matcher."},
+        "procedure_checklist": {"type": "array", "items": {"type": "string"}},
+        "links": {
+            "type": "object",
+            "properties": {
+                "homepage": {"type": "string"},
+                "cfp_or_scope": {"type": "string"},
+                "guidelines_or_apc": {"type": "string"},
+                "indexing": {"type": "string"},
+            },
+        },
+        "verify_url": {"type": "string"},
+        "expected_patterns": {"type": "array", "items": {"type": "string"}},
+        "warning": {"type": "string"},
+    },
+    "required": ["short_name", "name", "type"],
+}
 
 TOOLS: list[dict[str, Any]] = [
     {
@@ -86,9 +163,57 @@ TOOLS: list[dict[str, Any]] = [
         "inputSchema": {
             "type": "object",
             "properties": {
-                "venue_id": {"type": "string", "description": "PubRadar venue ID (e.g., iros-2027, birob, corl-2027)."},
+                "venue_id": {"type": "string", "description": "PubRadar venue ID (e.g., iros-2027, birob, corl-2027, or custom-*)."},
             },
             "required": ["venue_id"],
+        },
+    },
+    {
+        "name": "upsert_custom_venue",
+        "description": "Create or update a verified conference or journal in the user's local PubRadar workspace (custom_venues), immediately making it available in Smart Matcher, Overview, dynamic Quick Topics, and .ics export.",
+        "inputSchema": VENUE_OBJECT_SCHEMA,
+    },
+    {
+        "name": "batch_upsert_custom_venues",
+        "description": "Bulk create or update multiple verified conferences and journals in one atomic write — ideal for onboarding PubRadar to a new research domain.",
+        "inputSchema": {
+            "type": "object",
+            "properties": {
+                "venues": {
+                    "type": "array",
+                    "items": VENUE_OBJECT_SCHEMA,
+                    "description": "Non-empty list of verified venue objects to create or update.",
+                },
+            },
+            "required": ["venues"],
+        },
+    },
+    {
+        "name": "delete_custom_venue",
+        "description": "Permanently delete a custom venue from custom_venues in the local PubRadar workspace.",
+        "inputSchema": {
+            "type": "object",
+            "properties": {
+                "venue_id": {"type": "string", "description": "ID of the custom venue to delete permanently."},
+            },
+            "required": ["venue_id"],
+        },
+    },
+    {
+        "name": "configure_workspace_domain",
+        "description": "Configure the researcher's active research domain, toggle the bundled Robotics & AI starter pack (use_default_catalog: false hides it cleanly without cluttering Archive), and optionally clear demo papers, archived entries, or custom venues.",
+        "inputSchema": {
+            "type": "object",
+            "properties": {
+                "research_domain": {"type": "string", "description": "e.g. 'Bioinformatics', 'Physics', 'Cybersecurity', 'Economics'."},
+                "use_default_catalog": {"type": "boolean", "description": "Set false to hide the bundled Robotics & AI starter pack."},
+                "name": {"type": "string"},
+                "affiliation": {"type": "string"},
+                "default_lead_weeks": {"type": "integer", "minimum": 2, "maximum": 24},
+                "clear_papers": {"type": "boolean", "default": False},
+                "clear_archived": {"type": "boolean", "default": False},
+                "clear_custom_venues": {"type": "boolean", "default": False},
+            },
         },
     },
     {
@@ -263,6 +388,18 @@ def call_tool(name: str, args: dict[str, Any]) -> Any:
             "archive_entry": archived_map.get(vid),
             "milestones": compute_milestones(v),
         }
+
+    if name == "upsert_custom_venue":
+        return upsert_custom_venue_record(args)
+
+    if name == "batch_upsert_custom_venues":
+        return batch_upsert_custom_venues_records(list(args.get("venues") or []))
+
+    if name == "delete_custom_venue":
+        return delete_custom_venue_by_id(str(args["venue_id"]))
+
+    if name == "configure_workspace_domain":
+        return configure_workspace_domain_record(args)
 
     if name == "archive_venue":
         return archive_venue_by_id(str(args["venue_id"]), str(args.get("reason", "Archived via MCP")))

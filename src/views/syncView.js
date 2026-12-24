@@ -2,10 +2,12 @@ import { getDateLocale, t } from '../i18n/index.js';
 import { escapeHtml, statusBadgeClass } from '../engine/timeline.js';
 
 export function renderSyncView(ctx) {
-  const { mode, repoPath, verification, verifying, archivedIds, workspace, leadWeeks } = ctx;
+  const { mode, repoPath, verification, verifying, archivedIds, workspace, leadWeeks, baseVenuesCount = 54 } = ctx;
   const summary = verification?.summary || {};
   const items = verification?.items || [];
   const mcpPath = repoPath ? `${repoPath}/mcp/server.py` : '/ABSOLUTE/PATH/TO/pub-radar/mcp/server.py';
+  const domain = workspace?.researcher_profile?.research_domain || 'Robotics & AI';
+  const useDefaultCatalog = workspace?.researcher_profile?.use_default_catalog !== false;
 
   const mcpSnippet = JSON.stringify(
     {
@@ -59,6 +61,32 @@ export function renderSyncView(ctx) {
             <button class="btn btn-primary" data-action="export-all-ics">${escapeHtml(t('sync.exportAllBtn'))}</button>
             <button class="btn" data-action="export-cascade-ics">${escapeHtml(t('sync.exportCascadeBtn'))}</button>
           </div>
+
+          <div style="border-top:1px solid var(--line); padding-top:14px;">
+            <div class="field-label">${escapeHtml(t('sync.domainTitle'))}</div>
+            <div style="display:flex; flex-direction:column; gap:10px;">
+              <div>
+                <label class="row-sub" for="sync-domain-input" style="display:block; margin-bottom:4px;">${escapeHtml(t('sync.domainLabel'))}</label>
+                <input
+                  class="input"
+                  id="sync-domain-input"
+                  data-change="set-research-domain"
+                  placeholder="${escapeHtml(t('sync.domainPlaceholder'))}"
+                  value="${escapeHtml(domain)}"
+                />
+              </div>
+              <label class="check-item" style="border-bottom:none; padding:2px 0;">
+                <input type="checkbox" data-action="toggle-default-catalog" ${useDefaultCatalog ? 'checked' : ''} />
+                <span>${escapeHtml(t('sync.defaultPackToggle', { count: baseVenuesCount }))}</span>
+              </label>
+              <div style="display:flex; gap:8px; flex-wrap:wrap; align-items:center;">
+                <button class="btn btn-sm btn-danger" data-action="start-blank-workspace">${escapeHtml(t('sync.startBlankBtn'))}</button>
+                <button class="btn btn-sm btn-ghost" data-action="reset-sample-workspace">${escapeHtml(t('sync.resetDemo'))}</button>
+              </div>
+              <div class="row-sub">${escapeHtml(t('sync.startBlankHint'))}</div>
+            </div>
+          </div>
+
           <div style="border-top:1px solid var(--line); padding-top:14px;">
             <div class="field-label">${escapeHtml(t('sync.backupLabel'))}</div>
             <div style="display:flex; gap:8px; flex-wrap:wrap; align-items:center;">
@@ -67,7 +95,6 @@ export function renderSyncView(ctx) {
                 ${escapeHtml(t('sync.importJson'))}
                 <input type="file" accept="application/json,.json" data-action="import-workspace-json" style="display:none;" />
               </label>
-              <button class="btn btn-sm btn-ghost" data-action="reset-sample-workspace">${escapeHtml(t('sync.resetDemo'))}</button>
             </div>
             <div class="row-sub" style="margin-top:6px;">${mode === 'local_desktop' ? t('sync.diskPersist') : t('sync.browserPersist')}</div>
           </div>
@@ -96,8 +123,15 @@ export function renderSyncView(ctx) {
             <div class="field-label" style="margin-bottom:4px;">${t('sync.mcpDirectLabel')}</div>
             <pre class="code-block" id="mcp-config-snippet">${escapeHtml(mcpSnippet)}</pre>
           </div>
+          <div style="border-top:1px solid var(--line); padding-top:12px;">
+            <div style="display:flex; justify-content:space-between; align-items:center; gap:8px; margin-bottom:6px; flex-wrap:wrap;">
+              <span class="field-label" style="margin:0;">${escapeHtml(t('sync.mcpPromptLabel'))}</span>
+              <button class="btn btn-sm" data-action="copy-mcp-prompt">${escapeHtml(t('sync.copyPromptBtn'))}</button>
+            </div>
+            <pre class="code-block" id="mcp-domain-prompt" style="white-space:pre-wrap; word-break:break-word;">${escapeHtml(t('sync.mcpPromptText'))}</pre>
+          </div>
           <div class="row-sub">
-            ${escapeHtml(t('sync.mcpToolsList'))} <code>search_and_match_venues</code>, <code>list_venues</code>, <code>get_venue_details</code>, <code>archive_venue</code>, <code>restore_venue</code>, <code>list_papers</code>, <code>upsert_paper</code>, <code>save_ai_paper_evaluation</code>, <code>export_active_ics</code>, <code>get_verification_status</code>.
+            ${escapeHtml(t('sync.mcpToolsList'))} <code>search_and_match_venues</code>, <code>list_venues</code>, <code>get_venue_details</code>, <code>upsert_custom_venue</code>, <code>batch_upsert_custom_venues</code>, <code>delete_custom_venue</code>, <code>configure_workspace_domain</code>, <code>archive_venue</code>, <code>restore_venue</code>, <code>list_papers</code>, <code>upsert_paper</code>, <code>save_ai_paper_evaluation</code>, <code>export_active_ics</code>, <code>get_verification_status</code>.
           </div>
         </div>
       </section>

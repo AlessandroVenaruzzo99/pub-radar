@@ -68,6 +68,60 @@ export const TOPIC_PRESETS = [
   { id: 'neuro-symbolic', label: 'Neuro-symbolic' },
 ];
 
+const TOPIC_ACRONYMS = {
+  ai: 'AI',
+  ml: 'ML',
+  rl: 'RL',
+  il: 'IL',
+  'rl-il': 'RL / IL',
+  vla: 'VLA / Embodied',
+  vlm: 'VLM',
+  llm: 'LLM',
+  nlp: 'NLP',
+  iot: 'IoT',
+  hri: 'HRI',
+  cad: 'CAD',
+  'pose-6d': '6D Pose / Vision',
+  sim2real: 'Sim2Real',
+  'bio-inspired': 'Bio-inspired',
+  'peg-in-hole': 'Peg-in-Hole',
+  'neuro-symbolic': 'Neuro-symbolic',
+  '3d': '3D',
+  cv: 'CV',
+  hpc: 'HPC',
+  qa: 'QA',
+  dna: 'DNA',
+  rna: 'RNA',
+};
+
+export function formatTopicLabel(tag) {
+  const clean = String(tag || '').trim().toLowerCase();
+  if (!clean) return '';
+  if (TOPIC_ACRONYMS[clean]) return TOPIC_ACRONYMS[clean];
+  return clean
+    .split('-')
+    .map((part) => (TOPIC_ACRONYMS[part] ? TOPIC_ACRONYMS[part] : part.charAt(0).toUpperCase() + part.slice(1)))
+    .join(' ');
+}
+
+export function getDynamicTopicPresets(venues = [], archivedIds = new Set(), limit = 12) {
+  const counts = new Map();
+  for (const v of venues) {
+    if (!v || archivedIds.has(v.id) || v.category === 'anti_trap') continue;
+    const seenInVenue = new Set();
+    for (const raw of v.topics || []) {
+      const id = String(raw || '').trim().toLowerCase();
+      if (!id || seenInVenue.has(id)) continue;
+      seenInVenue.add(id);
+      counts.set(id, (counts.get(id) || 0) + 1);
+    }
+  }
+  return [...counts.entries()]
+    .sort((a, b) => b[1] - a[1] || a[0].localeCompare(b[0]))
+    .slice(0, limit)
+    .map(([id, count]) => ({ id, label: formatTopicLabel(id), count }));
+}
+
 export function getOrientationPresets() {
   return [
     { id: 'theoretical', label: t('matcher.presets.theoretical'), theoretical: 85, applied: 55, industrial: 15 },

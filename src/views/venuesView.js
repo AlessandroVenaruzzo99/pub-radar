@@ -9,8 +9,34 @@ import {
 } from '../engine/timeline.js';
 
 export function renderVenuesView(ctx) {
-  const { venues, categories, archivedIds, venuesState, leadWeeks } = ctx;
+  const { venues, categories, archivedIds, venuesState, leadWeeks, workspace } = ctx;
   const activeOnly = venues.filter((v) => !archivedIds.has(v.id));
+  const useDefaultCatalog = workspace?.researcher_profile?.use_default_catalog !== false;
+
+  if (activeOnly.length === 0 && !useDefaultCatalog) {
+    return `
+      <div class="page-header">
+        <div>
+          <h1 class="page-title">${escapeHtml(t('venues.title'))}</h1>
+          <p class="page-subtitle">${escapeHtml(t('venues.subtitle'))}</p>
+        </div>
+        <div class="header-actions">
+          <button class="btn btn-primary" data-action="open-venue-modal">${escapeHtml(t('venues.addVenueBtn'))}</button>
+        </div>
+      </div>
+      <section class="panel">
+        <div class="empty-state" style="max-width:600px; margin:0 auto;">
+          <h3>${escapeHtml(t('venues.blankTitle'))}</h3>
+          <p>${t('venues.blankBody')}</p>
+          <div style="display:flex; gap:10px; justify-content:center; flex-wrap:wrap; margin-top:16px;">
+            <button class="btn btn-primary" data-action="open-venue-modal">${escapeHtml(t('venues.addVenueBtn'))}</button>
+            <button class="btn" data-action="goto-view" data-view="sync">${escapeHtml(t('venues.goToMcpBtn'))}</button>
+            <button class="btn btn-ghost" data-action="enable-default-catalog">${escapeHtml(t('venues.enableStarterBtn'))}</button>
+          </div>
+        </div>
+      </section>
+    `;
+  }
 
   const tabs = [
     { id: 'all', label: t('categories.all'), count: activeOnly.length },

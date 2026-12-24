@@ -32,10 +32,17 @@ export function renderOverviewView(ctx) {
     ? new Date(verification.generated_at).toLocaleDateString(getDateLocale(), { day: '2-digit', month: 'short', year: 'numeric' })
     : 'N/A';
 
+  const domain = workspace?.researcher_profile?.research_domain || 'Robotics & AI';
+  const useDefaultCatalog = workspace?.researcher_profile?.use_default_catalog !== false;
+  const showDomainBadge = !useDefaultCatalog || domain !== 'Robotics & AI';
+
   return `
     <div class="page-header">
       <div>
-        <h1 class="page-title">${escapeHtml(t('overview.title'))}</h1>
+        <div style="display:flex; align-items:center; gap:10px; flex-wrap:wrap;">
+          <h1 class="page-title">${escapeHtml(t('overview.title'))}</h1>
+          ${showDomainBadge ? `<span class="badge badge-navy">${escapeHtml(t('overview.domainBadge', { domain }))}</span>` : ''}
+        </div>
         <p class="page-subtitle">${t('overview.subtitle', { weeks: leadWeeks })}</p>
       </div>
       <div class="header-actions">
@@ -85,7 +92,7 @@ export function renderOverviewView(ctx) {
             </thead>
             <tbody>
               ${startNowTriggers.length === 0 ? `
-                <tr><td colspan="4" style="text-align:center; color:var(--ink-muted); padding:24px;">${escapeHtml(t('overview.noTriggers'))}</td></tr>
+                <tr><td colspan="4" style="text-align:center; color:var(--ink-muted); padding:24px;">${activeVenues.length === 0 ? t('overview.blankTriggers') : escapeHtml(t('overview.noTriggers'))}</td></tr>
               ` : startNowTriggers.map(({ v, ms }) => {
                 const acc = getVenueAcceptanceSummary(v);
                 return `
