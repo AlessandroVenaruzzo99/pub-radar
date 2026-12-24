@@ -25,16 +25,19 @@ Live web demo (zero install, browser `localStorage`): **https://alessandrovenaru
 
 ## Using PubRadar for Any Research Field
 
-PubRadar ships with a verified **Robotics & AI** starter pack (54 venues) so you can explore every feature right away — and it is built to adapt to **any academic discipline** (Bioinformatics, Physics, Medicine, Cybersecurity, Economics, NLP, Materials Science, etc.):
+PubRadar ships with a verified **Robotics & AI** starter pack (54 venues) so you can explore every feature right away — and it is built to adapt to **any academic discipline** (Bioinformatics, Physics, Medicine, Cybersecurity, Economics, NLP, Materials Science, etc.) via three rapid onboarding paths:
 
-1. **Via the UI (manual, zero AI required)**:
-   - Open **Sync & MCP → Research Domain & Starter Catalog** and click **Start blank (New domain)**.
-   - The Robotics & AI starter pack is hidden cleanly (your Archive stays empty), demo papers are cleared, and your custom domain label is saved.
-   - Add your own conferences and APC-free journals with **+ Add Venue** — **Quick Topics** in Smart Matcher regenerate automatically from your active venues' tags!
-2. **Via any MCP-compatible AI Assistant (recommended)**:
-   - Connect PubRadar to Antigravity or Claude Desktop / Cowork (see below).
-   - Paste the built-in onboarding prompt from **Sync & MCP** (or simply say: *"I work on Bioinformatics: switch PubRadar to my domain, search for verified top conferences and APC-free journals, and load them"*).
-   - The AI assistant uses `configure_workspace_domain` and `batch_upsert_custom_venues` to populate your workspace directly — zero manual JSON editing.
+1. **1-click Overview Onboarding & Manual UI (zero AI required)**:
+   - Open **Overview**, enter your research field in the onboarding banner, and click **Start blank for my field** (also available under **Sync & MCP → Research Domain & Starter Catalog**).
+   - The Robotics & AI starter pack is hidden cleanly (your Archive stays empty), demo papers are cleared, and your domain label is saved.
+   - Add, **Edit**, or permanently delete custom venues directly from the UI modal/drawer — **Quick Topics** in Smart Matcher regenerate automatically from your active venues' tags!
+2. **Paste a Shareable Venue Pack JSON (No MCP needed — works on GitHub Pages!)**:
+   - Open **Sync & MCP → Shareable Venue Pack (JSON)** and copy the built-in **Web AI prompt**.
+   - Paste it into ChatGPT, Gemini, or Claude Web to generate a verified JSON pack for your discipline.
+   - Click **Paste Venue Pack JSON** (markdown code fences allowed) or **Import Pack (.json)** to load all venues in one click, and **Export Custom Venues (.json)** to share your curated pack with teammates.
+3. **MCP Auto-Onboarding (Antigravity / Claude Desktop / Cowork — 14 native tools)**:
+   - Connect PubRadar to your desktop AI assistant (see below) and paste the MCP onboarding prompt from **Sync & MCP**.
+   - The assistant uses `configure_workspace_domain` and `batch_upsert_custom_venues` to populate your workspace directly — zero manual JSON editing.
 
 ---
 
@@ -149,6 +152,23 @@ python3 scripts/verify_venues.py --dry-run --limit 5
 
 ---
 
+## Testing & CI
+
+PubRadar includes a zero-dependency automated test suite covering dataset invariants, exact vs. 10% worst-case acceptance bands, BM25 matching, RFC-5545 `.ics` export, isolated multi-domain CLI/MCP workflows (both newline and `Content-Length` framing), EN/IT locale key parity, Venue Pack parsing/merging, and repo hygiene:
+
+```bash
+npm test
+# Runs:
+#   python3 -m unittest discover -s tests -v
+#   node --test tests/test_frontend_engine.mjs
+```
+
+Set `PUBRADAR_WORKSPACE_PATH=/path/to/workspace.json` to override the default `data/workspace.local.json` file for `scripts/pubradar_cli.py`, `scripts/verify_venues.py`, `mcp/server.py`, and `server/local_server.mjs`.
+
+Every push and pull request to `main` runs `.github/workflows/ci.yml` (`npm test` + `npm run build`).
+
+---
+
 ## Adding a New UI Language
 
 1. Copy `src/i18n/locales/en.js` to `src/i18n/locales/<code>.js` and translate the keys.
@@ -174,15 +194,18 @@ pub-radar/
 │   ├── server.py                    # Zero-dependency Stdio MCP server (14 tools)
 │   └── mcp_config.example.json      # Reference snippets for Antigravity & Claude Desktop/Cowork
 ├── server/local_server.mjs          # Zero-dependency Node desktop server (dist + /api/*)
+├── tests/
+│   ├── test_pubradar.py             # Python stdlib unittest suite (dataset, CLI, MCP, verifier, hygiene)
+│   └── test_frontend_engine.mjs     # Node built-in test runner (i18n parity, venue packs, matcher, ICS)
 ├── src/
 │   ├── i18n/                        # Runtime language switcher (EN default, IT locale pack)
-│   ├── engine/                      # Storage, matcher, timeline, ICS exporter
-│   ├── components/                  # Venue detail drawer & custom venue modal
+│   ├── engine/                      # Storage/Venue Packs, matcher, timeline, ICS exporter
+│   ├── components/                  # Venue detail drawer & add/edit custom venue modal
 │   ├── views/                       # Overview, Matcher, Catalog, Papers, Archive, Sync & MCP
 │   └── styles/index.css             # Warm scholarly editorial Vanilla CSS
 ├── desktop/                         # macOS/Linux/Windows installers, launchers, optional Electron
 ├── .agents/skills/pub-radar/        # Antigravity workspace skill
-└── .github/workflows/               # Weekly verifier + GitHub Pages deploy
+└── .github/workflows/               # CI tests + weekly verifier (--only-base) + GitHub Pages deploy
 ```
 
 ---

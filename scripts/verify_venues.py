@@ -7,6 +7,7 @@ import argparse
 import concurrent.futures
 import html
 import json
+import os
 import re
 import ssl
 import urllib.error
@@ -157,7 +158,8 @@ def main() -> int:
     args = parser.parse_args()
 
     data = json.loads(VENUES_PATH.read_text(encoding="utf-8"))
-    local_ws_path = ROOT / "data" / "workspace.local.json"
+    env_ws = os.environ.get("PUBRADAR_WORKSPACE_PATH", "").strip()
+    local_ws_path = Path(env_ws).expanduser().resolve() if env_ws else (ROOT / "data" / "workspace.local.json")
     local_ws: dict[str, Any] | None = None
     if not args.only_base and local_ws_path.exists():
         try:

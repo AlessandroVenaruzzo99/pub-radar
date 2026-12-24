@@ -2,7 +2,17 @@ import { getDateLocale, t } from '../i18n/index.js';
 import { escapeHtml, statusBadgeClass } from '../engine/timeline.js';
 
 export function renderSyncView(ctx) {
-  const { mode, repoPath, verification, verifying, archivedIds, workspace, leadWeeks, baseVenuesCount = 54 } = ctx;
+  const {
+    mode,
+    repoPath,
+    verification,
+    verifying,
+    archivedIds,
+    workspace,
+    leadWeeks,
+    baseVenuesCount = 54,
+    packPasteOpen = false,
+  } = ctx;
   const summary = verification?.summary || {};
   const items = verification?.items || [];
   const mcpPath = repoPath ? `${repoPath}/mcp/server.py` : '/ABSOLUTE/PATH/TO/pub-radar/mcp/server.py';
@@ -88,6 +98,40 @@ export function renderSyncView(ctx) {
           </div>
 
           <div style="border-top:1px solid var(--line); padding-top:14px;">
+            <div class="field-label">${escapeHtml(t('sync.packTitle'))}</div>
+            <div class="row-sub" style="margin-bottom:8px;">${escapeHtml(t('sync.packHint'))}</div>
+            <div style="display:flex; gap:8px; flex-wrap:wrap; align-items:center;">
+              <label class="btn btn-sm" style="cursor:pointer;">
+                ${escapeHtml(t('sync.importPackFileBtn'))}
+                <input type="file" accept="application/json,.json" data-action="import-venue-pack-file" style="display:none;" />
+              </label>
+              <button type="button" class="btn btn-sm ${packPasteOpen ? 'btn-primary' : ''}" data-action="toggle-pack-paste">${escapeHtml(t('sync.pastePackBtn'))}</button>
+              <button type="button" class="btn btn-sm" data-action="export-venue-pack-json">${escapeHtml(t('sync.exportPackBtn'))}</button>
+            </div>
+            ${packPasteOpen ? `
+              <form id="venue-pack-paste-form" style="margin-top:12px; display:flex; flex-direction:column; gap:8px;">
+                <label class="row-sub" for="venue-pack-json-input">${escapeHtml(t('sync.pastePackLabel'))}</label>
+                <textarea
+                  class="textarea mono"
+                  id="venue-pack-json-input"
+                  name="pack_json"
+                  style="min-height:130px; font-size:12px;"
+                  placeholder="${escapeHtml(t('sync.pastePackPh'))}"
+                  required
+                ></textarea>
+                <label class="check-item" style="border-bottom:none; padding:2px 0;">
+                  <input type="checkbox" name="hide_starter_pack" ${!useDefaultCatalog ? 'checked' : ''} />
+                  <span>${escapeHtml(t('sync.pasteHideStarter'))}</span>
+                </label>
+                <div style="display:flex; gap:8px; justify-content:flex-end;">
+                  <button type="button" class="btn btn-sm" data-action="toggle-pack-paste">${escapeHtml(t('common.cancel'))}</button>
+                  <button type="submit" class="btn btn-sm btn-primary">${escapeHtml(t('sync.pasteImportSubmit'))}</button>
+                </div>
+              </form>
+            ` : ''}
+          </div>
+
+          <div style="border-top:1px solid var(--line); padding-top:14px;">
             <div class="field-label">${escapeHtml(t('sync.backupLabel'))}</div>
             <div style="display:flex; gap:8px; flex-wrap:wrap; align-items:center;">
               <button class="btn btn-sm" data-action="export-workspace-json">${escapeHtml(t('sync.downloadJson'))}</button>
@@ -129,6 +173,13 @@ export function renderSyncView(ctx) {
               <button class="btn btn-sm" data-action="copy-mcp-prompt">${escapeHtml(t('sync.copyPromptBtn'))}</button>
             </div>
             <pre class="code-block" id="mcp-domain-prompt" style="white-space:pre-wrap; word-break:break-word;">${escapeHtml(t('sync.mcpPromptText'))}</pre>
+          </div>
+          <div style="border-top:1px solid var(--line); padding-top:12px;">
+            <div style="display:flex; justify-content:space-between; align-items:center; gap:8px; margin-bottom:6px; flex-wrap:wrap;">
+              <span class="field-label" style="margin:0;">${escapeHtml(t('sync.webAiPromptLabel'))}</span>
+              <button class="btn btn-sm" data-action="copy-web-ai-prompt">${escapeHtml(t('sync.copyPromptBtn'))}</button>
+            </div>
+            <pre class="code-block" id="web-ai-pack-prompt" style="white-space:pre-wrap; word-break:break-word; max-height:190px;">${escapeHtml(t('sync.webAiPromptText'))}</pre>
           </div>
           <div class="row-sub">
             ${escapeHtml(t('sync.mcpToolsList'))} <code>search_and_match_venues</code>, <code>list_venues</code>, <code>get_venue_details</code>, <code>upsert_custom_venue</code>, <code>batch_upsert_custom_venues</code>, <code>delete_custom_venue</code>, <code>configure_workspace_domain</code>, <code>archive_venue</code>, <code>restore_venue</code>, <code>list_papers</code>, <code>upsert_paper</code>, <code>save_ai_paper_evaluation</code>, <code>export_active_ics</code>, <code>get_verification_status</code>.

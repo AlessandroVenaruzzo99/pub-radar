@@ -7,11 +7,16 @@ import {
   t,
 } from './i18n/index.js';
 import {
+  buildVenuePackExport,
   getArchivedIdSet,
   getMergedVenues,
   loadInitialData,
+  mergeVenuePackIntoWorkspace,
+  normalizeCustomVenue,
+  parseVenuePackJson,
   persistWorkspace,
   runServerVerify,
+  slugifyVenueId,
 } from './engine/storage.js';
 import { downloadTextFile, generateIcs } from './engine/ics.js';
 import { escapeHtml } from './engine/timeline.js';
@@ -37,6 +42,8 @@ const state = {
   activeView: 'overview',
   selectedVenueId: null,
   venueModalOpen: false,
+  editingVenueId: null,
+  packPasteOpen: false,
   paperFormOpen: false,
   verifying: false,
   toast: null,
@@ -113,6 +120,7 @@ function buildCtx() {
     matcherState: state.matcherState,
     venuesState: state.venuesState,
     paperFormOpen: state.paperFormOpen,
+    packPasteOpen: state.packPasteOpen,
     leadWeeks,
   };
 }
@@ -175,6 +183,9 @@ function renderApp(preserveFocusId = null) {
   const selectedVenue = state.selectedVenueId
     ? ctx.venues.find((v) => v.id === state.selectedVenueId)
     : null;
+  const editingVenue = state.editingVenueId
+    ? (state.workspace.custom_venues || []).find((v) => v.id === state.editingVenueId) || null
+    : null;
 
   root.innerHTML = `
     <div class="app-shell">
@@ -226,7 +237,7 @@ function renderApp(preserveFocusId = null) {
       </main>
     </div>
     ${renderVenueDrawer(selectedVenue, ctx)}
-    ${renderVenueModal(state.venueModalOpen)}
+    ${renderVenueModal(state.venueModalOpen, editingVenue)}
   `;
 
   if (preserveFocusId) {
@@ -342,12 +353,20 @@ document.addEventListener('click', async (ev) => {
       break;
     }
     case 'open-venue-modal': {
+      state.editingVenueId = null;
       state.venueModalOpen = true;
       renderApp();
       break;
     }
     case 'close-venue-modal': {
       state.venueModalOpen = false;
+      state.editingVenueId = null;
+      renderApp();
+      break;
+    }
+    case 'edit-custom-venue': {
+      state.editingVenueId = btn.dataset.venueId || null;
+      state.venueModalOpen = Boolean(state.editingVenueId);
       renderApp();
       break;
     }
@@ -523,9 +542,63 @@ document.addEventListener('click', async (ev) => {
       showToast(t('toasts.backupDownloaded'));
       break;
     }
+    case 'dismiss-onboarding': {
+      state.workspace.researcher_profile = state.workspace.researcher_profile || {};
+      state.workspace.researcher_profile.onboarding_dismissed = true;
+      await saveWs(t('toasts.onboardingDismissed'));
+      renderApp();
+      break;
+    }
+    case 'quick-start-domain': {
+      const inp = document.getElementById('onboarding-domain-input');
+      const nextDom = inp && inp.value.trim() ? inp.value.trim() : 'Custom Domain';
+      state.workspace.researcher_profile = state.workspace.researcher_profile || {};
+      state.workspace.researcher_profile.research_domain = nextDom;
+      state.workspace.researcher_profile.use_default_catalog = false;
+      state.workspace.researcher_profile.onboarding_dismissed = true;
+      state.workspace.papers = [];
+      state.workspace.archived_venues = [];
+      state.matcherState.selectedTopics = [];
+      state.matcherState.targetPaperId = '';
+      state.selectedVenueId = null;
+      state.activeView = 'venues';
+      window.scrollTo({ top: 0, behavior: 'instant' });
+      await saveWs(t('toasts.domainSwitched', { domain: nextDom }));
+      renderApp();
+      break;
+    }
+    case 'open-pack-paste-in-sync': {
+      state.activeView = 'sync';
+      state.packPasteOpen = true;
+      window.scrollTo({ top: 0, behavior: 'instant' });
+      renderApp();
+      break;
+    }
+    case 'toggle-pack-paste': {
+      state.packPasteOpen = !state.packPasteOpen;
+      renderApp();
+      break;
+    }
+    case 'export-venue-pack-json': {
+      const customList = state.workspace.custom_venues || [];
+      if (customList.length === 0) {
+        showToast(t('toasts.packEmptyExport'));
+        break;
+      }
+      const pack = buildVenuePackExport(state.workspace);
+      const slug = slugifyVenueId(pack.research_domain) || 'custom';
+      downloadTextFile(
+        `pubradar-venue-pack-${slug}.json`,
+        JSON.stringify(pack, null, 2),
+        'application/json;charset=utf-8',
+      );
+      showToast(t('toasts.packExported', { count: customList.length }));
+      break;
+    }
     case 'start-blank-workspace': {
       state.workspace.researcher_profile = state.workspace.researcher_profile || {};
       state.workspace.researcher_profile.use_default_catalog = false;
+      state.workspace.researcher_profile.onboarding_dismissed = true;
       const curDom = state.workspace.researcher_profile.research_domain || 'Robotics & AI';
       if (curDom === 'Robotics & AI') {
         state.workspace.researcher_profile.research_domain = 'Custom Domain';
@@ -542,6 +615,12 @@ document.addEventListener('click', async (ev) => {
     case 'enable-default-catalog': {
       state.workspace.researcher_profile = state.workspace.researcher_profile || {};
       state.workspace.researcher_profile.use_default_catalog = true;
+      state.workspace.researcher_profile.onboarding_dismissed = true;
+      const curDom = String(state.workspace.researcher_profile.research_domain || '').trim();
+      if (!curDom || curDom === 'Custom Domain') {
+        state.workspace.researcher_profile.research_domain = 'Robotics & AI';
+      }
+      state.matcherState.selectedTopics = [];
       await saveWs(t('toasts.starterEnabled'));
       renderApp();
       break;
@@ -551,6 +630,7 @@ document.addEventListener('click', async (ev) => {
       state.workspace.custom_venues = (state.workspace.custom_venues || []).filter((v) => v.id !== vid);
       state.workspace.archived_venues = (state.workspace.archived_venues || []).filter((x) => x.venue_id !== vid);
       state.selectedVenueId = null;
+      state.editingVenueId = null;
       await saveWs(t('toasts.customVenueDeleted'));
       renderApp();
       break;
@@ -580,6 +660,14 @@ document.addEventListener('click', async (ev) => {
       if (el && navigator.clipboard) {
         await navigator.clipboard.writeText(el.textContent || '');
         showToast(t('toasts.promptCopied'));
+      }
+      break;
+    }
+    case 'copy-web-ai-prompt': {
+      const el = document.getElementById('web-ai-pack-prompt');
+      if (el && navigator.clipboard) {
+        await navigator.clipboard.writeText(el.textContent || '');
+        showToast(t('toasts.webPromptCopied'));
       }
       break;
     }
@@ -669,6 +757,7 @@ document.addEventListener('change', async (ev) => {
   if (el.dataset.change === 'set-research-domain') {
     state.workspace.researcher_profile = state.workspace.researcher_profile || {};
     state.workspace.researcher_profile.research_domain = el.value.trim() || 'Custom Domain';
+    state.workspace.researcher_profile.onboarding_dismissed = true;
     await saveWs(t('toasts.domainUpdated'));
     renderApp();
     return;
@@ -676,6 +765,13 @@ document.addEventListener('change', async (ev) => {
   if (el.dataset.action === 'toggle-default-catalog') {
     state.workspace.researcher_profile = state.workspace.researcher_profile || {};
     state.workspace.researcher_profile.use_default_catalog = el.checked;
+    state.workspace.researcher_profile.onboarding_dismissed = true;
+    if (el.checked) {
+      const curDom = String(state.workspace.researcher_profile.research_domain || '').trim();
+      if (!curDom || curDom === 'Custom Domain') {
+        state.workspace.researcher_profile.research_domain = 'Robotics & AI';
+      }
+    }
     state.matcherState.selectedTopics = [];
     await saveWs(el.checked ? t('toasts.starterEnabled') : t('toasts.starterHidden'));
     renderApp();
@@ -700,6 +796,21 @@ document.addEventListener('change', async (ev) => {
     }
     return;
   }
+  if (el.dataset.action === 'import-venue-pack-file' && el.files?.[0]) {
+    try {
+      const txt = await el.files[0].text();
+      const { researchDomain, venues } = parseVenuePackJson(txt);
+      const { created, updated } = mergeVenuePackIntoWorkspace(state.workspace, venues, researchDomain);
+      state.matcherState.selectedTopics = [];
+      state.packPasteOpen = false;
+      await saveWs(t('toasts.packImported', { created, updated }));
+      renderApp();
+    } catch (err) {
+      showToast(t('toasts.importError', { error: err.message }));
+    }
+    el.value = '';
+    return;
+  }
   if (el.dataset.action === 'import-workspace-json' && el.files?.[0]) {
     try {
       const txt = await el.files[0].text();
@@ -715,101 +826,90 @@ document.addEventListener('change', async (ev) => {
 });
 
 document.addEventListener('submit', async (ev) => {
+  if (ev.target.id === 'venue-pack-paste-form') {
+    ev.preventDefault();
+    const fd = new FormData(ev.target);
+    const raw = String(fd.get('pack_json') || '');
+    const hideStarter = fd.get('hide_starter_pack') === 'on';
+    try {
+      const { researchDomain, venues } = parseVenuePackJson(raw);
+      state.workspace.researcher_profile = state.workspace.researcher_profile || {};
+      if (hideStarter) {
+        state.workspace.researcher_profile.use_default_catalog = false;
+      }
+      const { created, updated } = mergeVenuePackIntoWorkspace(state.workspace, venues, researchDomain);
+      state.matcherState.selectedTopics = [];
+      state.packPasteOpen = false;
+      await saveWs(t('toasts.packImported', { created, updated }));
+      renderApp();
+    } catch (err) {
+      showToast(t('toasts.importError', { error: err.message }));
+    }
+    return;
+  }
+
   if (ev.target.id === 'custom-venue-form') {
     ev.preventDefault();
     const fd = new FormData(ev.target);
+    const editingId = String(fd.get('editing_id') || '').trim();
     const shortName = String(fd.get('short_name') || '').trim();
     const name = String(fd.get('name') || '').trim();
     const type = String(fd.get('type') || 'conference');
-    const paperDl = String(fd.get('paper_deadline') || '').trim() || null;
-    const topics = String(fd.get('topics') || '')
-      .split(',')
-      .map((s) => s.trim())
-      .filter(Boolean);
-    const cfpUrl = String(fd.get('cfp_url') || '').trim();
 
-    const venue = {
-      id: `custom-${slugify(shortName) || Date.now()}`,
-      custom: true,
-      name,
+    const payload = {
       short_name: shortName,
+      name,
       type,
       category: String(fd.get('category') || (type === 'conference' ? 'conference' : 'diamond_oa')),
-      publisher: 'Custom entry',
+      paper_deadline: String(fd.get('paper_deadline') || '').trim() || null,
+      tier: Number(fd.get('tier') || 2),
+      community_label: String(fd.get('community_label') || '').trim(),
+      current_cost_label: String(fd.get('current_cost_label') || '').trim(),
+      indexed_scopus: fd.get('indexed_scopus') === 'on',
+      indexed_wos: fd.get('indexed_wos') === 'on',
+      indexed_doaj: fd.get('indexed_doaj') === 'on',
+      theoretical: Number(fd.get('theoretical') || 50),
+      applied: Number(fd.get('applied') || 80),
+      industrial: Number(fd.get('industrial') || 50),
       location: String(fd.get('location') || '').trim() || null,
-      event_dates: null,
-      deadlines: {
-        abstract: null,
-        paper: paperDl,
-        is_tbd: false,
-        deadline_note: 'Added manually to workspace',
-      },
-      apc: {
-        model: type === 'conference' ? 'conference_registration' : 'waiver_deadline',
-        current_cost_label: String(fd.get('current_cost_label') || '').trim() || 'TBD',
-        waiver_deadline: type === 'journal' ? paperDl : null,
-      },
-      rankings: {
-        tier: Number(fd.get('tier') || 2),
-        indexed_scopus: true,
-        indexed_wos: false,
-        indexed_doaj: false,
-        community_label: String(fd.get('community_label') || '').trim() || `Tier ${fd.get('tier') || 2}`,
-      },
-      orientation: {
-        theoretical: Number(fd.get('theoretical') || 50),
-        applied: Number(fd.get('applied') || 80),
-        industrial: Number(fd.get('industrial') || 50),
-      },
-      selectivity: 'high',
-      acceptance_rate: (() => {
-        const rawAcc = String(fd.get('acceptance_rate_pct') || '').trim();
-        const num = rawAcc ? Number(rawAcc) : NaN;
-        if (Number.isFinite(num) && num >= 1 && num <= 100) {
-          const today = new Date().toISOString().slice(0, 10);
-          return {
-            pct: num,
-            display: `${num}%`,
-            year: today.slice(0, 4),
-            as_of: today,
-            basis: 'User-entered acceptance rate',
-            source_url: cfpUrl || null,
-            verified: true,
-            exact: true,
-          };
-        }
-        return {
-          pct: null,
-          display: null,
-          year: null,
-          as_of: null,
-          basis: 'Not entered',
-          source_url: null,
-          verified: false,
-          exact: false,
-        };
-      })(),
-      topics,
+      cfp_url: String(fd.get('cfp_url') || '').trim(),
+      acceptance_rate_pct: String(fd.get('acceptance_rate_pct') || '').trim(),
+      topics: String(fd.get('topics') || ''),
       aims_scope: String(fd.get('aims_scope') || '').trim(),
-      procedure_checklist: [
-        'Verify official CFP / Aims & Scope',
-        'Check formatting template and page limits',
-        'Upload final version before the deadline',
-      ],
-      links: {
-        homepage: cfpUrl,
-        cfp_or_scope: cfpUrl,
-        guidelines_or_apc: cfpUrl,
-      },
-      verification: {
-        last_verified: new Date().toISOString().slice(0, 10),
-        status: 'ok',
-        warning: '',
-      },
     };
-    state.workspace.custom_venues.push(venue);
-    state.venueModalOpen = false;
-    await saveWs(t('toasts.venueAdded', { name: shortName }));
+
+    state.workspace.custom_venues = Array.isArray(state.workspace.custom_venues)
+      ? state.workspace.custom_venues
+      : [];
+    const existingIdx = editingId
+      ? state.workspace.custom_venues.findIndex((v) => v.id === editingId)
+      : -1;
+
+    if (existingIdx >= 0) {
+      const updatedVenue = normalizeCustomVenue(payload, state.workspace.custom_venues[existingIdx]);
+      state.workspace.custom_venues[existingIdx] = updatedVenue;
+      state.venueModalOpen = false;
+      state.editingVenueId = null;
+      await saveWs(t('toasts.venueUpdated', { name: shortName }));
+    } else {
+      const baseId = `custom-${slugifyVenueId(shortName) || Date.now()}`;
+      const existingIds = new Set(state.workspace.custom_venues.map((v) => v.id));
+      let uniqueId = baseId;
+      let suffix = 2;
+      while (existingIds.has(uniqueId)) {
+        uniqueId = `${baseId}-${suffix}`;
+        suffix += 1;
+      }
+      payload.id = uniqueId;
+      payload.deadline_note = 'Added manually to workspace';
+      const venue = normalizeCustomVenue(payload);
+      state.workspace.custom_venues.push(venue);
+      state.workspace.researcher_profile = state.workspace.researcher_profile || {};
+      state.workspace.researcher_profile.onboarding_dismissed = true;
+      state.venueModalOpen = false;
+      state.editingVenueId = null;
+      await saveWs(t('toasts.venueAdded', { name: shortName }));
+    }
     renderApp();
     return;
   }
@@ -857,6 +957,7 @@ document.addEventListener('keydown', (ev) => {
   if (ev.key === 'Escape') {
     if (state.venueModalOpen) {
       state.venueModalOpen = false;
+      state.editingVenueId = null;
       renderApp();
     } else if (state.selectedVenueId) {
       state.selectedVenueId = null;

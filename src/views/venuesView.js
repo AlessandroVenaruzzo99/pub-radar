@@ -30,6 +30,7 @@ export function renderVenuesView(ctx) {
           <p>${t('venues.blankBody')}</p>
           <div style="display:flex; gap:10px; justify-content:center; flex-wrap:wrap; margin-top:16px;">
             <button class="btn btn-primary" data-action="open-venue-modal">${escapeHtml(t('venues.addVenueBtn'))}</button>
+            <button class="btn" data-action="open-pack-paste-in-sync">${escapeHtml(t('venues.importPackBtn'))}</button>
             <button class="btn" data-action="goto-view" data-view="sync">${escapeHtml(t('venues.goToMcpBtn'))}</button>
             <button class="btn btn-ghost" data-action="enable-default-catalog">${escapeHtml(t('venues.enableStarterBtn'))}</button>
           </div>
@@ -127,6 +128,15 @@ export function renderVenuesView(ctx) {
 
       <div class="data-table-wrap">
         <table class="data-table catalog-table">
+          <colgroup>
+            <col style="width:23%;" />
+            <col style="width:14%;" />
+            <col style="width:14%;" />
+            <col style="width:14%;" />
+            <col style="width:16%;" />
+            <col style="width:9%;" />
+            <col style="width:10%;" />
+          </colgroup>
           <thead>
             <tr>
               <th>${escapeHtml(t('venues.colVenue'))}</th>
@@ -145,19 +155,19 @@ export function renderVenuesView(ctx) {
               const acc = getVenueAcceptanceSummary(v);
               return `
               <tr>
-                <td style="min-width:190px; max-width:250px;">
+                <td>
                   <button class="venue-link-btn" data-action="open-venue" data-venue-id="${escapeHtml(v.id)}">${escapeHtml(v.short_name)}</button>
                   <div class="row-sub">${escapeHtml(v.name)}</div>
                   ${v.location ? `<div class="row-sub">${escapeHtml(v.location)} · ${escapeHtml(v.event_dates || '')}</div>` : ''}
                 </td>
-                <td style="min-width:120px;">
+                <td>
                   <div class="mono" style="font-size:12px;">${escapeHtml(v.rankings?.community_label || '—')}</div>
                   <div class="row-sub">${escapeHtml(t('common.tier'))} ${v.rankings?.tier || 3} · ${v.rankings?.indexed_scopus ? 'Scopus' : ''}${v.rankings?.indexed_scopus && v.rankings?.indexed_wos ? ' + ' : ''}${v.rankings?.indexed_wos ? 'WoS' : ''}${!v.rankings?.indexed_scopus && !v.rankings?.indexed_wos ? escapeHtml(t('venues.notIndexed')) : ''}</div>
                 </td>
-                <td style="min-width:108px;">
+                <td>
                   ${acc.is_exact ? `
                     <div class="mono acc-rate-official" style="white-space:nowrap;" title="${escapeHtml(acc.basis)}">${escapeHtml(acc.display)}</div>
-                    <div class="row-sub" style="white-space:nowrap;">${escapeHtml(t('acceptance.officialDateSub', { date: acc.date_label }))}</div>
+                    <div class="row-sub">${escapeHtml(t('acceptance.officialDateSub', { date: acc.date_label }))}</div>
                   ` : acc.is_official ? `
                     <div class="mono acc-rate-est" style="white-space:nowrap;" title="${escapeHtml(acc.basis)}">${escapeHtml(acc.range_label)}</div>
                     <div class="row-sub">${escapeHtml(t('acceptance.worstCaseSub', { label: `${acc.display} ${acc.date_label}` }))}</div>
@@ -167,19 +177,21 @@ export function renderVenuesView(ctx) {
                     <div class="row-sub acc-rate-na" style="font-size:11px;">${escapeHtml(t('acceptance.notPublished'))}</div>
                   `}
                 </td>
-                <td class="mono" style="white-space:nowrap;">
-                  ${ms.has_fixed_deadline ? escapeHtml(formatDate(ms.paper_deadline)) : escapeHtml(t('common.rollingShort'))} ${ms.is_tbd ? `<span title="${escapeHtml(t('venues.estimatedTitle'))}">*</span>` : ''}
+                <td class="mono">
+                  <div style="white-space:nowrap;">${ms.has_fixed_deadline ? escapeHtml(formatDate(ms.paper_deadline)) : escapeHtml(t('common.rollingShort'))} ${ms.is_tbd ? `<span title="${escapeHtml(t('venues.estimatedTitle'))}">*</span>` : ''}</div>
                   ${ms.start_by ? `<div class="row-sub">${escapeHtml(t('venues.startPrefix'))} ${escapeHtml(formatDate(ms.start_by))}</div>` : ''}
                 </td>
-                <td style="max-width:175px;">
+                <td>
                   <div style="font-size:12.5px;">${escapeHtml(v.apc?.current_cost_label || '—')}</div>
                 </td>
                 <td>
                   <span class="${statusBadgeClass(v.verification?.status)}">${escapeHtml(v.verification?.status || 'ok')}</span>
                 </td>
-                <td style="text-align:right; white-space:nowrap;">
-                  <button class="btn btn-sm" data-action="open-venue" data-venue-id="${escapeHtml(v.id)}">${escapeHtml(t('common.open'))}</button>
-                  <button class="btn btn-sm btn-ghost" data-action="archive-venue" data-venue-id="${escapeHtml(v.id)}">${escapeHtml(t('common.archive'))}</button>
+                <td style="text-align:right;">
+                  <div class="catalog-actions">
+                    <button class="btn btn-sm" data-action="open-venue" data-venue-id="${escapeHtml(v.id)}">${escapeHtml(t('common.open'))}</button>
+                    <button class="btn btn-sm btn-ghost" data-action="archive-venue" data-venue-id="${escapeHtml(v.id)}">${escapeHtml(t('common.archive'))}</button>
+                  </div>
                 </td>
               </tr>
               `;

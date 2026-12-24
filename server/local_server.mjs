@@ -15,7 +15,9 @@ const DIST_DIR = path.join(ROOT, 'dist');
 const DATA_DIR = path.join(ROOT, 'data');
 const VENUES_PATH = path.join(DATA_DIR, 'venues.json');
 const SAMPLE_WS_PATH = path.join(DATA_DIR, 'workspace.sample.json');
-const LOCAL_WS_PATH = path.join(DATA_DIR, 'workspace.local.json');
+const LOCAL_WS_PATH = process.env.PUBRADAR_WORKSPACE_PATH
+  ? path.resolve(process.env.PUBRADAR_WORKSPACE_PATH)
+  : path.join(DATA_DIR, 'workspace.local.json');
 const REPORT_PATH = path.join(DATA_DIR, 'verification_report.json');
 const PORT = Number(process.env.PORT || 4173);
 const HOST = process.env.HOST || '127.0.0.1';
@@ -69,7 +71,16 @@ function ensureLocalWorkspace() {
         JSON.stringify(
           {
             schema_version: 1,
-            researcher_profile: { name: 'Researcher', affiliation: '', language: 'en', crui_care_enabled: false, default_lead_weeks: 8 },
+            researcher_profile: {
+              name: 'Researcher',
+              affiliation: '',
+              research_domain: 'Robotics & AI',
+              use_default_catalog: true,
+              onboarding_dismissed: false,
+              language: 'en',
+              crui_care_enabled: false,
+              default_lead_weeks: 8,
+            },
             archived_venues: [],
             custom_venues: [],
             venue_checklists: {},

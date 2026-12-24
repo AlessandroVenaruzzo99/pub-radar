@@ -5,6 +5,7 @@ from __future__ import annotations
 
 import argparse
 import json
+import os
 import subprocess
 import sys
 from datetime import date, datetime, timezone
@@ -24,11 +25,19 @@ LOCAL_WORKSPACE_PATH = ROOT / "data" / "workspace.local.json"
 REPORT_PATH = ROOT / "data" / "verification_report.json"
 
 
+def get_default_workspace_path() -> Path:
+    env_path = os.environ.get("PUBRADAR_WORKSPACE_PATH", "").strip()
+    if env_path:
+        return Path(env_path).expanduser().resolve()
+    return LOCAL_WORKSPACE_PATH
+
+
 def today_iso() -> str:
     return date.today().isoformat()
 
 
-def load_workspace(workspace_path: Path = LOCAL_WORKSPACE_PATH) -> dict[str, Any]:
+def load_workspace(workspace_path: Path | None = None) -> dict[str, Any]:
+    workspace_path = workspace_path or get_default_workspace_path()
     if not workspace_path.exists():
         if SAMPLE_WORKSPACE_PATH.exists():
             data = json.loads(SAMPLE_WORKSPACE_PATH.read_text(encoding="utf-8"))
@@ -40,6 +49,7 @@ def load_workspace(workspace_path: Path = LOCAL_WORKSPACE_PATH) -> dict[str, Any
                     "affiliation": "",
                     "research_domain": "Robotics & AI",
                     "use_default_catalog": True,
+                    "onboarding_dismissed": False,
                     "crui_care_enabled": False,
                     "default_lead_weeks": 8,
                     "default_reminder_minutes": 30,
@@ -55,7 +65,8 @@ def load_workspace(workspace_path: Path = LOCAL_WORKSPACE_PATH) -> dict[str, Any
     return json.loads(workspace_path.read_text(encoding="utf-8"))
 
 
-def save_workspace(workspace: dict[str, Any], workspace_path: Path = LOCAL_WORKSPACE_PATH) -> None:
+def save_workspace(workspace: dict[str, Any], workspace_path: Path | None = None) -> None:
+    workspace_path = workspace_path or get_default_workspace_path()
     workspace_path.parent.mkdir(parents=True, exist_ok=True)
     workspace_path.write_text(json.dumps(workspace, ensure_ascii=False, indent=2) + "\n", encoding="utf-8")
 
@@ -95,7 +106,8 @@ def load_verification_report() -> dict[str, Any]:
     return json.loads(REPORT_PATH.read_text(encoding="utf-8"))
 
 
-def archive_venue_by_id(venue_id: str, reason: str = "", workspace_path: Path = LOCAL_WORKSPACE_PATH) -> dict[str, Any]:
+def archive_venue_by_id(venue_id: str, reason: str = "", workspace_path: Path | None = None) -> dict[str, Any]:
+    workspace_path = workspace_path or get_default_workspace_path()
     ws = load_workspace(workspace_path)
     _, venues = get_all_venues(ws)
     if not any(v["id"] == venue_id for v in venues):
@@ -113,7 +125,8 @@ def archive_venue_by_id(venue_id: str, reason: str = "", workspace_path: Path = 
     return {"status": "already_archived", "entry": archived[venue_id], "archived_count": len(archived)}
 
 
-def restore_venue_by_id(venue_id: str, workspace_path: Path = LOCAL_WORKSPACE_PATH) -> dict[str, Any]:
+def restore_venue_by_id(venue_id: str, workspace_path: Path | None = None) -> dict[str, Any]:
+    workspace_path = workspace_path or get_default_workspace_path()
     ws = load_workspace(workspace_path)
     new_list = []
     removed = False
@@ -314,7 +327,8 @@ def _normalize_custom_venue(payload: dict[str, Any]) -> dict[str, Any]:
     }
 
 
-def upsert_custom_venue_record(payload: dict[str, Any], workspace_path: Path = LOCAL_WORKSPACE_PATH) -> dict[str, Any]:
+def upsert_custom_venue_record(payload: dict[str, Any], workspace_path: Path | None = None) -> dict[str, Any]:
+    workspace_path = workspace_path or get_default_workspace_path()
     venue = _normalize_custom_venue(payload)
     ws = load_workspace(workspace_path)
     custom_list = ws.setdefault("custom_venues", [])
@@ -329,7 +343,8 @@ def upsert_custom_venue_record(payload: dict[str, Any], workspace_path: Path = L
     return {"status": status, "venue": venue, "custom_venues_count": len(custom_list)}
 
 
-def batch_upsert_custom_venues_records(venues_list: list[dict[str, Any]], workspace_path: Path = LOCAL_WORKSPACE_PATH) -> dict[str, Any]:
+def batch_upsert_custom_venues_records(venues_list: list[dict[str, Any]], workspace_path: Path | None = None) -> dict[str, Any]:
+    workspace_path = workspace_path or get_default_workspace_path()
     if not isinstance(venues_list, list) or len(venues_list) == 0:
         raise ValueError("'venues' must be a non-empty array of venue objects.")
     normalized = [_normalize_custom_venue(item) for item in venues_list]
@@ -355,7 +370,8 @@ def batch_upsert_custom_venues_records(venues_list: list[dict[str, Any]], worksp
     }
 
 
-def delete_custom_venue_by_id(venue_id: str, workspace_path: Path = LOCAL_WORKSPACE_PATH) -> dict[str, Any]:
+def delete_custom_venue_by_id(venue_id: str, workspace_path: Path | None = None) -> dict[str, Any]:
+    workspace_path = workspace_path or get_default_workspace_path()
     ws = load_workspace(workspace_path)
     custom_list = ws.get("custom_venues", [])
     new_custom = [item for item in custom_list if item.get("id") != venue_id]
@@ -370,13 +386,21 @@ def delete_custom_venue_by_id(venue_id: str, workspace_path: Path = LOCAL_WORKSP
     return {"status": "deleted", "venue_id": venue_id, "custom_venues_count": len(new_custom)}
 
 
-def configure_workspace_domain_record(payload: dict[str, Any], workspace_path: Path = LOCAL_WORKSPACE_PATH) -> dict[str, Any]:
+def configure_workspace_domain_record(payload: dict[str, Any], workspace_path: Path | None = None) -> dict[str, Any]:
+    workspace_path = workspace_path or get_default_workspace_path()
     ws = load_workspace(workspace_path)
     profile = ws.setdefault("researcher_profile", {})
     if payload.get("research_domain") is not None:
         profile["research_domain"] = str(payload["research_domain"]).strip() or "Custom Domain"
+        profile["onboarding_dismissed"] = True
     if payload.get("use_default_catalog") is not None:
-        profile["use_default_catalog"] = bool(payload["use_default_catalog"])
+        use_default = bool(payload["use_default_catalog"])
+        profile["use_default_catalog"] = use_default
+        profile["onboarding_dismissed"] = True
+        if use_default and payload.get("research_domain") is None:
+            cur_dom = str(profile.get("research_domain") or "").strip()
+            if not cur_dom or cur_dom == "Custom Domain":
+                profile["research_domain"] = "Robotics & AI"
     if payload.get("name") is not None:
         profile["name"] = str(payload["name"]).strip()
     if payload.get("affiliation") is not None:
@@ -403,7 +427,8 @@ def configure_workspace_domain_record(payload: dict[str, Any], workspace_path: P
     }
 
 
-def upsert_paper_record(payload: dict[str, Any], workspace_path: Path = LOCAL_WORKSPACE_PATH) -> dict[str, Any]:
+def upsert_paper_record(payload: dict[str, Any], workspace_path: Path | None = None) -> dict[str, Any]:
+    workspace_path = workspace_path or get_default_workspace_path()
     ws = load_workspace(workspace_path)
     pid = (payload.get("id") or "").strip()
     if not pid:
@@ -459,8 +484,9 @@ def save_ai_evaluation(
     recommended_cascade: list[str],
     source: str = "antigravity-mcp",
     apply_cascade: bool = False,
-    workspace_path: Path = LOCAL_WORKSPACE_PATH,
+    workspace_path: Path | None = None,
 ) -> dict[str, Any]:
+    workspace_path = workspace_path or get_default_workspace_path()
     ws = load_workspace(workspace_path)
     paper = next((p for p in ws.get("papers", []) if p.get("id") == paper_id), None)
     if not paper:

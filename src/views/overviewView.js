@@ -35,6 +35,9 @@ export function renderOverviewView(ctx) {
   const domain = workspace?.researcher_profile?.research_domain || 'Robotics & AI';
   const useDefaultCatalog = workspace?.researcher_profile?.use_default_catalog !== false;
   const showDomainBadge = !useDefaultCatalog || domain !== 'Robotics & AI';
+  const showOnboarding = !workspace?.researcher_profile?.onboarding_dismissed
+    && useDefaultCatalog
+    && (workspace?.custom_venues || []).length === 0;
 
   return `
     <div class="page-header">
@@ -50,6 +53,27 @@ export function renderOverviewView(ctx) {
         <button class="btn btn-primary" data-action="goto-view" data-view="matcher">${escapeHtml(t('overview.ctaMatcher'))}</button>
       </div>
     </div>
+
+    ${showOnboarding ? `
+      <section class="onboarding-banner" role="region" aria-label="${escapeHtml(t('overview.onboardingTitle'))}">
+        <div class="onboarding-banner-text">
+          <div class="onboarding-banner-title">${escapeHtml(t('overview.onboardingTitle'))}</div>
+          <p class="onboarding-banner-body">${t('overview.onboardingBody')}</p>
+        </div>
+        <div class="onboarding-controls">
+          <input
+            class="input onboarding-domain-input"
+            id="onboarding-domain-input"
+            type="text"
+            placeholder="${escapeHtml(t('overview.onboardingDomainPh'))}"
+            aria-label="${escapeHtml(t('overview.onboardingDomainPh'))}"
+          />
+          <button type="button" class="btn btn-sm btn-primary" data-action="quick-start-domain">${escapeHtml(t('overview.onboardingStartBlank'))}</button>
+          <button type="button" class="btn btn-sm" data-action="open-pack-paste-in-sync">${escapeHtml(t('overview.onboardingImportBtn'))}</button>
+          <button type="button" class="btn btn-sm btn-ghost" data-action="dismiss-onboarding">${escapeHtml(t('overview.onboardingKeepBtn'))}</button>
+        </div>
+      </section>
+    ` : ''}
 
     <div class="kpi-strip">
       <div class="kpi-card">

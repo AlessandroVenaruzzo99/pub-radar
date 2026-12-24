@@ -6,6 +6,7 @@
     "institution_email_domain": "university.edu",
     "research_domain": "Robotics & AI",
     "use_default_catalog": true,
+    "onboarding_dismissed": false,
     "language": "en",
     "crui_care_enabled": true,
     "default_lead_weeks": 8,

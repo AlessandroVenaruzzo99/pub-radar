@@ -180,6 +180,7 @@ export function renderVenueDrawer(venue, ctx) {
             <button class="btn btn-sm" data-action="use-venue-in-matcher" data-venue-id="${escapeHtml(venue.id)}">${escapeHtml(t('drawer.useInMatcher'))}</button>
           </div>
           <div style="display:flex; gap:8px; flex-wrap:wrap;">
+            ${venue.custom ? `<button class="btn btn-sm" data-action="edit-custom-venue" data-venue-id="${escapeHtml(venue.id)}">${escapeHtml(t('drawer.editCustomVenue'))}</button>` : ''}
             ${venue.custom ? `<button class="btn btn-sm btn-danger" data-action="delete-custom-venue" data-venue-id="${escapeHtml(venue.id)}">${escapeHtml(t('drawer.deleteCustomVenue'))}</button>` : ''}
             ${isArchived
               ? `<button class="btn btn-sm btn-primary" data-action="restore-venue" data-venue-id="${escapeHtml(venue.id)}">${escapeHtml(t('drawer.restoreVenue'))}</button>`
