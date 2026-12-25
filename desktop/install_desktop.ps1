@@ -1,6 +1,9 @@
 param(
   [switch]$WithAntigravityPlugin,
-  [switch]$WithAntigravityMcp
+  [switch]$WithAntigravityMcp,
+  [switch]$WithClaude,
+  [switch]$WithChatGPT,
+  [switch]$WithAllAI
 )
 
 $ErrorActionPreference = "Stop"
@@ -53,20 +56,36 @@ $Shortcut.Description = "PubRadar — Local-first Academic Publication Workbench
 $Shortcut.Save()
 Write-Host "[OK] Created Windows Desktop shortcut: $ShortcutPath"
 
-if ($WithAntigravityPlugin) {
-  Write-Host "==> Installing Antigravity Plugin (MCP + Skill)..."
-  & $PythonExe (Join-Path $RootDir "scripts\setup_antigravity.py") --mode plugin
-}
+if ($WithAllAI) {
+  Write-Host "==> Installing PubRadar integrations for Antigravity, Claude, and ChatGPT / Codex..."
+  & $PythonExe (Join-Path $RootDir "scripts\setup_antigravity.py") --mode all
+} else {
+  if ($WithAntigravityPlugin) {
+    Write-Host "==> Installing Antigravity Plugin (MCP + Skill)..."
+    & $PythonExe (Join-Path $RootDir "scripts\setup_antigravity.py") --mode plugin
+  }
 
-if ($WithAntigravityMcp) {
-  Write-Host "==> Installing Antigravity Global MCP config..."
-  & $PythonExe (Join-Path $RootDir "scripts\setup_antigravity.py") --mode mcp
+  if ($WithAntigravityMcp) {
+    Write-Host "==> Installing Antigravity Global MCP config..."
+    & $PythonExe (Join-Path $RootDir "scripts\setup_antigravity.py") --mode mcp
+  }
+
+  if ($WithClaude) {
+    Write-Host "==> Installing Claude Desktop / Cowork & Claude Code integration..."
+    & $PythonExe (Join-Path $RootDir "scripts\setup_antigravity.py") --mode claude
+    & $PythonExe (Join-Path $RootDir "scripts\setup_antigravity.py") --mode claude-code
+  }
+
+  if ($WithChatGPT) {
+    Write-Host "==> Installing ChatGPT Desktop / Codex CLI integration..."
+    & $PythonExe (Join-Path $RootDir "scripts\setup_antigravity.py") --mode chatgpt
+  }
 }
 
 Write-Host ""
 Write-Host "PubRadar installation complete!"
 Write-Host "  - Double-click 'PubRadar' on your Desktop to launch."
 Write-Host "  - Optional: click 'Install PubRadar' in Chrome/Edge to run as a standalone PWA window."
-if (-not $WithAntigravityPlugin -and -not $WithAntigravityMcp) {
-  Write-Host "  - To connect Antigravity: $PythonExe scripts\setup_antigravity.py --mode plugin"
+if (-not $WithAllAI -and -not $WithAntigravityPlugin -and -not $WithAntigravityMcp -and -not $WithClaude -and -not $WithChatGPT) {
+  Write-Host "  - To connect Antigravity, Claude & ChatGPT/Codex: $PythonExe scripts\setup_antigravity.py --mode all"
 }

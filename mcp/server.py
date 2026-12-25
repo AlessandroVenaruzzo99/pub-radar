@@ -2,7 +2,8 @@
 """Zero-dependency Stdio JSON-RPC 2.0 MCP server for PubRadar (Python 3.12 stdlib only).
 
 Supports both newline-delimited JSON and Content-Length framed JSON-RPC 2.0 so it works
-seamlessly with Antigravity Desktop, Claude Desktop / Cowork, Cursor, and MCP Inspector.
+seamlessly with Antigravity, Claude Desktop / Cowork / Claude Code, ChatGPT Desktop / Web / Codex CLI,
+Cursor, and MCP Inspector.
 """
 
 from __future__ import annotations
@@ -18,7 +19,12 @@ SCRIPTS_DIR = ROOT / "scripts"
 if str(SCRIPTS_DIR) not in sys.path:
     sys.path.insert(0, str(SCRIPTS_DIR))
 
-from matcher_engine import compute_milestones, export_ics, match_venues  # noqa: E402
+from matcher_engine import (  # noqa: E402
+    compute_milestones,
+    export_ics,
+    match_venues,
+    venue_acceptance_summary,
+)
 from pubradar_cli import (  # noqa: E402
     _compact_match,
     archive_venue_by_id,
@@ -37,7 +43,7 @@ from pubradar_cli import (  # noqa: E402
 
 SERVER_INFO = {
     "name": "pub-radar",
-    "version": "1.2.0",
+    "version": "1.3.0",
 }
 
 PROTOCOL_VERSION = "2024-11-05"
@@ -118,6 +124,7 @@ VENUE_OBJECT_SCHEMA: dict[str, Any] = {
 TOOLS: list[dict[str, Any]] = [
     {
         "name": "search_and_match_venues",
+        "annotations": {"readOnlyHint": True},
         "description": (
             "Search and rank conferences and APC-free journals against a paper topic, keywords, or abstract "
             "plus Theoretical / Applied / Industrial weights (0-100). Returns matched official Aims & Scope "
@@ -143,6 +150,7 @@ TOOLS: list[dict[str, Any]] = [
     },
     {
         "name": "list_venues",
+        "annotations": {"readOnlyHint": True},
         "description": "List PubRadar venues (conferences, APC-waiver journals, Diamond OA, CRUI-CARE, anti-trap) with deadlines, ranking labels, and verified official acceptance rates ('Not published' when unavailable).",
         "inputSchema": {
             "type": "object",
@@ -159,6 +167,7 @@ TOOLS: list[dict[str, Any]] = [
     },
     {
         "name": "get_venue_details",
+        "annotations": {"readOnlyHint": True},
         "description": "Return full verified metadata, official Aims & Scope, links, APC terms, rankings, verified official historical acceptance rate ('Not published' when unavailable), checklist, and submission milestones for a venue ID.",
         "inputSchema": {
             "type": "object",
@@ -241,6 +250,7 @@ TOOLS: list[dict[str, Any]] = [
     },
     {
         "name": "list_papers",
+        "annotations": {"readOnlyHint": True},
         "description": "List all papers saved in the local PubRadar workspace along with their Cascade Ladders and AI evaluations.",
         "inputSchema": {"type": "object", "properties": {}},
     },
@@ -315,10 +325,235 @@ TOOLS: list[dict[str, Any]] = [
     },
     {
         "name": "get_verification_status",
+        "annotations": {"readOnlyHint": True},
         "description": "Return the latest autonomous weekly verification report summary and urgent/changed/expired venues.",
         "inputSchema": {"type": "object", "properties": {}},
     },
+    {
+        "name": "search",
+        "annotations": {"readOnlyHint": True},
+        "description": (
+            "OpenAI ChatGPT Connectors / Deep Research compatible search across active PubRadar venues "
+            "and saved papers. Returns {results: [{id, title, url}]} for citation-backed retrieval with fetch."
+        ),
+        "inputSchema": {
+            "type": "object",
+            "properties": {
+                "query": {"type": "string", "description": "Search query matching venues, scopes, topics, or saved papers."},
+            },
+            "required": ["query"],
+        },
+    },
+    {
+        "name": "fetch",
+        "annotations": {"readOnlyHint": True},
+        "description": (
+            "OpenAI ChatGPT Connectors / Deep Research compatible document fetch for a PubRadar venue or paper ID "
+            "(accepts 'venue:<id>', 'paper:<id>', or a raw ID). Returns {id, title, text, url, metadata}."
+        ),
+        "inputSchema": {
+            "type": "object",
+            "properties": {
+                "id": {"type": "string", "description": "Document ID returned by search (e.g., 'venue:iros-2027' or 'paper:<id>')."},
+            },
+            "required": ["id"],
+        },
+    },
 ]
+
+
+DEFAULT_CANONICAL_BASE = "https://alessandrovenaruzzo99.github.io/pub-radar/"
+
+
+def _canonical_venue_url(v: dict[str, Any]) -> str:
+    links = v.get("links") or {}
+    for key in ("cfp_or_scope", "homepage", "guidelines_or_apc", "indexing"):
+        val = str(links.get(key) or "").strip()
+        if val.startswith("http://") or val.startswith("https://"):
+            return val
+    return f"{DEFAULT_CANONICAL_BASE}#venue-{v['id']}"
+
+
+def _canonical_paper_url(p: dict[str, Any]) -> str:
+    repo_url = str(p.get("repo_url") or "").strip()
+    if repo_url.startswith("http://") or repo_url.startswith("https://"):
+        return repo_url
+    return f"{DEFAULT_CANONICAL_BASE}#paper-{p['id']}"
+
+
+def _openai_search(
+    query: str,
+    venues: list[dict[str, Any]],
+    archived_ids: set[str],
+    papers: list[dict[str, Any]],
+) -> dict[str, Any]:
+    q = str(query or "").strip()
+    results: list[dict[str, str]] = []
+
+    matched = match_venues(
+        venues=venues,
+        query=q,
+        archived_ids=archived_ids,
+        top_k=10,
+    )
+    venue_hits = [r["venue"] for r in matched.get("results", [])]
+    if not venue_hits:
+        venue_hits = [
+            v for v in venues if v["id"] not in archived_ids and v.get("category") != "anti_trap"
+        ][:5]
+
+    for v in venue_hits:
+        rank_label = (v.get("rankings") or {}).get("community_label") or v.get("category", "")
+        results.append({
+            "id": f"venue:{v['id']}",
+            "title": f"{v['short_name']} — {v['name']} ({rank_label})",
+            "url": _canonical_venue_url(v),
+        })
+
+    q_lower = q.lower()
+    tokens = [tok for tok in q_lower.replace(",", " ").split() if len(tok) >= 2]
+    for p in papers:
+        haystack = " ".join([
+            str(p.get("title") or ""),
+            str(p.get("abstract") or ""),
+            " ".join(str(t) for t in (p.get("topics") or [])),
+        ]).lower()
+        if not q_lower or q_lower in haystack or any(tok in haystack for tok in tokens):
+            results.append({
+                "id": f"paper:{p['id']}",
+                "title": f"Paper: {p.get('title', p['id'])}",
+                "url": _canonical_paper_url(p),
+            })
+
+    return {"results": results}
+
+
+def _openai_fetch(
+    doc_id: str,
+    venues: list[dict[str, Any]],
+    archived_ids: set[str],
+    papers: list[dict[str, Any]],
+) -> dict[str, Any]:
+    raw_id = str(doc_id or "").strip()
+    if not raw_id:
+        raise ValueError("Document ID is required")
+
+    target_kind: str | None = None
+    lookup_id = raw_id
+    if raw_id.startswith("venue:"):
+        target_kind = "venue"
+        lookup_id = raw_id.split(":", 1)[1]
+    elif raw_id.startswith("paper:"):
+        target_kind = "paper"
+        lookup_id = raw_id.split(":", 1)[1]
+
+    if target_kind in (None, "venue"):
+        v = next((x for x in venues if x["id"] == lookup_id), None)
+        if v:
+            ms = compute_milestones(v)
+            acc = venue_acceptance_summary(v)
+            rankings = v.get("rankings") or {}
+            apc = v.get("apc") or {}
+            links = v.get("links") or {}
+            acc_text = (
+                f"{acc['display']} (exact official, as of {acc.get('as_of') or 'N/A'})"
+                if acc.get("is_exact")
+                else f"{acc.get('display') or 'Not officially published'} (conservative 10% worst-case range: {acc.get('band')})"
+            )
+            indexing_flags = ", ".join([
+                f"Scopus={'yes' if rankings.get('indexed_scopus') else 'no'}",
+                f"WoS={'yes' if rankings.get('indexed_wos') else 'no'}",
+                f"DOAJ={'yes' if rankings.get('indexed_doaj') else 'no'}",
+            ])
+            lines = [
+                f"{v['short_name']} — {v['name']}",
+                f"Type: {v.get('type')} | Category: {v.get('category')} | Publisher: {v.get('publisher') or 'N/A'}",
+                f"Ranking: {rankings.get('community_label') or 'N/A'} (Tier {rankings.get('tier', 'N/A')}) | Indexing: {indexing_flags}",
+                f"Paper / Waiver Deadline: {ms.get('paper_deadline') or 'Rolling / TBD'} | Start by: {ms.get('start_by') or 'N/A'}",
+                f"APC / Cost: {apc.get('current_cost_label') or apc.get('model') or 'N/A'}",
+                f"Acceptance Rate: {acc_text}",
+                f"Location: {v.get('location') or 'N/A'} | Event Dates: {v.get('event_dates') or 'N/A'}",
+                "",
+                "Official Aims & Scope / CFP:",
+                str(v.get("aims_scope") or "No description provided."),
+            ]
+            if v.get("topics"):
+                lines.extend(["", f"Topics: {', '.join(str(t) for t in v['topics'])}"])
+            if v.get("procedure_checklist"):
+                lines.extend(["", "Submission Checklist:"])
+                for item in v["procedure_checklist"]:
+                    lines.append(f"- {item}")
+            link_lines = [f"- {k}: {val}" for k, val in links.items() if val]
+            if link_lines:
+                lines.extend(["", "Official Links:", *link_lines])
+
+            return {
+                "id": f"venue:{v['id']}",
+                "title": f"{v['short_name']} — {v['name']}",
+                "text": "\n".join(lines),
+                "url": _canonical_venue_url(v),
+                "metadata": {
+                    "kind": "venue",
+                    "venue_id": v["id"],
+                    "type": v.get("type"),
+                    "category": v.get("category"),
+                    "tier": rankings.get("tier"),
+                    "paper_deadline": ms.get("paper_deadline"),
+                    "start_by": ms.get("start_by"),
+                    "archived": v["id"] in archived_ids,
+                    "acceptance_rate": v.get("acceptance_rate"),
+                    "indexed_scopus": rankings.get("indexed_scopus"),
+                    "indexed_wos": rankings.get("indexed_wos"),
+                    "indexed_doaj": rankings.get("indexed_doaj"),
+                },
+            }
+
+    if target_kind in (None, "paper"):
+        p = next((x for x in papers if x["id"] == lookup_id), None)
+        if p:
+            orient = p.get("orientation") or {}
+            lines = [
+                f"Paper: {p.get('title', p['id'])}",
+                f"Stage: {p.get('stage') or 'idea'} | Ready in: {p.get('ready_in_weeks', 'N/A')} weeks",
+                f"Orientation (T/A/I): {orient.get('theoretical', 50)} / {orient.get('applied', 50)} / {orient.get('industrial', 50)}",
+                f"Topics: {', '.join(str(t) for t in (p.get('topics') or [])) or 'N/A'}",
+                "",
+                "Abstract:",
+                str(p.get("abstract") or "No abstract provided."),
+            ]
+            cascade = p.get("cascade") or []
+            if cascade:
+                lines.extend(["", "Cascade Ladder:"])
+                for step in cascade:
+                    lines.append(
+                        f"- Tier {step.get('tier', '?')}: {step.get('venue_id')} [{step.get('status', 'queued')}] {step.get('notes') or ''}".strip()
+                    )
+            ai_eval = p.get("ai_evaluation")
+            if isinstance(ai_eval, dict):
+                lines.extend([
+                    "",
+                    (
+                        f"AI Evaluation ({ai_eval.get('source', 'mcp')}): "
+                        f"Novelty={ai_eval.get('novelty_score')}/100, "
+                        f"Methodology={ai_eval.get('methodological_score')}/100, "
+                        f"Experiments={ai_eval.get('experimental_score')}/100"
+                    ),
+                    str(ai_eval.get("summary") or ""),
+                ])
+            return {
+                "id": f"paper:{p['id']}",
+                "title": p.get("title", p["id"]),
+                "text": "\n".join(lines),
+                "url": _canonical_paper_url(p),
+                "metadata": {
+                    "kind": "paper",
+                    "paper_id": p["id"],
+                    "stage": p.get("stage"),
+                    "target_venue_id": p.get("target_venue_id"),
+                },
+            }
+
+    raise ValueError(f"Document not found: {raw_id}")
 
 
 def call_tool(name: str, args: dict[str, Any]) -> Any:
@@ -459,6 +694,22 @@ def call_tool(name: str, args: dict[str, Any]) -> Any:
             "flagged": flagged[:25],
         }
 
+    if name == "search":
+        return _openai_search(
+            query=str(args.get("query", "")),
+            venues=venues,
+            archived_ids=archived_ids,
+            papers=list(ws.get("papers") or []),
+        )
+
+    if name == "fetch":
+        return _openai_fetch(
+            doc_id=str(args.get("id", "")),
+            venues=venues,
+            archived_ids=archived_ids,
+            papers=list(ws.get("papers") or []),
+        )
+
     raise KeyError(f"Unknown tool: {name}")
 
 
@@ -529,13 +780,16 @@ def handle_request(req: dict[str, Any]) -> dict[str, Any] | None:
         tool_args = params.get("arguments") or {}
         try:
             data = call_tool(tool_name, tool_args)
+            result_payload: dict[str, Any] = {
+                "content": [{"type": "text", "text": json.dumps(data, ensure_ascii=False, indent=2)}],
+                "isError": False,
+            }
+            if isinstance(data, dict):
+                result_payload["structuredContent"] = data
             return {
                 "jsonrpc": "2.0",
                 "id": msg_id,
-                "result": {
-                    "content": [{"type": "text", "text": json.dumps(data, ensure_ascii=False, indent=2)}],
-                    "isError": False,
-                },
+                "result": result_payload,
             }
         except Exception as exc:  # noqa: BLE001
             return {

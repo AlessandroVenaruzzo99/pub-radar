@@ -44,6 +44,7 @@ const state = {
   venueModalOpen: false,
   editingVenueId: null,
   packPasteOpen: false,
+  mcpClientTab: 'antigravity',
   paperFormOpen: false,
   verifying: false,
   toast: null,
@@ -121,6 +122,7 @@ function buildCtx() {
     venuesState: state.venuesState,
     paperFormOpen: state.paperFormOpen,
     packPasteOpen: state.packPasteOpen,
+    mcpClientTab: state.mcpClientTab,
     leadWeeks,
   };
 }
@@ -645,6 +647,19 @@ document.addEventListener('click', async (ev) => {
       state.matcherState.targetPaperId = state.workspace.papers[0]?.id || '';
       await saveWs(t('toasts.demoReset'));
       renderApp();
+      break;
+    }
+    case 'set-mcp-client-tab': {
+      state.mcpClientTab = btn.dataset.client || 'antigravity';
+      renderApp();
+      break;
+    }
+    case 'copy-mcp-cmd': {
+      const el = document.getElementById('mcp-setup-cmd');
+      if (el && navigator.clipboard) {
+        await navigator.clipboard.writeText(el.textContent || '');
+        showToast(t('toasts.cmdCopied'));
+      }
       break;
     }
     case 'copy-mcp-config': {

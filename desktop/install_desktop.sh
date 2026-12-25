@@ -10,12 +10,18 @@ cd "$ROOT_DIR"
 
 WITH_PLUGIN=0
 WITH_MCP=0
+WITH_CLAUDE=0
+WITH_CHATGPT=0
+WITH_ALL_AI=0
 for arg in "$@"; do
   case "$arg" in
     --with-antigravity-plugin) WITH_PLUGIN=1 ;;
     --with-antigravity-mcp) WITH_MCP=1 ;;
+    --with-claude) WITH_CLAUDE=1 ;;
+    --with-chatgpt) WITH_CHATGPT=1 ;;
+    --with-all-ai) WITH_ALL_AI=1 ;;
     -h|--help)
-      echo "Usage: ./desktop/install_desktop.sh [--with-antigravity-plugin] [--with-antigravity-mcp]"
+      echo "Usage: ./desktop/install_desktop.sh [--with-antigravity-plugin] [--with-antigravity-mcp] [--with-claude] [--with-chatgpt] [--with-all-ai]"
       exit 0
       ;;
     *)
@@ -89,20 +95,36 @@ EOF
   echo "[OK] Registered application menu entry: $APP_ENTRY"
 fi
 
-if [ "$WITH_PLUGIN" -eq 1 ]; then
-  echo "==> Installing Antigravity Plugin (MCP + Skill)..."
-  python3 "$ROOT_DIR/scripts/setup_antigravity.py" --mode plugin
-fi
+if [ "$WITH_ALL_AI" -eq 1 ]; then
+  echo "==> Installing PubRadar integrations for Antigravity, Claude, and ChatGPT / Codex..."
+  python3 "$ROOT_DIR/scripts/setup_antigravity.py" --mode all
+else
+  if [ "$WITH_PLUGIN" -eq 1 ]; then
+    echo "==> Installing Antigravity Plugin (MCP + Skill)..."
+    python3 "$ROOT_DIR/scripts/setup_antigravity.py" --mode plugin
+  fi
 
-if [ "$WITH_MCP" -eq 1 ]; then
-  echo "==> Installing Antigravity Global MCP config..."
-  python3 "$ROOT_DIR/scripts/setup_antigravity.py" --mode mcp
+  if [ "$WITH_MCP" -eq 1 ]; then
+    echo "==> Installing Antigravity Global MCP config..."
+    python3 "$ROOT_DIR/scripts/setup_antigravity.py" --mode mcp
+  fi
+
+  if [ "$WITH_CLAUDE" -eq 1 ]; then
+    echo "==> Installing Claude Desktop / Cowork & Claude Code integration..."
+    python3 "$ROOT_DIR/scripts/setup_antigravity.py" --mode claude
+    python3 "$ROOT_DIR/scripts/setup_antigravity.py" --mode claude-code
+  fi
+
+  if [ "$WITH_CHATGPT" -eq 1 ]; then
+    echo "==> Installing ChatGPT Desktop / Codex CLI integration..."
+    python3 "$ROOT_DIR/scripts/setup_antigravity.py" --mode chatgpt
+  fi
 fi
 
 echo ""
 echo "PubRadar installation complete!"
 echo "  - Double-click the PubRadar icon on your Desktop to launch."
 echo "  - Optional: click 'Install PubRadar' in Chrome/Edge/Brave to run as a standalone PWA window."
-if [ "$WITH_PLUGIN" -eq 0 ] && [ "$WITH_MCP" -eq 0 ]; then
-  echo "  - To connect Antigravity: python3 scripts/setup_antigravity.py --mode plugin"
+if [ "$WITH_ALL_AI" -eq 0 ] && [ "$WITH_PLUGIN" -eq 0 ] && [ "$WITH_MCP" -eq 0 ] && [ "$WITH_CLAUDE" -eq 0 ] && [ "$WITH_CHATGPT" -eq 0 ]; then
+  echo "  - To connect Antigravity, Claude & ChatGPT/Codex: python3 scripts/setup_antigravity.py --mode all"
 fi

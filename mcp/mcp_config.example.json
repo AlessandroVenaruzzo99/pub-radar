@@ -30,6 +30,7 @@
     }
   },
   "claude_desktop_and_cowork": {
+    "description": "Merges PubRadar into Claude Desktop / Cowork JSON config.",
     "setup_command": "python3 scripts/setup_antigravity.py --mode claude",
     "config_path_macos": "~/Library/Application Support/Claude/claude_desktop_config.json",
     "config_path_windows": "%APPDATA%\\Claude\\claude_desktop_config.json",
@@ -44,5 +45,40 @@
         }
       }
     }
+  },
+  "claude_desktop_mcpb": {
+    "description": "One-click Claude Desktop Extension bundle (.mcpb, manifest v0.3).",
+    "build_command": "python3 scripts/build_claude_mcpb.py",
+    "output_artifact": "dist/pub-radar.mcpb",
+    "install_hint": "Double-click dist/pub-radar.mcpb or drag into Claude Desktop > Settings > Extensions."
+  },
+  "claude_code_plugin": {
+    "description": "Native Claude Code plugin defined by .claude-plugin/plugin.json, .mcp.json, and skills/pub-radar/SKILL.md.",
+    "setup_command": "python3 scripts/setup_antigravity.py --mode claude-code",
+    "launch_command": "claude --plugin-dir /ABSOLUTE/PATH/TO/pub-radar",
+    "config_path": ".mcp.json",
+    "content": {
+      "mcpServers": {
+        "pub-radar": {
+          "command": "python3",
+          "args": [
+            "${CLAUDE_PLUGIN_ROOT}/mcp/server.py"
+          ]
+        }
+      }
+    }
+  },
+  "chatgpt_desktop_and_codex_toml": {
+    "description": "Local STDIO MCP for OpenAI Codex CLI and ChatGPT Desktop (Settings > MCP servers > Add server > STDIO).",
+    "setup_command": "python3 scripts/setup_antigravity.py --mode chatgpt",
+    "config_path": "~/.codex/config.toml",
+    "toml_snippet": "[mcp_servers.pub-radar]\ncommand = \"python3\"\nargs = [\"/ABSOLUTE/PATH/TO/pub-radar/mcp/server.py\"]\n"
+  },
+  "chatgpt_web_streamable_http": {
+    "description": "Streamable HTTP MCP endpoint for ChatGPT Web Connectors & Deep Research (includes native search + fetch with citation URLs).",
+    "start_command": "python3 mcp/http_server.py --port 8765 --token YOUR_SECRET",
+    "tunnel_command": "cloudflared tunnel --url http://127.0.0.1:8765",
+    "endpoint_template": "https://<your-tunnel-host>/mcp",
+    "health_check": "http://127.0.0.1:8765/health"
   }
 }

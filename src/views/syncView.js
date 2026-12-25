@@ -12,14 +12,20 @@ export function renderSyncView(ctx) {
     leadWeeks,
     baseVenuesCount = 54,
     packPasteOpen = false,
+    mcpClientTab = 'antigravity',
   } = ctx;
   const summary = verification?.summary || {};
   const items = verification?.items || [];
-  const mcpPath = repoPath ? `${repoPath}/mcp/server.py` : '/ABSOLUTE/PATH/TO/pub-radar/mcp/server.py';
+  const repoDir = repoPath || '/ABSOLUTE/PATH/TO/pub-radar';
+  const mcpPath = `${repoDir}/mcp/server.py`;
   const domain = workspace?.researcher_profile?.research_domain || 'Robotics & AI';
   const useDefaultCatalog = workspace?.researcher_profile?.use_default_catalog !== false;
 
-  const mcpSnippet = JSON.stringify(
+  const activeClient = ['antigravity', 'claude', 'chatgpt'].includes(mcpClientTab)
+    ? mcpClientTab
+    : 'antigravity';
+
+  const jsonSnippet = JSON.stringify(
     {
       mcpServers: {
         'pub-radar': {
@@ -31,6 +37,83 @@ export function renderSyncView(ctx) {
     null,
     2,
   );
+
+  const codexTomlSnippet = [
+    '[mcp_servers.pub-radar]',
+    'command = "python3"',
+    `args = [${JSON.stringify(mcpPath)}]`,
+  ].join('\n');
+
+  const httpServerCmd = [
+    'python3 mcp/http_server.py --port 8765 --token YOUR_SECRET',
+    '# Expose over HTTPS: cloudflared tunnel --url http://127.0.0.1:8765',
+    '# Paste https://<tunnel-host>/mcp into ChatGPT Settings > Connectors',
+  ].join('\n');
+
+  let clientPanelHtml = '';
+  if (activeClient === 'antigravity') {
+    clientPanelHtml = `
+      <div class="stack" style="gap:12px;">
+        <div>
+          <div style="display:flex; justify-content:space-between; align-items:center; gap:8px; margin-bottom:4px; flex-wrap:wrap;">
+            <span class="field-label" style="margin:0;">${escapeHtml(t('sync.mcpPluginCmdLabel'))}</span>
+            <button type="button" class="btn btn-sm" data-action="copy-mcp-cmd">${escapeHtml(t('sync.copyCmdBtn'))}</button>
+          </div>
+          <pre class="code-block" id="mcp-setup-cmd">python3 scripts/setup_antigravity.py --mode plugin</pre>
+          <div class="row-sub" style="margin-top:4px;">${t('sync.mcpAllHint')}</div>
+        </div>
+        <div>
+          <div class="field-label" style="margin-bottom:4px;">${t('sync.mcpDirectLabel')}</div>
+          <pre class="code-block" id="mcp-config-snippet">${escapeHtml(jsonSnippet)}</pre>
+        </div>
+      </div>
+    `;
+  } else if (activeClient === 'claude') {
+    clientPanelHtml = `
+      <div class="stack" style="gap:12px;">
+        <div>
+          <div style="display:flex; justify-content:space-between; align-items:center; gap:8px; margin-bottom:4px; flex-wrap:wrap;">
+            <span class="field-label" style="margin:0;">${escapeHtml(t('sync.claudeAutoLabel'))}</span>
+            <button type="button" class="btn btn-sm" data-action="copy-mcp-cmd">${escapeHtml(t('sync.copyCmdBtn'))}</button>
+          </div>
+          <pre class="code-block" id="mcp-setup-cmd">python3 scripts/setup_antigravity.py --mode claude</pre>
+        </div>
+        <div>
+          <div class="field-label" style="margin-bottom:4px;">${escapeHtml(t('sync.claudeMcpbLabel'))}</div>
+          <pre class="code-block">python3 scripts/build_claude_mcpb.py</pre>
+        </div>
+        <div>
+          <div class="field-label" style="margin-bottom:4px;">${escapeHtml(t('sync.claudeCodeLabel'))}</div>
+          <pre class="code-block">claude --plugin-dir ${escapeHtml(repoDir)}</pre>
+        </div>
+        <div>
+          <div class="field-label" style="margin-bottom:4px;">${t('sync.claudeDirectLabel')}</div>
+          <pre class="code-block" id="mcp-config-snippet">${escapeHtml(jsonSnippet)}</pre>
+        </div>
+      </div>
+    `;
+  } else {
+    clientPanelHtml = `
+      <div class="stack" style="gap:12px;">
+        <div>
+          <div style="display:flex; justify-content:space-between; align-items:center; gap:8px; margin-bottom:4px; flex-wrap:wrap;">
+            <span class="field-label" style="margin:0;">${escapeHtml(t('sync.chatgptStdioLabel'))}</span>
+            <button type="button" class="btn btn-sm" data-action="copy-mcp-cmd">${escapeHtml(t('sync.copyCmdBtn'))}</button>
+          </div>
+          <pre class="code-block" id="mcp-setup-cmd">python3 scripts/setup_antigravity.py --mode chatgpt</pre>
+        </div>
+        <div>
+          <div class="field-label" style="margin-bottom:4px;">${escapeHtml(t('sync.chatgptHttpLabel'))}</div>
+          <pre class="code-block" style="white-space:pre-wrap; word-break:break-word;">${escapeHtml(httpServerCmd)}</pre>
+          <div class="row-sub" style="margin-top:4px;">${t('sync.chatgptHttpHint')}</div>
+        </div>
+        <div>
+          <div class="field-label" style="margin-bottom:4px;">${t('sync.chatgptTomlLabel')}</div>
+          <pre class="code-block" id="mcp-config-snippet">${escapeHtml(codexTomlSnippet)}</pre>
+        </div>
+      </div>
+    `;
+  }
 
   const flaggedItems = items
     .filter((it) => it.status !== 'ok')
@@ -159,14 +242,12 @@ export function renderSyncView(ctx) {
         </div>
         <div class="panel-body stack">
           <div style="font-size:13px; color:var(--ink-secondary);">${t('sync.mcpIntro')}</div>
-          <div>
-            <div class="field-label" style="margin-bottom:4px;">${escapeHtml(t('sync.mcpPluginCmdLabel'))}</div>
-            <pre class="code-block">python3 scripts/setup_antigravity.py --mode plugin</pre>
+          <div class="tabs-bar" role="tablist" aria-label="AI client integrations" style="margin-bottom:4px;">
+            <button type="button" role="tab" aria-selected="${activeClient === 'antigravity'}" class="tab-btn ${activeClient === 'antigravity' ? 'active' : ''}" data-action="set-mcp-client-tab" data-client="antigravity">${escapeHtml(t('sync.tabAntigravity'))}</button>
+            <button type="button" role="tab" aria-selected="${activeClient === 'claude'}" class="tab-btn ${activeClient === 'claude' ? 'active' : ''}" data-action="set-mcp-client-tab" data-client="claude">${escapeHtml(t('sync.tabClaude'))}</button>
+            <button type="button" role="tab" aria-selected="${activeClient === 'chatgpt'}" class="tab-btn ${activeClient === 'chatgpt' ? 'active' : ''}" data-action="set-mcp-client-tab" data-client="chatgpt">${escapeHtml(t('sync.tabChatgpt'))}</button>
           </div>
-          <div>
-            <div class="field-label" style="margin-bottom:4px;">${t('sync.mcpDirectLabel')}</div>
-            <pre class="code-block" id="mcp-config-snippet">${escapeHtml(mcpSnippet)}</pre>
-          </div>
+          ${clientPanelHtml}
           <div style="border-top:1px solid var(--line); padding-top:12px;">
             <div style="display:flex; justify-content:space-between; align-items:center; gap:8px; margin-bottom:6px; flex-wrap:wrap;">
               <span class="field-label" style="margin:0;">${escapeHtml(t('sync.mcpPromptLabel'))}</span>
@@ -182,7 +263,7 @@ export function renderSyncView(ctx) {
             <pre class="code-block" id="web-ai-pack-prompt" style="white-space:pre-wrap; word-break:break-word; max-height:190px;">${escapeHtml(t('sync.webAiPromptText'))}</pre>
           </div>
           <div class="row-sub">
-            ${escapeHtml(t('sync.mcpToolsList'))} <code>search_and_match_venues</code>, <code>list_venues</code>, <code>get_venue_details</code>, <code>upsert_custom_venue</code>, <code>batch_upsert_custom_venues</code>, <code>delete_custom_venue</code>, <code>configure_workspace_domain</code>, <code>archive_venue</code>, <code>restore_venue</code>, <code>list_papers</code>, <code>upsert_paper</code>, <code>save_ai_paper_evaluation</code>, <code>export_active_ics</code>, <code>get_verification_status</code>.
+            ${escapeHtml(t('sync.mcpToolsList'))} <code>search_and_match_venues</code>, <code>list_venues</code>, <code>get_venue_details</code>, <code>upsert_custom_venue</code>, <code>batch_upsert_custom_venues</code>, <code>delete_custom_venue</code>, <code>configure_workspace_domain</code>, <code>archive_venue</code>, <code>restore_venue</code>, <code>list_papers</code>, <code>upsert_paper</code>, <code>save_ai_paper_evaluation</code>, <code>export_active_ics</code>, <code>get_verification_status</code>, <code>search</code>, <code>fetch</code>.
           </div>
         </div>
       </section>

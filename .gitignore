@@ -2,6 +2,7 @@
 node_modules/
 dist/
 .vite/
+*.mcpb
 
 # Private researcher local workspace (never commit drafts/NDA notes)
 data/workspace.local.json

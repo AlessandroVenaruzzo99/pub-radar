@@ -35,8 +35,8 @@ PubRadar ships with a verified **Robotics & AI** starter pack (54 venues) so you
    - Open **Sync & MCP → Shareable Venue Pack (JSON)** and copy the built-in **Web AI prompt**.
    - Paste it into ChatGPT, Gemini, or Claude Web to generate a verified JSON pack for your discipline.
    - Click **Paste Venue Pack JSON** (markdown code fences allowed) or **Import Pack (.json)** to load all venues in one click, and **Export Custom Venues (.json)** to share your curated pack with teammates.
-3. **MCP Auto-Onboarding (Antigravity / Claude Desktop / Cowork — 14 native tools)**:
-   - Connect PubRadar to your desktop AI assistant (see below) and paste the MCP onboarding prompt from **Sync & MCP**.
+3. **MCP Auto-Onboarding (Antigravity / Claude / ChatGPT & Codex — 16 native tools)**:
+   - Connect PubRadar to your AI assistant (see below) and paste the MCP onboarding prompt from **Sync & MCP**.
    - The assistant uses `configure_workspace_domain` and `batch_upsert_custom_venues` to populate your workspace directly — zero manual JSON editing.
 
 ---
@@ -78,48 +78,79 @@ Personal data is saved in `data/workspace.local.json` (gitignored), so `git pull
 
 ---
 
-## Connecting PubRadar to Antigravity & Claude Desktop / Cowork
+## Connecting PubRadar to Antigravity, Claude & ChatGPT / Codex
 
-PubRadar ships a zero-dependency **Stdio JSON-RPC 2.0 MCP Server** (`mcp/server.py`) supporting both newline-delimited JSON and `Content-Length` framing, exposing **14 native tools**:
+PubRadar ships **16 native zero-dependency MCP tools** (Stdio via `mcp/server.py` and Streamable HTTP via `mcp/http_server.py`), including OpenAI-compatible `search` and `fetch` tools returning canonical citation URLs and `structuredContent`:
 
-`search_and_match_venues`, `list_venues`, `get_venue_details`, `upsert_custom_venue`, `batch_upsert_custom_venues`, `delete_custom_venue`, `configure_workspace_domain`, `archive_venue`, `restore_venue`, `list_papers`, `upsert_paper`, `save_ai_paper_evaluation`, `export_active_ics`, `get_verification_status`.
+`search_and_match_venues`, `list_venues`, `get_venue_details`, `upsert_custom_venue`, `batch_upsert_custom_venues`, `delete_custom_venue`, `configure_workspace_domain`, `archive_venue`, `restore_venue`, `list_papers`, `upsert_paper`, `save_ai_paper_evaluation`, `export_active_ics`, `get_verification_status`, `search`, `fetch`.
 
-### How Antigravity Connects & Where It Appears
+### One Command for All Local AI Clients
 
-Antigravity supports two ways to register PubRadar:
+```bash
+python3 scripts/setup_antigravity.py --mode all
+# or: npm run setup:all
+```
 
-1. **As an Antigravity Plugin (Recommended — appears under `Plugins > Installed`)**:
-   ```bash
-   python3 scripts/setup_antigravity.py --mode plugin
-   # or: npm run setup:plugin
-   ```
-   Installs `~/.gemini/config/plugins/pub-radar/` containing:
-   - `plugin.json` (plugin manifest)
-   - `mcp_config.json` (auto-configured absolute path to `mcp/server.py`)
-   - `skills/pub-radar/SKILL.md` (multi-domain onboarding & submission-strategist workflow skill)
+This configures **Antigravity Plugin**, **Claude Desktop / Cowork**, **Claude Code user skill**, and **Codex CLI / ChatGPT Desktop (`~/.codex/config.toml`)** in one step. Use `--dry-run` to preview or `--uninstall` to remove cleanly.
 
-   It appears directly under **Plugins > Installed** as a toggleable bundle (you can turn it on/off anytime).
+### 1. Antigravity
 
-2. **As a Standalone Global MCP Server (appears under `Plugins > Installed > MCP Servers`)**:
-   ```bash
-   python3 scripts/setup_antigravity.py --mode mcp
-   # or: npm run setup:mcp
-   ```
-   Safely merges `"pub-radar"` into `~/.gemini/config/mcp_config.json` without overwriting existing servers. Also accessible via **Additional Options (...) > MCP Servers**.
+- **Plugin bundle (Recommended — appears under `Plugins > Installed`)**:
+  ```bash
+  python3 scripts/setup_antigravity.py --mode plugin
+  # or: npm run setup:plugin
+  ```
+  Installs `~/.gemini/config/plugins/pub-radar/` containing `plugin.json`, `mcp_config.json`, and `skills/pub-radar/SKILL.md`.
+- **Standalone Global MCP Server (appears under `Plugins > Installed > MCP Servers`)**:
+  ```bash
+  python3 scripts/setup_antigravity.py --mode mcp
+  # or: npm run setup:mcp
+  ```
+  Safely merges `"pub-radar"` into `~/.gemini/config/mcp_config.json`.
 
-3. **For Claude Desktop / Cowork**:
-   ```bash
-   python3 scripts/setup_antigravity.py --mode claude
-   ```
-   Merges `"pub-radar"` into `claude_desktop_config.json` (macOS: `~/Library/Application Support/Claude/`, Windows: `%APPDATA%\Claude\`, Linux: `~/.config/Claude/`).
+### 2. Claude (Desktop, Cowork, `.mcpb` & Claude Code Plugin)
 
-Use `--dry-run` to preview changes or `--uninstall` to remove cleanly. See also `mcp/mcp_config.example.json`.
+- **Claude Desktop / Cowork JSON auto-setup**:
+  ```bash
+  python3 scripts/setup_antigravity.py --mode claude
+  # or: npm run setup:claude
+  ```
+  Merges `"pub-radar"` into `claude_desktop_config.json` (macOS: `~/Library/Application Support/Claude/`, Windows: `%APPDATA%\Claude\`, Linux: `~/.config/Claude/`).
+- **One-click Claude Desktop Extension (`.mcpb` bundle)**:
+  ```bash
+  python3 scripts/build_claude_mcpb.py
+  # or: npm run build:mcpb
+  ```
+  Builds `dist/pub-radar.mcpb` (MCPB manifest v0.3, stdlib only). Double-click or drag it into **Claude Desktop > Settings > Extensions > Install Extension…** — optionally set your local `data/workspace.local.json` path during install to share state with the Desktop app.
+- **Native Claude Code Plugin**:
+  The repository itself is a ready-to-load Claude Code plugin (`.claude-plugin/plugin.json`, portable root `.mcp.json` using `${CLAUDE_PLUGIN_ROOT}`, and `skills/pub-radar/SKILL.md`):
+  ```bash
+  claude --plugin-dir /ABSOLUTE/PATH/TO/pub-radar
+  # Optional user-level skill copy: python3 scripts/setup_antigravity.py --mode claude-code
+  ```
+
+### 3. ChatGPT & OpenAI Codex (Desktop STDIO, `config.toml` & Web Streamable HTTP)
+
+- **Codex CLI & ChatGPT Desktop (local STDIO)**:
+  ```bash
+  python3 scripts/setup_antigravity.py --mode chatgpt
+  # or: npm run setup:chatgpt
+  ```
+  Safely merges `[mcp_servers.pub-radar]` into `~/.codex/config.toml` (preserving existing sections and comments). You can also add PubRadar manually in **ChatGPT Desktop > Settings > MCP servers > Add server (STDIO)** with command `python3` and arg `/ABSOLUTE/PATH/TO/pub-radar/mcp/server.py`.
+- **ChatGPT Web Connectors & Deep Research (Streamable HTTP)**:
+  ```bash
+  python3 mcp/http_server.py --port 8765 --token YOUR_SECRET
+  # or: npm run mcp:http -- --port 8765 --token YOUR_SECRET
+  ```
+  Exposes `POST /mcp` (JSON-RPC 2.0, `Mcp-Session-Id`, Bearer auth, CORS), `DELETE /mcp`, and `GET /health`. Tunnel locally over HTTPS (e.g., `cloudflared tunnel --url http://127.0.0.1:8765` or `ngrok http 8765`) and paste `https://<your-tunnel-host>/mcp` into **ChatGPT > Settings > Connectors / Plugins**. Because `mcp/server.py` implements native OpenAI `search` and `fetch` with canonical URLs and `structuredContent`, ChatGPT Deep Research cites official CFP and Aims & Scope links directly.
+
+See `mcp/mcp_config.example.json` for copy-ready snippets for every client.
 
 ### How MCP Works at Runtime
 
-1. Antigravity spawns `python3 /ABSOLUTE/PATH/TO/pub-radar/mcp/server.py` as a local Stdio child process.
-2. On startup, Antigravity performs **Tool Discovery** (`tools/list`) and automatically injects all 14 tools into the agent's toolset.
-3. When you switch research domains, upload a PDF/LaTeX, or ask where to submit a paper, the agent calls `configure_workspace_domain`, `batch_upsert_custom_venues`, `search_and_match_venues`, `get_venue_details`, `upsert_paper`, and `save_ai_paper_evaluation` directly over stdin/stdout — writing results to `data/workspace.local.json`, immediately visible inside your PubRadar desktop app.
+1. Your AI client spawns `python3 mcp/server.py` over Stdio (or connects to `mcp/http_server.py` over Streamable HTTP).
+2. On startup, the client runs **Tool Discovery** (`tools/list`) and registers all 16 tools.
+3. When you switch research domains, upload a PDF/LaTeX, or ask where to submit a paper, the assistant calls `configure_workspace_domain`, `batch_upsert_custom_venues`, `search_and_match_venues`, `search`, `fetch`, `upsert_paper`, and `save_ai_paper_evaluation` — writing updates straight to `data/workspace.local.json`, immediately visible in the PubRadar desktop app.
 
 ---
 
@@ -189,13 +220,15 @@ pub-radar/
 │   ├── matcher_engine.py            # BM25 + English synonyms + Cosine T/A/I + Cascade + ICS
 │   ├── verify_venues.py             # Concurrent HTTP verifier (Python stdlib, supports custom venues)
 │   ├── pubradar_cli.py              # Full CLI (matching, domain config, custom venues, papers, ICS)
-│   └── setup_antigravity.py         # Automated Plugin / MCP / Claude Desktop installer
+│   ├── setup_antigravity.py         # Automated installer for Antigravity, Claude, and ChatGPT / Codex
+│   └── build_claude_mcpb.py         # Zero-dep Claude Desktop Extension (.mcpb) builder
 ├── mcp/
-│   ├── server.py                    # Zero-dependency Stdio MCP server (14 tools)
-│   └── mcp_config.example.json      # Reference snippets for Antigravity & Claude Desktop/Cowork
+│   ├── server.py                    # Zero-dependency Stdio MCP server (16 tools incl. search/fetch)
+│   ├── http_server.py               # Zero-dependency Streamable HTTP MCP server (ChatGPT Web / remote)
+│   └── mcp_config.example.json      # Reference snippets for Antigravity, Claude & ChatGPT / Codex
 ├── server/local_server.mjs          # Zero-dependency Node desktop server (dist + /api/*)
 ├── tests/
-│   ├── test_pubradar.py             # Python stdlib unittest suite (dataset, CLI, MCP, verifier, hygiene)
+│   ├── test_pubradar.py             # Python stdlib unittest suite (dataset, CLI, MCP/HTTP, packaging)
 │   └── test_frontend_engine.mjs     # Node built-in test runner (i18n parity, venue packs, matcher, ICS)
 ├── src/
 │   ├── i18n/                        # Runtime language switcher (EN default, IT locale pack)
@@ -204,6 +237,9 @@ pub-radar/
 │   ├── views/                       # Overview, Matcher, Catalog, Papers, Archive, Sync & MCP
 │   └── styles/index.css             # Warm scholarly editorial Vanilla CSS
 ├── desktop/                         # macOS/Linux/Windows installers, launchers, optional Electron
+├── .claude-plugin/plugin.json       # Native Claude Code / Cowork plugin manifest
+├── .mcp.json                        # Portable root MCP config (${CLAUDE_PLUGIN_ROOT})
+├── skills/pub-radar/                # Claude Code / Cowork plugin skill (synced with .agents/)
 ├── .agents/skills/pub-radar/        # Antigravity workspace skill
 └── .github/workflows/               # CI tests + weekly verifier (--only-base) + GitHub Pages deploy
 ```

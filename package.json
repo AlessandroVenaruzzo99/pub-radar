@@ -1,8 +1,8 @@
 {
   "name": "pub-radar",
-  "version": "1.2.0",
+  "version": "1.3.0",
   "private": true,
-  "description": "Local-first academic publication radar for conferences, APC-free journals, smart scope matching, cascade planning, and MCP integration.",
+  "description": "Local-first academic publication radar for conferences, APC-free journals, smart scope matching, cascade planning, and multi-client MCP integration.",
   "type": "module",
   "scripts": {
     "dev": "vite",
@@ -13,8 +13,14 @@
     "test": "python3 -m unittest discover -s tests -v && node --test tests/test_frontend_engine.mjs",
     "verify": "python3 scripts/verify_venues.py",
     "mcp": "python3 mcp/server.py",
+    "mcp:http": "python3 mcp/http_server.py",
     "setup:plugin": "python3 scripts/setup_antigravity.py --mode plugin",
-    "setup:mcp": "python3 scripts/setup_antigravity.py --mode mcp"
+    "setup:mcp": "python3 scripts/setup_antigravity.py --mode mcp",
+    "setup:claude": "python3 scripts/setup_antigravity.py --mode claude",
+    "setup:claude-code": "python3 scripts/setup_antigravity.py --mode claude-code",
+    "setup:chatgpt": "python3 scripts/setup_antigravity.py --mode chatgpt",
+    "setup:all": "python3 scripts/setup_antigravity.py --mode all",
+    "build:mcpb": "python3 scripts/build_claude_mcpb.py"
   },
   "devDependencies": {
     "vite": "^6.3.5"

@@ -27,7 +27,7 @@ REPORT_PATH = ROOT / "data" / "verification_report.json"
 
 def get_default_workspace_path() -> Path:
     env_path = os.environ.get("PUBRADAR_WORKSPACE_PATH", "").strip()
-    if env_path:
+    if env_path and not (env_path.startswith("${") and env_path.endswith("}")):
         return Path(env_path).expanduser().resolve()
     return LOCAL_WORKSPACE_PATH
 

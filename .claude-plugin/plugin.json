@@ -1,0 +1,21 @@
+{
+  "name": "pub-radar",
+  "version": "1.3.0",
+  "description": "Local-first academic publication radar: multi-domain venue onboarding, BM25 Aims & Scope matching, verified acceptance rates, Prestige-First Cascade planning, and RFC-5545 ICS export.",
+  "author": {
+    "name": "Alessandro Venaruzzo",
+    "url": "https://github.com/AlessandroVenaruzzo99"
+  },
+  "homepage": "https://alessandrovenaruzzo99.github.io/pub-radar/",
+  "repository": "https://github.com/AlessandroVenaruzzo99/pub-radar",
+  "license": "MIT",
+  "keywords": [
+    "academic",
+    "publications",
+    "conferences",
+    "journals",
+    "apc-free",
+    "mcp",
+    "research"
+  ]
+}
